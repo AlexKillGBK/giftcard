@@ -526,9 +526,9 @@ function setHoliday(h) {
   const sub = document.querySelector('.sub'); if (sub) sub.innerHTML = H.sub;
   const sel = document.getElementById('hsel'); if (sel) sel.value = String(state.holiday);
   const gw = document.getElementById('greetwrap'); if (gw) gw.style.display = (H.id === 'valentine') ? '' : 'none';
+  const FXL = (H.id === 'valentine' && state.greet === 'm' && H.fxM) ? H.fxM : H.fx;
   FXKEYS.forEach(function (k) {
     const b = document.querySelector('#effects button[data-e="' + k + '"]');
-    const FXL = (H.id === 'valentine' && state.greet === 'm' && H.fxM) ? H.fxM : H.fx;
     const on = FXL.indexOf(k) >= 0;
     if (b) b.style.display = on ? '' : 'none';
     if (!on) state.effects[k] = false;
