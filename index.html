@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Caveat&family=Marck+Script&family=Neucha&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
-<style>:root{--acc:#f7c948;--accRGB:247,201,72;--accTxt:#f7c948;--accOn:#20242e;color-scheme:dark}
+<style>:root { color-scheme: dark;--acc:#f7c948;--accRGB:247,201,72;--accTxt:#f7c948;--accOn:#20242e}
 body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body.masc .greetwrap label{opacity:.75}
 .greetwrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px auto 2px;max-width:820px}.greetwrap label{font-size:15px;opacity:.85;white-space:nowrap}.gbtns{display:flex;gap:8px}.gbtns button{cursor:pointer;padding:7px 18px;border-radius:20px;border:1px solid var(--acc,#f7c948);background:transparent;color:#eee;font:inherit;font-size:15px}.gbtns button.on{background:var(--acc,#f7c948);color:#1c1c1c;font-weight:600}.hselwrap{display:flex;align-items:center;gap:10px;margin:6px auto 2px;max-width:680px;justify-content:center}
 .hselwrap label{font-size:14px;color:#b9c2d8}
@@ -32,8 +32,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   .sphead { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 11px 12px; background: none; border: none; color: #e8ecf6; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .sphead .chev { color: #aeb6c8; transition: transform .3s ease; }
   .spoiler.open .chev { transform: rotate(180deg); }
-  .sg .sphead { padding: 8px 4px 8px 12px; font-size: 13px; font-weight: 600; color: var(--accTxt); border-left: 3px solid var(--acc); border-radius: 8px; background: rgba(var(--accRGB), .1); }
-  .sg .sphead:hover, .sg .spoiler.open .sphead { background: rgba(var(--accRGB), .18); }
+  .sg .sphead { padding: 8px 4px; font-size: 13px; font-weight: 600; color: var(--accTxt); }
   .sg .spbody { gap: 9px; }
   .spbody { max-height: 0; overflow: hidden; transition: max-height .35s ease; display: flex; flex-direction: column; gap: 10px; }
   .optgrp { display: flex; flex-direction: column; gap: 5px; }
@@ -98,8 +97,8 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 .stripwrap { position: relative; min-width: 0; flex: 1 1 100%; }
 
 .stripwrap .bgstrip { padding: 10px 0; }
-.b-mini { display: inline-flex; align-items: center; gap: 8px; padding: 9px 17px 9px 13px; border-radius: 999px; border: 1px solid rgba(var(--accRGB), .38); background: linear-gradient(180deg, rgba(var(--accRGB), .16), rgba(var(--accRGB), .05)); color: var(--accOn); font: 600 13px "PT Sans", Arial, sans-serif; cursor: pointer; margin: 8px 0 0; width: auto; align-self: flex-start; box-shadow: 0 3px 12px rgba(0, 0, 0, .3); transition: border-color .2s, background .2s, box-shadow .2s, transform .12s, color .2s; }
-.b-mini::before { content: '+'; font: 700 16px/1 "PT Sans", Arial, sans-serif; color: var(--accOn); }
+.b-mini { display: inline-flex; align-items: center; gap: 8px; padding: 9px 17px 9px 13px; border-radius: 999px; border: 1px solid rgba(var(--accRGB), .38); background: linear-gradient(180deg, rgba(var(--accRGB), .16), rgba(var(--accRGB), .05)); color: rgba(var(--accRGB), .95); font: 600 13px "PT Sans", Arial, sans-serif; cursor: pointer; margin: 8px 0 0; width: auto; align-self: flex-start; box-shadow: 0 3px 12px rgba(0, 0, 0, .3); transition: border-color .2s, background .2s, box-shadow .2s, transform .12s, color .2s; }
+.b-mini::before { content: '+'; font: 700 16px/1 "PT Sans", Arial, sans-serif; color: var(--accTxt); }
 .b-mini:active { transform: scale(.96); }
 .b-mini:hover { border-color: var(--acc); color: #fff; box-shadow: 0 4px 16px rgba(var(--accRGB), .2); background: linear-gradient(180deg, rgba(var(--accRGB), .24), rgba(var(--accRGB), .08)); }
   .optbtns button.b-mini { display: inline-flex; align-items: center; gap: 8px; padding: 9px 17px 9px 13px; border-radius: 999px; border: 1px solid rgba(var(--accRGB), .38); background: linear-gradient(180deg, rgba(var(--accRGB), .16), rgba(var(--accRGB), .05)); color: rgba(var(--accRGB), .95); font-weight: 700; width: auto; flex: 0 0 auto; margin: 8px 0 0; box-shadow: 0 3px 12px rgba(0, 0, 0, .3); }
@@ -189,7 +188,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
     <label>Кому<input id="name" placeholder="Имя поздравляемого" maxlength="40"></label>
   </div>
   <div class="optgrp" id="textSect" style="margin-top:10px">
-    <button type="button" id="textToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст открытки. Разверните для редактирования</button>
+    <button type="button" id="textToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--acc);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст открытки. Разверните для редактирования</button>
     <div id="textFields" style="display:none;margin-top:10px">
       <label>Заголовок<input id="cheader" placeholder="Например: Волшебства в Новом году, {n}!" maxlength="120"></label>
       <label>Основной текст<textarea id="custom" placeholder="Напишите своё поздравление — оно перекроет автогенерацию"></textarea></label>
@@ -267,7 +266,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   </div>
     <div class="garopts" id="coveropts">
     <div class="optgrp"><div class="optname">Обложка-раскладушка</div><div class="optbtns"><button type="button" id="coverToggle">Включить обложку</button></div></div>
-    <div class="optgrp" id="coverBgGrp" style="display:none"><div class="optname">Фон обложки</div><div class="optbtns covrow" id="coverBg"></div></div><div class="optgrp" id="covStyleGrp" style="display:none"><div class="optname">Стиль обложки</div><div class="optbtns covrow flat" id="coverStyle"></div></div><div class="optgrp" id="covFontGrp" style="display:none"><div class="optname">Шрифт обложки</div><div class="optbtns covrow flat" id="coverFont"></div></div><div class="optgrp" id="covTextGrp" style="display:none"><button type="button" id="covToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст обложки. Разверните для редактирования</button><div id="covFields" style="display:none;margin-top:10px"><label>Заголовок обложки<input id="covHeader" placeholder="С Новым годом!" maxlength="80"></label><div class="optname" style="margin-top:10px">Варианты заголовка</div><div class="optbtns covrow flat" id="covHeads" style="margin-top:6px"></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covNameChk" checked> Отображать имя получателя</label><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covYearChk" checked> Отображать год на обложке</label><div class="optname" style="margin-top:10px">Размер заголовка обложки</div><div class="optbtns ptrow"><button type="button" id="covHS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covHS-val" class="ptval">18 pt</span><button type="button" id="covHS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="optname" style="margin-top:8px">Размер имени обложки</div><div class="optbtns ptrow"><button type="button" id="covNS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covNS-val" class="ptval">14 pt</span><button type="button" id="covNS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div><div class="optgrp" id="oFxGrp" style="display:none"><div class="optname">Эффект открытия</div><div class="optbtns covrow flat" id="openFx"></div></div>
+    <div class="optgrp" id="coverBgGrp" style="display:none"><div class="optname">Фон обложки</div><div class="optbtns covrow" id="coverBg"></div></div><div class="optgrp" id="covStyleGrp" style="display:none"><div class="optname">Стиль обложки</div><div class="optbtns covrow flat" id="coverStyle"></div><label style="display:flex;align-items:center;gap:9px;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="cframeChk" checked> Рамка обложки</label></div><div class="optgrp" id="covFontGrp" style="display:none"><div class="optname">Шрифт обложки</div><div class="optbtns covrow flat" id="coverFont"></div></div><div class="optgrp" id="tcolGrp"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="optname">Цвет текста</div><label style="display:flex;align-items:center;gap:7px;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolAutoChk" checked> Авто</label></div><div class="optbtns" id="tcolBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div><div class="optgrp" id="covTextGrp" style="display:none"><button type="button" id="covToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--acc);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст обложки. Разверните для редактирования</button><div id="covFields" style="display:none;margin-top:10px"><label>Заголовок обложки<input id="covHeader" placeholder="С Новым годом!" maxlength="80"></label><div class="optname" style="margin-top:10px">Варианты заголовка</div><div class="optbtns covrow flat" id="covHeads" style="margin-top:6px"></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covNameChk" checked> Отображать имя получателя</label><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covYearChk" checked> Отображать год на обложке</label><div class="optname" style="margin-top:10px">Размер заголовка обложки</div><div class="optbtns ptrow"><button type="button" id="covHS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covHS-val" class="ptval">18 pt</span><button type="button" id="covHS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="optname" style="margin-top:8px">Размер имени обложки</div><div class="optbtns ptrow"><button type="button" id="covNS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covNS-val" class="ptval">14 pt</span><button type="button" id="covNS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div><div class="optgrp" id="oFxGrp" style="display:none"><div class="optname">Эффект открытия</div><div class="optbtns covrow flat" id="openFx"></div></div>
   </div>
 <div class="bgstrip" id="bgstrip"></div>
   <input type="file" id="bgfile" accept="image/*" style="display:none">
@@ -406,7 +405,7 @@ function buildCovHeads() {
     host.appendChild(b);
   });
 }
-const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, fwN: 14, spkN: 4, spkS: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garCount: 3, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic' };
+const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, fwN: 14, spkN: 4, spkS: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garCount: 3, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic' };
 const DEFAULTS = JSON.parse(JSON.stringify(state));
 const decks = {};
 function makeDeck(n) {
@@ -454,85 +453,49 @@ function mixHex(a, b, k) {
   return '#' + pa.map(function (v, i) { return ('0' + Math.round(v + k * (pb[i] - v)).toString(16)).slice(-2); }).join('');
 }
 function rgbaOf(h, a) { return 'rgba(' + parseInt(h.slice(1,3),16) + ',' + parseInt(h.slice(3,5),16) + ',' + parseInt(h.slice(5,7),16) + ',' + a + ')'; }
-function relLumOf(r, g, b) {
-  const f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+let TXT_TONE = null, TXT_SHTONE = null, TXT_ZONE_LUM = null;
+const ZONE_CACHE = { k: '', t: 0, v: null };
+function measureZoneLum(ctx, box) {
+  if (!ctx || !ctx.canvas || !box || !(box[2] > 4) || !(box[3] > 4)) return null;
+  const k = ctx.canvas.width + 'x' + ctx.canvas.height + '|' + (state.bg) + '|' + Math.round(box[2]) + 'x' + Math.round(box[3]);
+  const now = Date.now();
+  if (ZONE_CACHE.k === k && now - ZONE_CACHE.t < 600 && ZONE_CACHE.v !== null) return ZONE_CACHE.v;
+  const mc = document.createElement('canvas'); mc.width = 32; mc.height = 32;
+  const mx = mc.getContext('2d');
+  mx.drawImage(ctx.canvas, box[0], box[1], box[2], box[3], 0, 0, 32, 32);
+  const d = mx.getImageData(0, 0, 32, 32).data;
+  let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+  const v = Math.round(s / (d.length / 4));
+  ZONE_CACHE.k = k; ZONE_CACHE.t = now; ZONE_CACHE.v = v;
+  return v;
 }
-function relLumHex(h) { return relLumOf(parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)); }
-function wcContrast(l1, l2) { const a = Math.max(l1, l2), b2 = Math.min(l1, l2); return (a + 0.05) / (b2 + 0.05); }
-function bestOnLum(bgLum, cands) {
-  let best = cands[0], bc = -1;
-  for (let i = 0; i < cands.length; i++) {
-    const c = wcContrast(relLumHex(cands[i]), bgLum);
-    if (c > bc) { bc = c; best = cands[i]; }
-  }
-  return best;
-}
-function clampContrast(hex, bgLum, minC, fallback) {
-  return wcContrast(relLumHex(hex), bgLum) >= minC ? hex : fallback;
-}
-let TXT_ZONE_SIG = '', TXT_ZONE_LUM = null, TXT_ZONE_T = 0;
-let ZONE_CV = null;
-function zoneLumFor(ctx, box, o) {
-  try {
-    const W = GIF_W, H = GIF_H, now = Date.now();
-    const sig = box.map(function (v) { return Math.round(v); }).join('|') + '|' + W + 'x' + H;
-    if (sig === TXT_ZONE_SIG && now - TXT_ZONE_T < 600) return TXT_ZONE_LUM;
-    TXT_ZONE_SIG = sig; TXT_ZONE_T = now;
-    let pts = [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]];
-    const dt = diagT(o, box);
-    if (dt) {
-      const cs = Math.cos(dt[2]), sn = Math.sin(dt[2]);
-      pts = pts.map(function (p) { const dx = p[0] - dt[0], dy = p[1] - dt[1]; return [dt[0] + dx * cs - dy * sn, dt[1] + dx * sn + dy * cs]; });
-    }
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    pts.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
-    const k = ctx.canvas.width / W;
-    x0 = Math.max(0, Math.floor(x0 * k)); y0 = Math.max(0, Math.floor(y0 * k));
-    x1 = Math.min(ctx.canvas.width, Math.ceil(x1 * k)); y1 = Math.min(ctx.canvas.height, Math.ceil(y1 * k));
-    if (x1 - x0 < 8 || y1 - y0 < 8) return TXT_ZONE_LUM;
-    if (!ZONE_CV) ZONE_CV = document.createElement('canvas');
-    ZONE_CV.width = 32; ZONE_CV.height = 32;
-    const tx = ZONE_CV.getContext('2d');
-    tx.clearRect(0, 0, 32, 32);
-    tx.drawImage(ctx.canvas, x0, y0, x1 - x0, y1 - y0, 0, 0, 32, 32);
-    const dd = tx.getImageData(0, 0, 32, 32).data;
-    let s = 0, n = 0;
-    for (let i = 0; i < dd.length; i += 16) { s += relLumOf(dd[i], dd[i + 1], dd[i + 2]); n++; }
-    TXT_ZONE_LUM = n ? s / n : null;
-    return TXT_ZONE_LUM;
-  } catch (e) { return null; }
-}
-function applyZoneTextColors(zl) {
-  const tone = ACC_HEX || '#f7c948';
-  const base = zl > 0.32 ? mixHex(tone, '#000000', 0.9) : mixHex(tone, '#ffffff', 0.95);
-  const other = zl > 0.32 ? mixHex(tone, '#ffffff', 0.9) : mixHex(tone, '#000000', 0.9);
-  TXT_H = base;
-  TXT_W = clampContrast(mixHex(base, other, 0.10), zl, 4.6, base);
-  TXT_S = clampContrast(mixHex(base, other, 0.22), zl, 4.0, base);
-  TXT_SH = rgbaOf(other, 0.8);
-}
-function setTextColors(tone, shTone, darkSide) {
-  if (darkSide) {
-    TXT_H = mixHex(tone, '#ffffff', 0.93);
-    TXT_W = mixHex(tone, '#ffffff', 0.80);
-    TXT_S = mixHex(tone, '#ffffff', 0.64);
+function setTextColors(tone, shTone, darkSide, zoneLum) {
+  TXT_TONE = tone; TXT_SHTONE = shTone;
+  let side = darkSide;
+  if (state.tcm === 'light') side = false;
+  else if (state.tcm === 'dark') side = true;
+  else if (typeof zoneLum === 'number' && isFinite(zoneLum)) side = zoneLum < 132;
+  if (side) {
+    TXT_H = mixHex(tone, '#ffffff', 0.9);
+    TXT_W = mixHex(tone, '#ffffff', 0.82);
+    TXT_S = mixHex(tone, '#ffffff', 0.72);
+    TXT_SH = 'rgba(0,0,0,0.8)';
   } else {
-    TXT_H = mixHex(tone, '#000000', 0.88);
-    TXT_W = mixHex(tone, '#000000', 0.72);
-    TXT_S = mixHex(tone, '#000000', 0.55);
+    TXT_H = mixHex(tone, '#000000', 0.74);
+    TXT_W = mixHex(tone, '#000000', 0.62);
+    TXT_S = mixHex(tone, '#000000', 0.48);
+    TXT_SH = 'rgba(255,255,255,0.55)';
   }
-  TXT_SH = rgbaOf(shTone, 0.82);
 }
 function setUiColors(tone) {
   const stl = document.documentElement.style;
-  const PANEL = relLumHex('#12172a');
-  let txt = tone;
-  if (wcContrast(relLumHex(txt), PANEL) < 4.5) txt = mixHex(tone, '#ffffff', 0.5);
-  if (wcContrast(relLumHex(txt), PANEL) < 4.5) txt = mixHex(tone, '#ffffff', 0.75);
-  stl.setProperty('--accTxt', txt);
-  const wC = mixHex(tone, '#ffffff', 0.92), bC = mixHex(tone, '#000000', 0.88);
-  stl.setProperty('--accOn', wcContrast(relLumHex(wC), relLumHex(tone)) >= wcContrast(relLumHex(bC), relLumHex(tone)) ? wC : bC);
+  if (hexLum(tone) < 128) {
+    stl.setProperty('--accTxt', mixHex(tone, '#ffffff', 0.55));
+    stl.setProperty('--accOn', mixHex(tone, '#ffffff', 0.72));
+  } else {
+    stl.setProperty('--accTxt', tone);
+    stl.setProperty('--accOn', '#20242e');
+  }
 }
 function flatPal(pal) {
   if (!pal || !pal.length) return [58,48,80, 36,28,56, 16,12,28];
@@ -1158,7 +1121,7 @@ function coverEase(t) {
   return (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 }
 function coverBitmap(W, H) {
-  const key = W + 'x' + H + '|' + state.coverBg + '|' + (state.cfont || state.font) + '|' + (state.cst || 0) + '|' + state.name.trim() + '|' + (state.covHeader || '') + '|' + (state.covName ? 1 : 0) + '|' + (state.covH || 18) + '|' + (state.covN || 14);
+  const key = W + 'x' + H + '|' + state.coverBg + '|' + (state.cfont || state.font) + '|' + (state.cst || 0) + (state.cframe === false ? 'nf' : '') + '|' + state.name.trim() + '|' + (state.covHeader || '') + '|' + (state.covName ? 1 : 0) + '|' + (state.covH || 18) + '|' + (state.covN || 14);
   let c = COVER_CACHE.get(key);
   if (c) return c;
   c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -1169,22 +1132,7 @@ function coverBitmap(W, H) {
   x.textAlign = 'center'; x.textBaseline = 'middle';
   const ff = FONTS[state.cfont] || FONTS[state.font] || FONTS.classic;
   x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 8;
-  let covTxt = ACC_HEX;
-  try {
-    if (!ZONE_CV) ZONE_CV = document.createElement('canvas');
-    ZONE_CV.width = 24; ZONE_CV.height = 24;
-    const ztx = ZONE_CV.getContext('2d');
-    ztx.clearRect(0, 0, 24, 24);
-    ztx.drawImage(c, Math.round(W * 0.14), Math.round(H * 0.2), Math.round(W * 0.72), Math.round(H * 0.42), 0, 0, 24, 24);
-    const dd = ztx.getImageData(0, 0, 24, 24).data;
-    let s = 0, n = 0;
-    for (let i = 0; i < dd.length; i += 16) { s += relLumOf(dd[i], dd[i + 1], dd[i + 2]); n++; }
-    if (n) {
-      const zl = s / n;
-      covTxt = bestOnLum(zl, [mixHex(ACC_HEX, '#ffffff', 0.94), mixHex(ACC_HEX, '#000000', 0.9)]);
-    }
-  } catch (e) {}
-  x.fillStyle = covTxt;
+  x.fillStyle = ACC_HEX;
   const cst0 = COVSTYLES[state.cst || 0] || COVSTYLES[0];
   const maxW = Math.max(60, W - 2 * (cst0.off + 16));
   const covTitle = (state.covHeader || '').trim() || defaultCovHead();
@@ -1196,7 +1144,7 @@ function coverBitmap(W, H) {
     let ns = Math.round((state.covN || 14) * 2.5);
     x.font = 'italic ' + ns + 'px ' + ff;
     while (x.measureText(state.name.trim()).width > maxW && ns > 12) { ns -= 2; x.font = 'italic ' + ns + 'px ' + ff; }
-    x.fillStyle = relLumHex(covTxt) < 0.4 ? mixHex(covTxt, '#ffffff', 0.2) : mixHex(covTxt, '#000000', 0.25);
+    x.fillStyle = '#f2eee4';
     x.fillText(state.name.trim(), W / 2, H * 0.54);
   }
   x.shadowBlur = 0;
@@ -1215,9 +1163,9 @@ function coverBitmap(W, H) {
   x.fillText(yr, W / 2, yb);
   }
   const csty = COVSTYLES[state.cst || 0] || COVSTYLES[0];
-  x.strokeStyle = csty.a; x.lineWidth = csty.aw; x.strokeRect(csty.off, csty.off, W - csty.off * 2, H - csty.off * 2);
-  if (csty.b) { x.strokeStyle = csty.b; x.lineWidth = csty.bw; x.strokeRect(csty.off2, csty.off2, W - csty.off2 * 2, H - csty.off2 * 2); }
-  if (csty.c) {
+  if (state.cframe !== false) { x.strokeStyle = csty.a; x.lineWidth = csty.aw; x.strokeRect(csty.off, csty.off, W - csty.off * 2, H - csty.off * 2); }
+  if (state.cframe !== false && csty.b) { x.strokeStyle = csty.b; x.lineWidth = csty.bw; x.strokeRect(csty.off2, csty.off2, W - csty.off2 * 2, H - csty.off2 * 2); }
+  if (state.cframe !== false && csty.c) {
     const cw = 14; x.fillStyle = csty.c;
     [[csty.off - 5, csty.off - 5], [W - csty.off - cw + 5, csty.off - 5], [csty.off - 5, H - csty.off - cw + 5], [W - csty.off - cw + 5, H - csty.off - cw + 5]].forEach(function (p) {
       x.beginPath(); x.moveTo(p[0] + cw / 2, p[1]); x.lineTo(p[0] + cw, p[1] + cw / 2); x.lineTo(p[0] + cw / 2, p[1] + cw); x.lineTo(p[0], p[1] + cw / 2); x.closePath(); x.fill();
@@ -1247,6 +1195,7 @@ function scenePage(bgImg, L, t, rects, o) {
   x.clearRect(0, 0, GIF_W, GIF_H);
   drawBgCoverAt(x, bgImg, 0, 0, GIF_W, GIF_H);
   TEXT_BOX = layoutTexts(x, L, o).box;
+  try { TXT_ZONE_LUM = measureZoneLum(x, TEXT_BOX); } catch (e) { TXT_ZONE_LUM = null; }
   drawScrim(x, o, TEXT_BOX, L);
   if (t !== null) drawEffect(x, t, rects, o);
   drawTexts(x, L, o);
@@ -1579,9 +1528,13 @@ function layoutTexts(ctx, L, o) {
 function diagT(o, box) { if (!o || !o.diag || !box) return null; return [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2, -0.26]; }
 function drawTexts(ctx, L, o) {
   const T = layoutTexts(ctx, L, o);
+  try {
+    if (TXT_TONE) {
+      if (state.tcm === 'auto') setTextColors(TXT_TONE, TXT_SHTONE || ACC_HEX, TXT_ZONE_LUM === null ? null : TXT_ZONE_LUM < 132, TXT_ZONE_LUM);
+      else setTextColors(TXT_TONE, TXT_SHTONE || ACC_HEX, state.tcm === 'dark', null);
+    }
+  } catch (e) {}
   const S = T.S, ff = T.ff, lh = T.lh, sigH = T.sigH, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
-  const zl = zoneLumFor(ctx, T.box, o);
-  if (zl !== null) applyZoneTextColors(zl);
   ctx.save();
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const dtT = diagT(o, T.box);
@@ -2409,9 +2362,33 @@ function buildCoverStyle() {
     b.title = st.n;
     b.className = (state.cst === i ? 'active' : '');
     b.textContent = st.n;
-    b.addEventListener('click', function () { state.cst = i; COVER_CACHE.clear(); buildCoverStyle(); try { drawLive(lastT || 0); } catch (e) {} });
+    b.addEventListener('click', function () { state.cst = i; COVER_CACHE.clear(); buildCoverStyle();
+  buildTcol(); try { drawLive(lastT || 0); } catch (e) {} });
     host.appendChild(b);
   });
+}
+function buildTcol() {
+  const host = document.getElementById('tcolBtns'); if (!host) return;
+  host.innerHTML = '';
+  [['auto', 'Авто'], ['light', 'Белый'], ['dark', 'Тёмный']].forEach(function (p) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = (state.tcm === p[0] ? 'active' : '');
+    b.textContent = p[1];
+    b.addEventListener('click', function () {
+      state.tcm = p[0];
+      const ac = document.getElementById('tcolAutoChk'); if (ac) ac.checked = (p[0] === 'auto');
+      buildTcol(); try { drawLive(lastT || 0); } catch (e) {}
+    });
+    host.appendChild(b);
+  });
+  const cf = document.getElementById('cframeChk');
+  if (cf && !cf._bound) {
+    cf._bound = true; cf.checked = state.cframe !== false;
+    cf.addEventListener('change', function () {
+      state.cframe = cf.checked; COVER_CACHE.clear();
+      try { drawLive(lastT || 0); } catch (e) {}
+    });
+  }
 }
 function buildOpenFx() {
   const host = document.getElementById('openFx'); if (!host) return;
@@ -2459,7 +2436,8 @@ coverToggle.addEventListener('click', function () {
   if (cfGrp) cfGrp.style.display = state.cover ? '' : 'none';
   const ctGrp = document.getElementById('covTextGrp');
   if (ctGrp) ctGrp.style.display = state.cover ? '' : 'none';
-  if (state.cover) { buildCoverBg(); buildCoverStyle(); buildCoverFont(); buildOpenFx(); }
+  if (state.cover) { buildCoverBg(); buildCoverStyle();
+  buildTcol(); buildCoverFont(); buildOpenFx(); }
   try { drawLive(lastT || 0); } catch (e) {}
 });
 const nameInput = document.getElementById('name');
@@ -2638,7 +2616,8 @@ function buildStrip() {
   bgstrip.innerHTML = '';
   bgLoop = makeLoop(bgstrip, BACKGROUNDS.length, function (i) { return BACKGROUNDS[i]; }, function (i) { return i < holidayBaseLen ? 'Фон ' + (i + 1) : 'Ваш фон'; }, function (i) { selectBg(i); });
   bgLoop.set(state.bg);
-  buildCoverBg(); buildCoverStyle(); buildOpenFx();
+  buildCoverBg(); buildCoverStyle();
+  buildTcol(); buildOpenFx();
 }
 function selectBg(idx) {
   state.bg = idx;
@@ -3012,7 +2991,7 @@ function buildExportHtml() {
   const title = ('Открытка' + (state.name.trim() ? ' для ' + state.name.trim() : '')).replace(/[<>&"]/g, '');
   doc = doc.replace(/<title>[\s\S]*?<\/title>/, '<title>' + title + '</title>');
   const exCss = '<style id="export-css">' +
-    ':root{color-scheme:dark}body{background:#1a140f!important;margin:0!important;min-height:100vh!important;display:flex!important;align-items:center!important;justify-content:center!important}' +
+    'body{background:#1a140f!important;margin:0!important;min-height:100vh!important;display:flex!important;align-items:center!important;justify-content:center!important}' +
     '.hselwrap,.panel,.strip-host,.status,.bgstrip,.optgrp,.cardwrap-note,#dimlayer,.modal{display:none!important}' +
     '.layout{max-width:none!important;width:100%!important;padding:0!important}' +
     '.rightcol{width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}' +
@@ -3078,7 +3057,7 @@ function b64d(str) {
 }
 const SHARE_KEYS = ['holiday', 'name', 'from', 'custom', 'customHeader', 'ptH', 'ptW', 'ptF', 'bg', 'hi', 'wi', 'fi', 'vi', 'pt', 'font', 'place', 'align', 'diag', 'mode', 'genMode',
   'snowN', 'snowV', 'snowA', 'fwN', 'spkN', 'spkS', 'flN', 'flS', 'flV', 'plN', 'plS', 'plV', 'garN', 'garV', 'garCount', 'garShape', 'garCol', 'garSide',
-  'cover', 'coverT', 'coverBg', 'cs', 'cst', 'oFx', 'cfont', 'covHeader', 'covName', 'covYear', 'covHeadAuto', 'covH', 'covN'];
+  'cover', 'coverT', 'coverBg', 'cs', 'cst', 'oFx', 'cfont', 'covHeader', 'covName', 'covYear', 'covHeadAuto', 'covH', 'covN', 'tcm', 'cframe'];
 
 function packCompactState() {
   try {
@@ -3086,7 +3065,7 @@ function packCompactState() {
     const nm = (state.name || '').trim();
     const fm = (state.from || '').trim();
     if ((state.custom || '').trim() || (state.customHeader || '').trim() || nm.length > 30 || fm.length > 20) return null;
-    if ((state.covHeader || '').trim() || state.covName === false || state.covH !== 18 || state.covN !== 14) return null;
+    if ((state.covHeader || '').trim() || state.covName === false || state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false) return null;
     if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18) return null;
     const b36 = function (n) { return n < 0 ? 'z' : n.toString(36); };
     const FONTS = ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'];
@@ -3241,7 +3220,8 @@ function applySharedState() {
     if (cfGrp) cfGrp.style.display = '';
     const ctGrp2 = document.getElementById('covTextGrp');
     if (ctGrp2) ctGrp2.style.display = '';
-    buildCoverBg(); buildCoverStyle(); buildCoverFont(); buildOpenFx();
+    buildCoverBg(); buildCoverStyle();
+  buildTcol(); buildCoverFont(); buildOpenFx();
   }
   const setSl = function (id, key, fix) {
     const el = document.getElementById('sl-' + id);
@@ -3459,7 +3439,7 @@ applySharedState();
   const isView = spView || /[?&]v=/.test(location.search) || /#v=/.test(location.hash);
   if (!isView) return;
   const css = document.createElement('style');
-  css.textContent = ':root{color-scheme:dark}body{background:#1a140f!important;margin:0!important;min-height:100vh!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:10px!important}' +
+  css.textContent = 'body{background:#1a140f!important;margin:0!important;min-height:100vh!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:10px!important}' +
     '.hselwrap,.panel,.strip-host,.status,.bgstrip,.optgrp,.cardwrap-note,h1,.sub,#gen{display:none!important}' +
     '.layout{max-width:none!important;width:100%!important;padding:0!important}' +
     '.rightcol{width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}' +
