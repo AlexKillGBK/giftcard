@@ -453,38 +453,56 @@ function mixHex(a, b, k) {
   return '#' + pa.map(function (v, i) { return ('0' + Math.round(v + k * (pb[i] - v)).toString(16)).slice(-2); }).join('');
 }
 function rgbaOf(h, a) { return 'rgba(' + parseInt(h.slice(1,3),16) + ',' + parseInt(h.slice(3,5),16) + ',' + parseInt(h.slice(5,7),16) + ',' + a + ')'; }
-let TXT_TONE = null, TXT_SHTONE = null, TXT_ZONE_LUM = null;
+let TXT_TONE = null, TXT_SHTONE = null, TXT_ZONE_LUM = null, TXT_BRIGHT = null, TXT_DARK = null;
 const ZONE_CACHE = { k: '', t: 0, v: null };
 function measureZoneLum(ctx, box) {
   if (!ctx || !ctx.canvas || !box || !(box[2] > 4) || !(box[3] > 4)) return null;
   const k = ctx.canvas.width + 'x' + ctx.canvas.height + '|' + (state.bg) + '|' + Math.round(box[2]) + 'x' + Math.round(box[3]);
   const now = Date.now();
-  if (ZONE_CACHE.k === k && now - ZONE_CACHE.t < 600 && ZONE_CACHE.v !== null) return ZONE_CACHE.v;
+  if (ZONE_CACHE.k === k && now - ZONE_CACHE.t < 600 && ZONE_CACHE.v) { TXT_BRIGHT = ZONE_CACHE.v.br; TXT_DARK = ZONE_CACHE.v.dk; return ZONE_CACHE.v.lum; }
   const mc = document.createElement('canvas'); mc.width = 32; mc.height = 32;
   const mx = mc.getContext('2d');
   mx.drawImage(ctx.canvas, box[0], box[1], box[2], box[3], 0, 0, 32, 32);
   const d = mx.getImageData(0, 0, 32, 32).data;
-  let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+  let s = 0, mn = 999, mxv = -1;
+  for (let i = 0; i < d.length; i += 4) { const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; s += l; if (l > mxv) mxv = l; if (l < mn) mn = l; }
   const v = Math.round(s / (d.length / 4));
-  ZONE_CACHE.k = k; ZONE_CACHE.t = now; ZONE_CACHE.v = v;
+  const brS = [0, 0, 0], dkS = [0, 0, 0]; let brN = 0, dkN = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    if (l >= mxv - 22) { brS[0] += d[i]; brS[1] += d[i + 1]; brS[2] += d[i + 2]; brN++; }
+    if (l <= mn + 22) { dkS[0] += d[i]; dkS[1] += d[i + 1]; dkS[2] += d[i + 2]; dkN++; }
+  }
+  const mkHex = function (a, c) { return c ? '#' + a.map(function (x) { x = Math.round(x / c); return (x < 16 ? '0' : '') + x.toString(16); }).join('') : null; };
+  TXT_BRIGHT = (mxv - mn < 30) ? '#ffffff' : (mkHex(brS, brN) || '#ffffff');
+  TXT_DARK = (mxv - mn < 30) ? '#000000' : (mkHex(dkS, dkN) || '#000000');
+  ZONE_CACHE.k = k; ZONE_CACHE.t = now; ZONE_CACHE.v = { lum: v, br: TXT_BRIGHT, dk: TXT_DARK };
   return v;
+}
+function pushToward(hex, tgt, cur, aim, maxK) {
+  if (!hex) return tgt;
+  const l = hexLum(hex);
+  let k;
+  if (l < aim) k = Math.min(maxK, (aim - l) / 255); else if (l > aim) k = Math.min(maxK, (l - aim) / 205); else k = 0;
+  return k <= 0 ? hex : mixHex(hex, tgt, k);
 }
 function setTextColors(tone, shTone, darkSide, zoneLum) {
   TXT_TONE = tone; TXT_SHTONE = shTone;
   let side = darkSide;
-  if (state.tcm === 'light') side = false;
-  else if (state.tcm === 'dark') side = true;
+  if (state.tcm === 'light') side = true;
+  else if (state.tcm === 'dark') side = false;
   else if (typeof zoneLum === 'number' && isFinite(zoneLum)) side = zoneLum < 132;
+  const auto = state.tcm === 'auto' && TXT_BRIGHT && TXT_DARK;
   if (side) {
-    TXT_H = mixHex(tone, '#ffffff', 0.9);
-    TXT_W = mixHex(tone, '#ffffff', 0.82);
-    TXT_S = mixHex(tone, '#ffffff', 0.72);
-    TXT_SH = 'rgba(0,0,0,0.8)';
+    TXT_H = auto ? pushToward(TXT_BRIGHT, '#ffffff', hexLum(TXT_BRIGHT), 212, 0.8) : mixHex(tone, '#ffffff', 0.9);
+    TXT_W = auto ? pushToward(TXT_BRIGHT, '#ffffff', hexLum(TXT_BRIGHT), 185, 0.8) : mixHex(tone, '#ffffff', 0.82);
+    TXT_S = auto ? pushToward(TXT_BRIGHT, '#ffffff', hexLum(TXT_BRIGHT), 165, 0.8) : mixHex(tone, '#ffffff', 0.72);
+    TXT_SH = auto ? rgbaOf(TXT_DARK, 0.85) : 'rgba(0,0,0,0.8)';
   } else {
-    TXT_H = mixHex(tone, '#000000', 0.74);
-    TXT_W = mixHex(tone, '#000000', 0.62);
-    TXT_S = mixHex(tone, '#000000', 0.48);
-    TXT_SH = 'rgba(255,255,255,0.55)';
+    TXT_H = auto ? pushToward(TXT_DARK, '#000000', hexLum(TXT_DARK), 68, 0.8) : mixHex(tone, '#000000', 0.74);
+    TXT_W = auto ? pushToward(TXT_DARK, '#000000', hexLum(TXT_DARK), 92, 0.8) : mixHex(tone, '#000000', 0.62);
+    TXT_S = auto ? pushToward(TXT_DARK, '#000000', hexLum(TXT_DARK), 114, 0.8) : mixHex(tone, '#000000', 0.48);
+    TXT_SH = auto ? rgbaOf(TXT_BRIGHT, 0.85) : 'rgba(255,255,255,0.55)';
   }
 }
 function setUiColors(tone) {
@@ -1531,7 +1549,7 @@ function drawTexts(ctx, L, o) {
   try {
     if (TXT_TONE) {
       if (state.tcm === 'auto') setTextColors(TXT_TONE, TXT_SHTONE || ACC_HEX, TXT_ZONE_LUM === null ? null : TXT_ZONE_LUM < 132, TXT_ZONE_LUM);
-      else setTextColors(TXT_TONE, TXT_SHTONE || ACC_HEX, state.tcm === 'dark', null);
+      else setTextColors(TXT_TONE, TXT_SHTONE || ACC_HEX, state.tcm === 'light', null);
     }
   } catch (e) {}
   const S = T.S, ff = T.ff, lh = T.lh, sigH = T.sigH, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
