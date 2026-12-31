@@ -199,9 +199,9 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   <div class="optgrp" id="textSect" style="margin-top:10px">
     <button type="button" id="textToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст открытки. Разверните для редактирования</button>
     <div id="textFields" style="display:none;margin-top:10px">
-      <label>Заголовок<input id="cheader" placeholder="Например: Волшебства в Новом году, {n}!" maxlength="120"></label>
-      <label>Основной текст<textarea id="custom" placeholder="Напишите своё поздравление — оно перекроет автогенерацию"></textarea></label>
-      <label>Подпись<input id="from" placeholder="Ваше имя" maxlength="40"></label>
+      <label>Заголовок<input id="cheader" placeholder="Например: Волшебства в Новом году, {n}!" maxlength="120"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="cheadColChk"> Свой цвет</label><input type="color" id="cheadColVal" value="#ffffff" style="width:38px;height:30px;padding:2px;border-radius:6px;background:#12172a;border:1.5px solid rgba(var(--accRGB),.55)"></div>
+      <label>Основной текст<textarea id="custom" placeholder="Напишите своё поздравление — оно перекроет автогенерацию"></textarea></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="cwishColChk"> Свой цвет</label><input type="color" id="cwishColVal" value="#ffffff" style="width:38px;height:30px;padding:2px;border-radius:6px;background:#12172a;border:1.5px solid rgba(var(--accRGB),.55)"></div>
+      <label>Подпись<input id="from" placeholder="Ваше имя" maxlength="40"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="cfromColChk"> Свой цвет</label><input type="color" id="cfromColVal" value="#ffffff" style="width:38px;height:30px;padding:2px;border-radius:6px;background:#12172a;border:1.5px solid rgba(var(--accRGB),.55)"></div>
     </div>
   </div>
   <div class="row modes">
@@ -275,7 +275,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   </div>
     <div class="garopts" id="coveropts">
     <div class="optgrp"><div class="optname">Обложка-раскладушка</div><div class="optbtns"><button type="button" id="coverToggle">Включить обложку</button></div></div>
-    <div class="optgrp" id="coverBgGrp" style="display:none"><div class="optname">Фон обложки</div><div class="optbtns covrow" id="coverBg"></div></div><div class="optgrp" id="covStyleGrp" style="display:none"><div class="optname">Стиль обложки</div><div class="optbtns covrow flat" id="coverStyle"></div><label style="display:flex;align-items:center;justify-content:space-between;gap:9px;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px">Рамка обложки <input type="checkbox" id="cframeChk" checked></label></div><div class="optgrp" id="covFontGrp" style="display:none"><div class="optname">Шрифт обложки</div><div class="optbtns covrow flat" id="coverFont"></div></div><div class="optgrp" id="tcolGrp"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="optname">Цвет текста</div><div style="display:flex;align-items:center;gap:14px"><label id="tcolInvWrap" style="display:flex;align-items:center;gap:7px;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolAutoChk" checked> Авто</label></div></div><div class="optbtns" id="tcolBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div><div class="optgrp" id="covTextGrp" style="display:none"><button type="button" id="covToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст обложки. Разверните для редактирования</button><div id="covFields" style="display:none;margin-top:10px"><label>Заголовок обложки<input id="covHeader" placeholder="С Новым годом!" maxlength="80"></label><div class="optname" style="margin-top:10px">Варианты заголовка</div><div class="optbtns covrow flat" id="covHeads" style="margin-top:6px"></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covNameChk" checked> Отображать имя получателя</label><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covYearChk" checked> Отображать год на обложке</label><div class="optname" style="margin-top:10px">Размер заголовка обложки</div><div class="optbtns ptrow"><button type="button" id="covHS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covHS-val" class="ptval">18 pt</span><button type="button" id="covHS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="optname" style="margin-top:8px">Размер имени обложки</div><div class="optbtns ptrow"><button type="button" id="covNS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covNS-val" class="ptval">14 pt</span><button type="button" id="covNS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div><div class="optgrp" id="oFxGrp" style="display:none"><div class="optname">Эффект открытия</div><div class="optbtns covrow flat" id="openFx"></div></div>
+    <div class="optgrp" id="coverBgGrp" style="display:none"><div class="optname">Фон обложки</div><div class="optbtns covrow" id="coverBg"></div></div><div class="optgrp" id="covStyleGrp" style="display:none"><div class="optname">Стиль обложки</div><div class="optbtns covrow flat" id="coverStyle"></div><label style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px">Рамка обложки <input type="checkbox" id="cframeChk" checked></label></div><div class="optgrp" id="covFontGrp" style="display:none"><div class="optname">Шрифт обложки</div><div class="optbtns covrow flat" id="coverFont"></div></div><div class="optgrp" id="covTcolGrp" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="optname">Цвет текста обложки</div><div style="display:flex;align-items:center;gap:14px"><label id="covTcolInvWrap" style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covTcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covTcolAutoChk" checked> Авто</label></div></div><div class="optbtns" id="covTcolBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div><div class="optgrp" id="tcolGrp"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="optname">Цвет текста</div><div style="display:flex;align-items:center;gap:14px"><label id="tcolInvWrap" style="display:flex;align-items:center;gap:7px;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolAutoChk" checked> Авто</label></div></div><div class="optbtns" id="tcolBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div><div class="optgrp" id="covTextGrp" style="display:none"><button type="button" id="covToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст обложки. Разверните для редактирования</button><div id="covFields" style="display:none;margin-top:10px"><label>Заголовок обложки<input id="covHeader" placeholder="С Новым годом!" maxlength="80"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covHColChk"> Свой цвет</label><input type="color" id="covHColVal" value="#ffffff" style="width:38px;height:30px;padding:2px;border-radius:6px;background:#12172a;border:1.5px solid rgba(var(--accRGB),.55)"></div><div class="optname" style="margin-top:10px">Варианты заголовка</div><div class="optbtns covrow flat" id="covHeads" style="margin-top:6px"></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covNameChk" checked> Отображать имя получателя</label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covNColChk"> Свой цвет</label><input type="color" id="covNColVal" value="#ffffff" style="width:38px;height:30px;padding:2px;border-radius:6px;background:#12172a;border:1.5px solid rgba(var(--accRGB),.55)"></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covYearChk" checked> Отображать год на обложке</label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covYColChk"> Свой цвет</label><input type="color" id="covYColVal" value="#ffffff" style="width:38px;height:30px;padding:2px;border-radius:6px;background:#12172a;border:1.5px solid rgba(var(--accRGB),.55)"></div><div class="optname" style="margin-top:10px">Размер заголовка обложки</div><div class="optbtns ptrow"><button type="button" id="covHS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covHS-val" class="ptval">18 pt</span><button type="button" id="covHS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="optname" style="margin-top:8px">Размер имени обложки</div><div class="optbtns ptrow"><button type="button" id="covNS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covNS-val" class="ptval">14 pt</span><button type="button" id="covNS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div><div class="optgrp" id="oFxGrp" style="display:none"><div class="optname">Эффект открытия</div><div class="optbtns covrow flat" id="openFx"></div></div>
   </div>
 <div class="bgstrip" id="bgstrip"></div>
   <input type="file" id="bgfile" accept="image/*" style="display:none">
@@ -414,7 +414,7 @@ function buildCovHeads() {
     host.appendChild(b);
   });
 }
-const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, fwN: 14, spkN: 4, spkS: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garCount: 3, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic' };
+const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, fwN: 14, spkN: 4, spkS: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garCount: 3, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic' };
 const DEFAULTS = JSON.parse(JSON.stringify(state));
 const decks = {};
 function makeDeck(n) {
@@ -1158,7 +1158,7 @@ function coverEase(t) {
   return (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 }
 function coverBitmap(W, H) {
-  const key = W + 'x' + H + '|' + state.coverBg + '|' + (state.cfont || state.font) + '|' + (state.cst || 0) + (state.cframe === false ? 'nf' : '') + '|' + state.name.trim() + '|' + (state.covHeader || '') + '|' + (state.covName ? 1 : 0) + '|' + (state.covH || 18) + '|' + (state.covN || 14) + '|' + state.tcm + (state.tci ? 'i' : '') + '|' + ACC_HEX;
+  const key = W + 'x' + H + '|' + state.coverBg + '|' + (state.cfont || state.font) + '|' + (state.cst || 0) + (state.cframe === false ? 'nf' : '') + '|' + state.name.trim() + '|' + (state.covHeader || '') + '|' + (state.covName ? 1 : 0) + '|' + (state.covH || 18) + '|' + (state.covN || 14) + '|' + (state.covTcm || state.tcm) + ((state.covTcm ? state.covTci : state.tci) ? 'i' : '') + '|' + (state.covHCol || '') + (state.covNCol || '') + (state.covYCol || '') + '|' + ACC_HEX;
   let c = COVER_CACHE.get(key);
   if (c) return c;
   c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -1173,17 +1173,22 @@ function coverBitmap(W, H) {
   let _ct = CUR_DARK ? _cp[0] : _cp[1];
   let _cs = CUR_DARK ? _cp[1] : _cp[0] || ACC_HEX;
   let _cl = !!CUR_DARK;
-  if (state.tcm === 'light') _cl = true;
-  else if (state.tcm === 'dark') _cl = false;
-  else if (state.tcm === 'auto' && state.tci) _cl = !_cl;
+  const _cm = state.covTcm || state.tcm || 'auto';
+  const _ci = state.covTcm ? !!state.covTci : !!state.tci;
+  if (_cm === 'light') _cl = true;
+  else if (_cm === 'dark') _cl = false;
+  else if (_cm === 'auto' && _ci) _cl = !_cl;
+  if (!_cl) { const _sw = _ct; _ct = _cs; _cs = _sw; }
   const _cd = _cl ? 1 : -1, _cb = _cl ? 40 : 210;
-  x.fillStyle = pushContrast(_ct, _cb, 3.4, _cd);
+  x.fillStyle = state.covHCol || pushContrast(_ct, _cb, 3.4, _cd);
+  const _shc = state.covHCol ? (hexLum(state.covHCol) >= 128 ? 'rgba(8,10,20,0.8)' : 'rgba(245,244,235,0.8)') : rgbaOf(_cs, 0.8);
   const cst0 = COVSTYLES[state.cst || 0] || COVSTYLES[0];
   const maxW = Math.max(60, W - 2 * (cst0.off + 16));
   const covTitle = (state.covHeader || '').trim() || defaultCovHead();
   let hs = Math.round((state.covH || 18) * 2.5);
   x.font = 'italic ' + hs + 'px ' + ff;
   while (x.measureText(covTitle).width > maxW && hs > 14) { hs -= 2; x.font = 'italic ' + hs + 'px ' + ff; }
+  x.shadowColor = _shc;
   x.shadowBlur = Math.max(6, Math.round(hs * 0.22));
   x.fillText(covTitle, W / 2, H * 0.4);
   x.fillText(covTitle, W / 2, H * 0.4);
@@ -1191,7 +1196,8 @@ function coverBitmap(W, H) {
     let ns = Math.round((state.covN || 14) * 2.5);
     x.font = 'italic ' + ns + 'px ' + ff;
     while (x.measureText(state.name.trim()).width > maxW && ns > 12) { ns -= 2; x.font = 'italic ' + ns + 'px ' + ff; }
-    x.fillStyle = pushContrast(_ct, _cb, 3.0, _cd);
+    x.fillStyle = state.covNCol || pushContrast(_ct, _cb, 3.0, _cd);
+    x.shadowColor = state.covNCol ? (hexLum(state.covNCol) >= 128 ? 'rgba(8,10,20,0.8)' : 'rgba(245,244,235,0.8)') : _shc;
     x.shadowBlur = Math.max(5, Math.round(ns * 0.22));
     x.fillText(state.name.trim(), W / 2, H * 0.54);
     x.fillText(state.name.trim(), W / 2, H * 0.54);
@@ -1203,12 +1209,12 @@ function coverBitmap(W, H) {
   x.font = ys + 'px ' + ff;
   while (x.measureText(yr).width > maxW && ys > 12) { ys -= 2; x.font = ys + 'px ' + ff; }
   const yw = x.measureText(yr).width, ypad = Math.round(H * 0.016), yb = H * 0.68;
-  x.fillStyle = 'rgba(8,10,16,0.55)';
+  x.fillStyle = state.covYCol ? (hexLum(state.covYCol) >= 128 ? 'rgba(8,10,16,0.55)' : 'rgba(250,248,240,0.6)') : 'rgba(8,10,16,0.55)';
   x.beginPath();
   if (x.roundRect) x.roundRect(W / 2 - yw / 2 - ypad, yb - ys * 0.53 - ypad, yw + ypad * 2, ys * 1.06 + ypad * 2, ys * 0.3);
   else x.rect(W / 2 - yw / 2 - ypad, yb - ys * 0.53 - ypad, yw + ypad * 2, ys * 1.06 + ypad * 2);
   x.fill();
-  x.fillStyle = '#f4ecdc';
+  x.fillStyle = state.covYCol || '#f4ecdc';
   x.fillText(yr, W / 2, yb);
   }
   const csty = COVSTYLES[state.cst || 0] || COVSTYLES[0];
@@ -1589,15 +1595,15 @@ function drawTexts(ctx, L, o) {
   const dtT = diagT(o, T.box);
   if (dtT) { ctx.translate(dtT[0], dtT[1]); ctx.rotate(dtT[2]); ctx.translate(-dtT[0], -dtT[1]); }
   ctx.shadowColor = TXT_SH; ctx.shadowBlur = 12; ctx.shadowOffsetY = 2;
-  const hFontD = 'bold ' + S.h + 'px ' + ff; ctx.fillStyle = TXT_H;
+  const hFontD = 'bold ' + S.h + 'px ' + ff; ctx.fillStyle = state.cheadCol || TXT_H;
   for (let i = 0; i < T.hLines.length; i++) ctx.fillText(T.hLines[i], lineX(T.hLines[i], hFontD), yTop + S.h + i * T.hlh);
-  ctx.font = S.w + 'px ' + ff; ctx.fillStyle = TXT_W;
+  ctx.font = S.w + 'px ' + ff; ctx.fillStyle = state.cwishCol || TXT_W;
   for (let i = 0; i < T.wLines.length; i++) ctx.fillText(T.wLines[i], lineX(T.wLines[i], S.w + 'px ' + ff), yTop + S.gh + 12 + T.hEx + S.w + i * lh);
   ctx.font = 'bold ' + S.f + 'px ' + ff; ctx.fillStyle = TXT_H;
   ctx.fillText(L.fin, lineX(L.fin, 'bold ' + S.f + 'px ' + ff), fy);
   if (L.from) {
     const sig = '\u2014 ' + L.from;
-    ctx.font = 'italic ' + S.f + 'px ' + ff; ctx.fillStyle = TXT_S;
+    ctx.font = 'italic ' + S.f + 'px ' + ff; ctx.fillStyle = state.cfromCol || TXT_S;
     ctx.fillText(sig, lineX(sig, 'italic ' + S.f + 'px ' + ff), fy + sigH - 2);
   }
   ctx.restore();
@@ -2460,6 +2466,70 @@ function buildTcol() {
     });
   }
 }
+function buildCovTcol() {
+  const host = document.getElementById('covTcolBtns'); if (!host) return;
+  host.innerHTML = '';
+  [['auto', 'Авто'], ['light', 'Белый'], ['dark', 'Тёмный']].forEach(function (p) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = (state.covTcm === p[0] ? 'active' : '');
+    b.textContent = p[1];
+    b.addEventListener('click', function () {
+      state.covTcm = p[0];
+      const ac = document.getElementById('covTcolAutoChk'); if (ac) ac.checked = (p[0] === 'auto');
+      buildCovTcol(); COVER_CACHE.clear(); try { refreshUiAccent(); } catch (e9) {}
+      try { drawLive(lastT || 0); } catch (e) {}
+    });
+    host.appendChild(b);
+  });
+  const inv = document.getElementById('covTcolInvChk');
+  if (inv && !inv._bound) {
+    inv._bound = true;
+    inv.addEventListener('change', function () {
+      state.covTci = inv.checked; COVER_CACHE.clear();
+      try { refreshUiAccent(); } catch (e9) {}
+      try { drawLive(lastT || 0); } catch (e) {}
+    });
+  }
+  if (inv) { inv.checked = !!state.covTci; inv.parentElement.style.opacity = (state.covTcm === 'auto') ? '1' : '0.45'; }
+  const ac = document.getElementById('covTcolAutoChk');
+  if (ac && !ac._bound) {
+    ac._bound = true;
+    ac.addEventListener('change', function () {
+      if (ac.checked) { if (state.covTcm !== 'auto') { state.covTcm = 'auto'; buildCovTcol(); } }
+      else if (state.covTcm === 'auto') { state.covTcm = 'light'; buildCovTcol(); }
+      COVER_CACHE.clear();
+      try { refreshUiAccent(); } catch (e9) {}
+      try { drawLive(lastT || 0); } catch (e) {}
+    });
+  }
+  if (ac) ac.checked = (state.covTcm === 'auto');
+}
+function bindCcol(chkId, valId, key) {
+  const chk = document.getElementById(chkId), val = document.getElementById(valId);
+  if (!chk || !val || chk._cc) return;
+  chk._cc = true;
+  chk.checked = !!state[key];
+  val.value = state[key] || '#ffffff';
+  val.style.opacity = chk.checked ? '1' : '0.45';
+  chk.addEventListener('change', function () {
+    state[key] = chk.checked ? val.value : '';
+    val.style.opacity = chk.checked ? '1' : '0.45';
+    COVER_CACHE.clear();
+    try { drawLive(lastT || 0); } catch (e) {}
+  });
+  val.addEventListener('input', function () {
+    if (chk.checked) { state[key] = val.value; COVER_CACHE.clear(); try { drawLive(lastT || 0); } catch (e) {} }
+  });
+}
+function bindAllCcols() {
+  bindCcol('cheadColChk', 'cheadColVal', 'cheadCol');
+  bindCcol('cwishColChk', 'cwishColVal', 'cwishCol');
+  bindCcol('cfromColChk', 'cfromColVal', 'cfromCol');
+  bindCcol('covHColChk', 'covHColVal', 'covHCol');
+  bindCcol('covNColChk', 'covNColVal', 'covNCol');
+  bindCcol('covYColChk', 'covYColVal', 'covYCol');
+}
+try { bindAllCcols(); } catch (e) {}
 function buildOpenFx() {
   const host = document.getElementById('openFx'); if (!host) return;
   host.innerHTML = '';
@@ -2504,10 +2574,11 @@ coverToggle.addEventListener('click', function () {
   if (csGrp) csGrp.style.display = state.cover ? '' : 'none';
   if (ofGrp) ofGrp.style.display = state.cover ? '' : 'none';
   if (cfGrp) cfGrp.style.display = state.cover ? '' : 'none';
+  const ctcGrp = document.getElementById('covTcolGrp'); if (ctcGrp) ctcGrp.style.display = state.cover ? '' : 'none';
   const ctGrp = document.getElementById('covTextGrp');
   if (ctGrp) ctGrp.style.display = state.cover ? '' : 'none';
   if (state.cover) { buildCoverBg(); buildCoverStyle();
-  buildTcol(); buildCoverFont(); buildOpenFx(); }
+  buildTcol(); buildCovTcol(); buildCoverFont(); buildOpenFx(); }
   try { drawLive(lastT || 0); } catch (e) {}
 });
 const nameInput = document.getElementById('name');
@@ -3135,7 +3206,7 @@ function packCompactState() {
     const nm = (state.name || '').trim();
     const fm = (state.from || '').trim();
     if ((state.custom || '').trim() || (state.customHeader || '').trim() || nm.length > 30 || fm.length > 20) return null;
-    if ((state.covHeader || '').trim() || state.covName === false || state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false || state.tci === true) return null;
+    if ((state.covHeader || '').trim() || state.covName === false || state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false || state.tci === true || (state.covTcm && state.covTcm !== 'auto') || state.covTci || state.cheadCol || state.cwishCol || state.cfromCol || state.covHCol || state.covNCol || state.covYCol) return null;
     if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18) return null;
     const b36 = function (n) { return n < 0 ? 'z' : n.toString(36); };
     const FONTS = ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'];
@@ -3252,6 +3323,7 @@ function applySharedState() {
   const covHdrEl = document.getElementById('covHeader'); if (covHdrEl) { covHdrEl.value = state.covHeader || ''; covHdrEl.placeholder = defaultCovHead(); }
   const covChkEl = document.getElementById('covNameChk'); if (covChkEl) covChkEl.checked = state.covName !== false;
   const covYrChkEl = document.getElementById('covYearChk'); if (covYrChkEl) covYrChkEl.checked = state.covYear !== false;
+  ['cheadCol','cwishCol','cfromCol','covHCol','covNCol','covYCol'].forEach(function (k) { const chk = document.getElementById(k + 'Chk'), val = document.getElementById(k + 'Val'); if (chk) chk.checked = !!state[k]; if (val) { val.value = state[k] || '#ffffff'; val.style.opacity = state[k] ? '1' : '0.45'; } });
   const covHSEl = document.getElementById('covHS-val'); if (covHSEl) covHSEl.textContent = (state.covH || 18) + ' pt';
   const covNSEl = document.getElementById('covNS-val'); if (covNSEl) covNSEl.textContent = (state.covN || 14) + ' pt';
   COVER_CACHE.clear();
@@ -3288,10 +3360,11 @@ function applySharedState() {
     if (csGrp) csGrp.style.display = '';
     if (ofGrp) ofGrp.style.display = '';
     if (cfGrp) cfGrp.style.display = '';
+    const ctcGrp2 = document.getElementById('covTcolGrp'); if (ctcGrp2) ctcGrp2.style.display = '';
     const ctGrp2 = document.getElementById('covTextGrp');
     if (ctGrp2) ctGrp2.style.display = '';
     buildCoverBg(); buildCoverStyle();
-  buildTcol(); buildCoverFont(); buildOpenFx();
+  buildTcol(); buildCovTcol(); buildCoverFont(); buildOpenFx();
   }
   const setSl = function (id, key, fix) {
     const el = document.getElementById('sl-' + id);
