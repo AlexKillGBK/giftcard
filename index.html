@@ -454,6 +454,7 @@ function mixHex(a, b, k) {
 }
 function rgbaOf(h, a) { return 'rgba(' + parseInt(h.slice(1,3),16) + ',' + parseInt(h.slice(3,5),16) + ',' + parseInt(h.slice(5,7),16) + ',' + a + ')'; }
 let TXT_TONE = null, TXT_SHTONE = null, TXT_ZONE_LUM = null;
+let CUR_PAIR = null, CUR_DARK = false;
 const ZONE_CACHE = { k: '', t: 0, v: null };
 function measureZoneLum(ctx, box) {
   if (!ctx || !ctx.canvas || !box || !(box[2] > 4) || !(box[3] > 4)) return null;
@@ -469,35 +470,56 @@ function measureZoneLum(ctx, box) {
   ZONE_CACHE.k = k; ZONE_CACHE.t = now; ZONE_CACHE.v = v;
   return v;
 }
+function pushContrast(hex, bgLum, target, dir) {
+  for (let p = 1; p <= 20; p++) {
+    const c = dir > 0 ? mixHex(hex, '#ffffff', p / 20) : mixHex(hex, '#000000', p / 20);
+    const l = hexLum(c) / 255, b = bgLum / 255;
+    const cr = l > b ? (l + 0.05) / (b + 0.05) : (b + 0.05) / (l + 0.05);
+    if (cr >= target) return c;
+  }
+  return dir > 0 ? '#ffffff' : '#000000';
+}
 function setTextColors(tone, shTone, darkSide, zoneLum) {
   TXT_TONE = tone; TXT_SHTONE = shTone;
   let side = darkSide;
-  if (state.tcm === 'light') side = false;
-  else if (state.tcm === 'dark') side = true;
+  if (state.tcm === 'light') side = true;
+  else if (state.tcm === 'dark') side = false;
   else if (typeof zoneLum === 'number' && isFinite(zoneLum)) side = zoneLum < 132;
   if (typeof side !== 'boolean') side = hexLum(tone) >= 128;
   if (state.tcm === 'auto' && state.tci === true) { const t2 = tone; tone = shTone; shTone = t2; side = !side; }
+  const bgl = (typeof zoneLum === 'number' && isFinite(zoneLum)) ? zoneLum : (side ? 40 : 210);
   if (side) {
-    TXT_H = mixHex(tone, '#ffffff', 0.9);
-    TXT_W = mixHex(tone, '#ffffff', 0.82);
-    TXT_S = mixHex(tone, '#ffffff', 0.72);
-    TXT_SH = (state.tcm === 'auto' && shTone) ? rgbaOf(shTone, 0.8) : 'rgba(0,0,0,0.8)';
+    TXT_H = pushContrast(tone, bgl, 4.8, 1);
+    TXT_W = pushContrast(tone, bgl, 4.2, 1);
+    TXT_S = pushContrast(tone, bgl, 3.4, 1);
+    TXT_SH = shTone ? rgbaOf(shTone, 0.8) : 'rgba(0,0,0,0.8)';
   } else {
-    TXT_H = mixHex(tone, '#000000', 0.74);
-    TXT_W = mixHex(tone, '#000000', 0.62);
-    TXT_S = mixHex(tone, '#000000', 0.48);
-    TXT_SH = (state.tcm === 'auto' && shTone) ? rgbaOf(shTone, 0.55) : 'rgba(255,255,255,0.55)';
+    TXT_H = pushContrast(tone, bgl, 4.8, -1);
+    TXT_W = pushContrast(tone, bgl, 4.2, -1);
+    TXT_S = pushContrast(tone, bgl, 3.4, -1);
+    TXT_SH = shTone ? rgbaOf(shTone, 0.6) : 'rgba(255,255,255,0.55)';
   }
+  TXT_H = mixHex(TXT_H, tone, 0.16);
 }
 function setUiColors(tone) {
   const stl = document.documentElement.style;
-  if (hexLum(tone) < 128) {
-    stl.setProperty('--accTxt', mixHex(tone, '#ffffff', 0.55));
-    stl.setProperty('--accOn', mixHex(tone, '#ffffff', 0.72));
-  } else {
-    stl.setProperty('--accTxt', tone);
-    stl.setProperty('--accOn', '#20242e');
-  }
+  stl.setProperty('--accTxt', pushContrast(tone, 33, 4.6, 1));
+  const dir = hexLum(tone) >= 140 ? -1 : 1;
+  stl.setProperty('--accOn', pushContrast(tone, hexLum(tone), 4.5, dir));
+}
+function refreshUiAccent() {
+  if (!CUR_PAIR) return;
+  let tone = CUR_DARK ? CUR_PAIR[0] : CUR_PAIR[1];
+  if (state.tcm === 'auto' && state.tci === true) tone = CUR_DARK ? CUR_PAIR[1] : CUR_PAIR[0];
+  ACC_HEX = tone;
+  ACC_RGB = parseInt(tone.slice(1,3),16) + ',' + parseInt(tone.slice(3,5),16) + ',' + parseInt(tone.slice(5,7),16);
+  setUiColors(tone);
+  const stl = document.documentElement.style;
+  stl.setProperty('--acc', ACC_HEX); stl.setProperty('--accRGB', ACC_RGB);
+  try {
+    const st = COVSTYLES.filter(function (c) { return c.n === 'Праздник'; })[0];
+    if (st) { st.b = ACC_HEX; st.c = ACC_HEX; }
+  } catch (e) {}
 }
 function flatPal(pal) {
   if (!pal || !pal.length) return [58,48,80, 36,28,56, 16,12,28];
@@ -535,11 +557,12 @@ function applyPair(cat, n) {
   if (!pair) return false;
   const imgLum = (hexLum(pair[0]) + hexLum(pair[1])) / 2;
   const darkImg = imgLum < 128;
+  CUR_PAIR = [pair[0], pair[1]]; CUR_DARK = darkImg;
   const tone = darkImg ? pair[0] : pair[1];
   ACC_HEX = tone;
   ACC_RGB = parseInt(tone.slice(1,3),16) + ',' + parseInt(tone.slice(3,5),16) + ',' + parseInt(tone.slice(5,7),16);
   setTextColors(tone, darkImg ? pair[1] : pair[0], darkImg);
-  setUiColors(tone);
+  refreshUiAccent();
   const stl = document.documentElement.style;
   stl.setProperty('--acc', ACC_HEX); stl.setProperty('--accRGB', ACC_RGB);
   try {
@@ -579,7 +602,9 @@ function applyAccentForIdx(idx) {
       }
     } catch (e2) {}
     if (ds === null) { ds = hexLum(ACC_HEX) < 128; toneL = toneD = ACC_HEX; }
+    CUR_PAIR = [toneL, toneD]; CUR_DARK = ds;
     setTextColors(ds ? toneL : toneD, ds ? toneD : toneL, ds);
+    refreshUiAccent();
     const st = COVSTYLES.filter(function (c) { return c.n === 'Праздник'; })[0];
     if (st) { st.b = ACC_HEX; st.c = ACC_HEX; }
   } catch (e) {}
@@ -1541,7 +1566,7 @@ function drawTexts(ctx, L, o) {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const dtT = diagT(o, T.box);
   if (dtT) { ctx.translate(dtT[0], dtT[1]); ctx.rotate(dtT[2]); ctx.translate(-dtT[0], -dtT[1]); }
-  ctx.shadowColor = TXT_SH; ctx.shadowBlur = 5; ctx.shadowOffsetY = 1.5;
+  ctx.shadowColor = TXT_SH; ctx.shadowBlur = 12; ctx.shadowOffsetY = 2;
   const hFontD = 'bold ' + S.h + 'px ' + ff; ctx.fillStyle = TXT_H;
   for (let i = 0; i < T.hLines.length; i++) ctx.fillText(T.hLines[i], lineX(T.hLines[i], hFontD), yTop + S.h + i * T.hlh);
   ctx.font = S.w + 'px ' + ff; ctx.fillStyle = TXT_W;
@@ -2379,7 +2404,8 @@ function buildTcol() {
     b.addEventListener('click', function () {
       state.tcm = p[0];
       const ac = document.getElementById('tcolAutoChk'); if (ac) ac.checked = (p[0] === 'auto');
-      buildTcol(); try { drawLive(lastT || 0); } catch (e) {}
+      buildTcol(); try { refreshUiAccent(); } catch (e9) {}
+      try { drawLive(lastT || 0); } catch (e) {}
     });
     host.appendChild(b);
   });
@@ -2388,6 +2414,7 @@ function buildTcol() {
     inv._bound = true;
     inv.addEventListener('change', function () {
       state.tci = inv.checked;
+      try { refreshUiAccent(); } catch (e9) {}
       try { drawLive(lastT || 0); } catch (e) {}
     });
   }
@@ -2398,6 +2425,7 @@ function buildTcol() {
     ac.addEventListener('change', function () {
       if (ac.checked) { if (state.tcm !== 'auto') { state.tcm = 'auto'; buildTcol(); } }
       else if (state.tcm === 'auto') { state.tcm = 'light'; buildTcol(); }
+      try { refreshUiAccent(); } catch (e9) {}
       try { drawLive(lastT || 0); } catch (e) {}
     });
   }
