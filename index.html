@@ -1,4 +1,4 @@
-<!-- giftcard build v46 2027-01-02: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v47 2027-01-02: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -331,6 +331,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   });
   var caps = (best && bestDist <= 31) ? best.caps : NEUTRAL;
   function startSplash() {
+    sp.style.visibility = '';
     var t0 = Date.now(), ci = 0, p = 0, done = false, loaded = false;
   cap.textContent = caps[0];
   var capT = setInterval(function () { if (!done) cap.textContent = caps[ci = (ci + 1) % caps.length]; }, 900);
@@ -421,7 +422,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 <div class="optname">Шрифт подписи</div><div class="optbtns" id="fontFR"></div>
 <div class="optname" style="margin-top:10px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="dtOnChk"> Указать дату</label></div>
 <div id="dtFields" style="display:none">
-<div class="optname" style="margin-top:6px">Дата</div><div class="dtrow dtwheel-row"><div class="dtwheel" id="dtwD"><div class="dtlbl">День</div><div class="dtw-body" id="dtbD"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="dtwheel" id="dtwM"><div class="dtlbl">Месяц</div><div class="dtw-body" id="dtbM"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="dtwheel" id="dtwY"><div class="dtlbl">Год</div><div class="dtw-body" id="dtbY"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="optname">Формат</div><div class="optbtns" id="dtFmt"></div>
+<div class="optname" style="margin-top:6px">Дата</div><div class="dtrow dtwheel-row"><div class="dtwheel" id="dtwD"><div class="dtlbl">День</div><div class="dtw-body" id="dtbD"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="dtwheel" id="dtwM"><div class="dtlbl">Месяц</div><div class="dtw-body" id="dtbM"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="dtwheel" id="dtwY"><div class="dtlbl">Год</div><div class="dtw-body" id="dtbY"><div class="dtw-cursor" aria-hidden="true"></div></div></div></div><div class="optname">Формат</div><div class="optbtns" id="dtFmt"></div>
 <div class="optname">Расположение</div><div class="optbtns" id="dtPos"></div>
 <div class="optname">Размер даты</div><div class="optbtns ptrow"><button type="button" id="dts-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="dts-val" class="ptval">14 pt</span><button type="button" id="dts-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="optname">Шрифт даты</div><div class="optbtns" id="fontDT"></div>
