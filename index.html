@@ -1,4 +1,4 @@
-<!-- giftcard build v41 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v42 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -3068,8 +3068,8 @@ function buildBtnGroupDt(hostId, list, key) {
   host.innerHTML = '';
   list.forEach(function (p) {
     const b = document.createElement('button'); b.type = 'button';
-    b.className = (state[key] === p[0] ? 'active' : '');
-    b.textContent = p[1];
+    if (p[2]) { b.className = (state[key] === p[0] ? 'icn active' : 'icn'); b.innerHTML = p[2]; b.setAttribute('title', p[1]); b.setAttribute('aria-label', p[1]); }
+    else { b.className = (state[key] === p[0] ? 'active' : ''); b.textContent = p[1]; }
     b.addEventListener('click', function () { state[key] = p[0]; buildBtnGroupDt(hostId, list, key); try { drawLive(lastT || 0); } catch (e) {} });
     host.appendChild(b);
   });
@@ -3082,8 +3082,8 @@ function syncDtUI() {
   const de = document.getElementById('dtDate');
   if (de) { if (!state.dtD) { const d = new Date(); const p = function (n) { return (n < 10 ? '0' : '') + n; }; state.dtD = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); } de.value = state.dtD; }
   const sv = document.getElementById('dts-val'); if (sv) sv.textContent = (state.dtS || 14) + ' pt';
-  buildBtnGroupDt('dtFmt', [['dot', 'ДД.ММ.ГГГГ'], ['slash', 'ДД/ММ/ГГГГ'], ['word', '01 января 2027']], 'dtF');
-  buildBtnGroupDt('dtPos', [['left', 'Слева'], ['right', 'Справа'], ['above', 'Над подписью'], ['below', 'Под подписью']], 'dtP');
+  buildBtnGroupDt('dtFmt', [['dot', '01.01.2027'], ['slash', '01/01/2027'], ['word', '01 янв 2027']], 'dtF');
+  buildBtnGroupDt('dtPos', [['left', 'Слева от подписи', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="6.5" width="4.5" height="5" rx="1.2" fill="currentColor"/><rect x="10.5" y="7.5" width="9" height="3" rx="1.2" fill="currentColor"/></svg>'], ['right', 'Справа от подписи', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.5" y="7.5" width="9" height="3" rx="1.2" fill="currentColor"/><rect x="15.5" y="6.5" width="4.5" height="5" rx="1.2" fill="currentColor"/></svg>'], ['above', 'Над подписью', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9.5" y="4" width="5" height="4" rx="1.2" fill="currentColor"/><rect x="4.5" y="11" width="15" height="3" rx="1.2" fill="currentColor"/></svg>'], ['below', 'Под подписью', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.5" y="4" width="15" height="3" rx="1.2" fill="currentColor"/><rect x="9.5" y="10" width="5" height="4" rx="1.2" fill="currentColor"/></svg>']], 'dtP');
   try { buildBlockFonts(); } catch (e) {}
 }
 (function bindDt() {
