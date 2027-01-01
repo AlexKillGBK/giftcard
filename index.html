@@ -1,4 +1,4 @@
-<!-- giftcard build v16 2027-01-01 15:10: holiday list selection contrast (acc bg + accOn text), tcol labels in row, auto holiday by date + day-after option -->
+<!-- giftcard build v18: быстрые кнопки под «Составить»: В стихах + иконки скачать/поделиться
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -184,11 +184,18 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   .creator-foot a.cf-tg:hover { background:#1f93d6; }
   .creator-foot a.cf-tg:active { transform:scale(.94); }
   .creator-foot a.cf-tg svg { width:17px; height:17px; display:block; }
+  .actions.quickbar { display: flex; gap: 8px; margin: 8px auto 0; max-width: 680px; }
+  .actions.quickbar button { flex: 1 1 auto; min-width: 0; padding: 12px 10px; border-radius: 10px; font-size: 15px; }
+  .actions.quickbar .icob { flex: 0 0 48px; width: 48px; padding: 12px 0; display: inline-flex; align-items: center; justify-content: center; }
+  @media (max-width: 560px) {
+    .actions.quickbar button { flex: 1 1 auto; padding: 12px 10px; }
+    .actions.quickbar .icob { flex: 0 0 48px; padding: 12px 0; }
+  }
 </style>
 </head>
 <body>
 
-<div class="hselwrap"><label>Праздник</label><select id="hsel" style="display:none"></select><label style="display:flex;align-items:center;gap:6px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#b9c2d8;cursor:pointer;white-space:nowrap"><input type="checkbox" id="autoDayChk"> День после</label><div class="hselsel" style="position:relative"><div id="hselBtn" class="hselbtn" role="button" tabindex="0"><span id="hselLabel">Праздник</span><span class="hselcaret"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div id="hselList" class="hsellist" style="display:none"></div></div></div>
+<div class="hselwrap"><label>Праздник</label><select id="hsel" style="display:none"></select><div class="hselsel" style="position:relative"><div id="hselBtn" class="hselbtn" role="button" tabindex="0"><span id="hselLabel">Праздник</span><span class="hselcaret"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div id="hselList" class="hsellist" style="display:none"></div></div></div>
 <div class="sub">Впишите имя — открытка сама подберёт слова и картинку.<br>Клик по открытке запустит залп в этом месте (салют) или огонь (бенгальские огни).</div>
 <div class="greetwrap" id="greetwrap" style="display:none"><label>Кого поздравляем</label><div class="gbtns"><button type="button" id="gr-f" class="on">Женщину</button><button type="button" id="gr-m">Мужчину</button></div></div>
 
@@ -198,6 +205,11 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 <div class="rightcol">
 <div class="card"><div id="dimlayer"></div><canvas id="card" width="800" height="560"></canvas></div>
 <div class="strip-host" id="strip-host"></div><button type="button" class="b-main" id="gen">Составить поздравление</button>
+<div class="actions quickbar">
+  <button type="button" class="b-jpg" id="verse">В стихах</button>
+  <button type="button" class="b-jpg icob" id="dlBtn" aria-label="Скачать"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></button>
+  <button type="button" class="b-jpg icob" id="shareTg" aria-label="Поделиться"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M4 20h16"/></svg></button>
+</div>
 </div>
 <div class="panel">
   <div class="status" id="status">Из набора: нажмите «Составить», чтобы собрать поздравление из заготовок</div>
@@ -287,9 +299,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   </div>
 <div class="bgstrip" id="bgstrip"></div>
   <input type="file" id="bgfile" accept="image/*" style="display:none">
-  <div class="actions">
-    <button type="button" class="b-jpg" id="verse">В стихах</button>
-    <button type="button" class="b-jpg" id="dlBtn">Скачать</button><button type="button" class="b-jpg" id="shareTg">Поделиться</button>
+  <div class="actions" id="oldacts">
 <div class="modal" id="dlModal" hidden><div class="mbox"><div class="mtitle">Скачать открытку</div><div class="dlrow"><button type="button" class="b-jpg" id="jpg">JPEG</button><button type="button" class="b-gif" id="gif">GIF</button><button type="button" class="b-jpg" id="cardSite">HTML</button></div><button type="button" class="mclose" id="dlClose">Закрыть</button></div></div>
 <div class="modal" id="shModal" hidden><div class="mbox"><div class="mtitle">Поделиться открыткой</div><div class="shrow"><button type="button" class="shbtn" id="sTg"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4c.2-1-.7-1.8-1.6-1.4L2.7 9.9c-1 .4-1 1.8.1 2.1l4.4 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.5 3.3c.9.6 2.1.2 2.3-.9l1.7-14.5zM9.2 13.1l8.8-5.6c.2-.1.4.2.2.3l-7.3 6.6-.3 3-1.4-4.3z"/></svg>Telegram</button><button type="button" class="shbtn" id="sWa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.2.6.8 2 .9 2.1.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.9-.1 1.6z"/></svg>WhatsApp</button><button type="button" class="shbtn" id="sVk"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13 18.4c-6.2 0-9.7-4.2-9.9-11.2h3.1c.1 5.2 2.4 7.4 4.2 7.9V7.2h2.9v4.4c1.8-.2 3.6-2.2 4.2-4.4h2.9c-.5 2.7-2.5 4.8-3.8 5.6 1.3.7 3.6 2.5 4.4 5.6h-3.2c-.6-2-2.3-3.5-4.5-3.8v3.8h-.3z"/></svg>ВКонтакте</button><button type="button" class="shbtn" id="sMax"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M12 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4.1a3.9 3.9 0 1 1 0 7.8 3.9 3.9 0 0 1 0-7.8Z"/><path d="M4.39 13.47 3.2 19.8l6.33-1.19Z"/></svg>MAX</button></div><button type="button" class="mclose" id="shClose">Закрыть</button></div></div>
   </div>
@@ -422,7 +432,7 @@ function buildCovHeads() {
     host.appendChild(b);
   });
 }
-const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, autoDayAfter: false, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, fwN: 14, spkN: 4, spkS: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garCount: 3, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic' };
+const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, fwN: 14, spkN: 4, spkS: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garCount: 3, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic' };
 const DEFAULTS = JSON.parse(JSON.stringify(state));
 const decks = {};
 function makeDeck(n) {
@@ -788,7 +798,7 @@ function nextHoliday() {
       if (dist > 0 && dist < bestD) { bestD = dist; best = i; }
     }
   });
-  if (state.autoDayAfter) {
+  {
     let act = -1, actDist = 9;
     HOLIDAYS.forEach(function (H, i) {
       if (!H.rule) return;
@@ -3215,7 +3225,7 @@ function b64d(str) {
 }
 const SHARE_KEYS = ['holiday', 'name', 'from', 'custom', 'customHeader', 'ptH', 'ptW', 'ptF', 'bg', 'hi', 'wi', 'fi', 'vi', 'pt', 'font', 'place', 'align', 'diag', 'mode', 'genMode',
   'snowN', 'snowV', 'snowA', 'fwN', 'spkN', 'spkS', 'flN', 'flS', 'flV', 'plN', 'plS', 'plV', 'garN', 'garV', 'garCount', 'garShape', 'garCol', 'garSide',
-  'cover', 'coverT', 'coverBg', 'cs', 'cst', 'oFx', 'cfont', 'covHeader', 'covName', 'covYear', 'covHeadAuto', 'covH', 'covN', 'tcm', 'cframe', 'tci', 'autoDayAfter'];
+  'cover', 'coverT', 'coverBg', 'cs', 'cst', 'oFx', 'cfont', 'covHeader', 'covName', 'covYear', 'covHeadAuto', 'covH', 'covN', 'tcm', 'cframe', 'tci'];
 
 function packCompactState() {
   try {
@@ -3582,16 +3592,6 @@ applySharedState();
   if (sel) {
     sel.innerHTML = HOLIDAYS.map(function (H, i) { return '<option value="' + i + '">' + H.name + '</option>'; }).join('');
     sel.addEventListener('change', function () { setHoliday(+sel.value); });
-    const ad = document.getElementById('autoDayChk');
-    if (ad) {
-      ad.checked = !!state.autoDayAfter;
-      ad.addEventListener('change', function () {
-        state.autoDayAfter = ad.checked;
-        state.holiday = nextHoliday();
-        DEFAULTS.holiday = state.holiday;
-        setHoliday(state.holiday);
-      });
-    }
     const hb = document.getElementById('hselBtn'), hl = document.getElementById('hselList');
     if (hb && hl) {
       hl.innerHTML = HOLIDAYS.map(function (H, i) { return '<div class="hli" data-i="' + i + '">' + H.name + '</div>'; }).join('');
