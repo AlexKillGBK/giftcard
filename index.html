@@ -1,4 +1,4 @@
-<!-- giftcard build v13 2026-12-31 22:15: telegram icon in brand colors, restyled holiday dropdown (filled field + floating menu, accent tones), SVG chevron -->
+<!-- giftcard build v15 2027-01-01 05:20: auto = light text + dark backing (card & cover), backing tone = dark pair tone -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -501,20 +501,22 @@ function setTextColors(tone, shTone, darkSide, zoneLum) {
   let side = darkSide;
   if (state.tcm === 'light') side = true;
   else if (state.tcm === 'dark') side = false;
-  else if (typeof zoneLum === 'number' && isFinite(zoneLum)) side = zoneLum < 132;
+  else if (state.tcm === 'auto') side = true;
   if (typeof side !== 'boolean') side = hexLum(tone) >= 128;
   if (state.tcm === 'auto' && state.tci === true) { const t2 = tone; tone = shTone; shTone = t2; side = !side; }
   const bgl = (typeof zoneLum === 'number' && isFinite(zoneLum)) ? zoneLum : (side ? 40 : 210);
+  const _dkT = (shTone && hexLum(shTone) <= hexLum(tone)) ? shTone : tone;
+  const _ltT = (shTone && hexLum(shTone) > hexLum(tone)) ? shTone : tone;
   if (side) {
     TXT_H = pushContrast(tone, bgl, 3.4, 1);
     TXT_W = pushContrast(tone, bgl, 3.0, 1);
     TXT_S = pushContrast(tone, bgl, 2.6, 1);
-    TXT_SH = shTone ? rgbaOf(shTone, 0.8) : 'rgba(0,0,0,0.8)';
+    TXT_SH = _dkT ? rgbaOf(_dkT, 0.8) : 'rgba(0,0,0,0.8)';
   } else {
     TXT_H = pushContrast(tone, bgl, 3.4, -1);
     TXT_W = pushContrast(tone, bgl, 3.0, -1);
     TXT_S = pushContrast(tone, bgl, 2.6, -1);
-    TXT_SH = shTone ? rgbaOf(shTone, 0.6) : 'rgba(255,255,255,0.55)';
+    TXT_SH = _ltT ? rgbaOf(_ltT, 0.6) : 'rgba(255,255,255,0.55)';
   }
   TXT_H = mixHex(TXT_H, tone, 0.16);
 }
@@ -1179,15 +1181,12 @@ function coverBitmap(W, H) {
   const ff = FONTS[state.cfont] || FONTS[state.font] || FONTS.classic;
   x.shadowBlur = 0;
   const _cp = (CUR_PAIR && CUR_PAIR.length === 2) ? CUR_PAIR : [ACC_HEX, ACC_HEX];
-  let _ct = CUR_DARK ? _cp[0] : _cp[1];
-  let _cs = CUR_DARK ? _cp[1] : _cp[0] || ACC_HEX;
-  let _cl = !!CUR_DARK;
   const _cm = state.covTcm || state.tcm || 'auto';
   const _ci = state.covTcm ? !!state.covTci : !!state.tci;
-  if (_cm === 'light') _cl = true;
-  else if (_cm === 'dark') _cl = false;
-  else if (_cm === 'auto' && _ci) _cl = !_cl;
-  if (!_cl) { const _sw = _ct; _ct = _cs; _cs = _sw; }
+  let _cl = (_cm === 'auto') ? true : (_cm === 'light');
+  if (_cm === 'auto' && _ci) _cl = false;
+  const _ct = _cl ? _cp[0] : _cp[1];
+  const _cs = _cl ? _cp[1] : (_cp[0] || ACC_HEX);
   const _cd = _cl ? 1 : -1, _cb = _cl ? 40 : 210;
   x.fillStyle = state.covHCol || pushContrast(_ct, _cb, 3.4, _cd);
   const _shc = state.covHCol ? (hexLum(state.covHCol) >= 128 ? 'rgba(8,10,20,0.8)' : 'rgba(245,244,235,0.8)') : rgbaOf(_cs, 0.8);
