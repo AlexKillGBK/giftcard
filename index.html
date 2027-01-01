@@ -1,4 +1,4 @@
-<!-- giftcard build v28 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
+<!-- giftcard build v29 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -3737,13 +3737,13 @@ function buildShareLinks() {
   const payload = b64e(JSON.stringify(pick));
   const comp = packCompactState();
   const param = comp || payload;
-  const url = (location.href.split('#')[0].split('?')[0]) + (param ? '?v=' + param + '&t=' + Date.now() : '');
+  const url = (location.href.split('#')[0].split('?')[0]) + (param ? '?v=' + param : '');
   if (!/^https?:/i.test(location.href)) {
     statusEl.textContent = 'Ссылку нельзя собрать с локального файла: сначала выложите открытку на хостинг с HTTPS (GitHub Pages, Vercel), откройте её в браузере — и кнопка заработает';
     return null;
   }
   const nm = (state.name || '').trim();
-  const text = (nm ? 'Открытка для ' + nm : 'Новогодняя открытка') + ' — откройте по ссылке!';
+  const text = nm ? 'Открытка для ' + nm + '!' : 'Вам отправили открытку!';
   const link = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
   return { url: url, text: text, tg: link };
 }
@@ -3804,19 +3804,19 @@ if (sbTg) sbTg.addEventListener('click', function () {
           if (data && data.action === 'pick_chat' && data.url) {
             let botUrl = String(data.url).replace('n_y_giftcard', 'giftcard');
             if (!/[?&]v=/.test(botUrl) && ls && ls.url && /^https?:/i.test(ls.url)) botUrl = ls.url;
-            const pickLink = 'https://t.me/share/url?url=' + encodeURIComponent(botUrl);
+            const pickLink = 'https://t.me/share/url?url=' + encodeURIComponent(botUrl) + '&text=' + encodeURIComponent(ls.text);
             if (tg && tg.openTelegramLink) tg.openTelegramLink(pickLink); else window.open(pickLink, '_blank');
-            cls(); showDone('Выберите чат получателя в открывшемся окне 🎄');
+            cls(); showDone('Выберите чат получателя в открывшемся окне 🎄 Чтобы бот дальше отправлял открытку сам — один раз нажмите «Старт» в боте');
             return;
           }
           if (!data || !data.ok) { sendDataAttempt(); return; }
-          cls(); showDone('Откройте чат с ботом — там открытка 🎄 Скопируйте сообщение с открыткой и перешлите его получателю');
+          cls(); showDone('Открытка улетела в ваш чат с ботом — перешлите её сообщение получателю');
         })
         .catch(function (err) {
-          if (sendDataAttempt()) return;
-          // Сервер бота недоступен: запасной путь — окно пересылки
+          // Сервер бота недоступен или отправка не удалась: сразу окно пересылки —
+          // sendData при запуске по прямой ссылке Telegram молча игнорирует
           if (tg && tg.openTelegramLink) tg.openTelegramLink(ls.tg); else window.open(ls.tg, '_blank');
-          cls(); showDone('Бот недоступен — открылось окно пересылки: перешлите открытку оттуда получателю', true);
+          cls(); showDone('Сервер не ответил — открылось окно пересылки: выберите чат получателя', true);
         });
       return;
     }
@@ -3925,7 +3925,7 @@ applyTokenState();
   if (!isView) return;
   const css = document.createElement('style');
   css.textContent = 'body{background:#1a140f!important;margin:0!important;min-height:100vh!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:10px!important}' +
-    '.hselwrap,.panel,.strip-host,.status,.bgstrip,.optgrp,.cardwrap-note,h1,.sub,#gen{display:none!important}' +
+    '.hselwrap,.panel,.strip-host,.status,.bgstrip,.optgrp,.cardwrap-note,h1,.sub,#gen,.actions{display:none!important}' +
     '.layout{max-width:none!important;width:100%!important;padding:0!important}' +
     '.rightcol{width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}' +
     '.card{width:min(92vw,860px)!important;margin:0!important;position:relative!important}';
