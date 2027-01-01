@@ -1,4 +1,4 @@
-<!-- giftcard build v45 2027-01-02: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v46 2027-01-02: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -47,7 +47,7 @@
 <style>:root { color-scheme: dark;--acc:#f7c948;--accRGB:247,201,72;--accTxt:#f7c948;--accOn:#20242e}
 body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body.masc .greetwrap label{opacity:.75}
 .greetwrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px auto 2px;max-width:820px}.greetwrap label{font-size:15px;opacity:.85;white-space:nowrap}.gbtns{display:flex;gap:8px}.gbtns button{cursor:pointer;padding:7px 18px;border-radius:20px;border:1px solid var(--acc,#f7c948);background:transparent;color:#eee;font:inherit;font-size:15px}.gbtns button.on{background:var(--acc,#f7c948);color:var(--accOn,#1c1c1c);font-weight:600}
-.dtrow{display:flex;gap:6px;max-width:330px;margin-top:4px}.dtlbl{font-size:11px;color:#8f98ab;text-align:center;letter-spacing:.4px}.dtwheel{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;user-select:none;-webkit-user-select:none;touch-action:none}.dtw-arr{padding:5px 2px;color:var(--acc);opacity:.92;justify-content:center}.dtw-arr svg{width:20px;height:16px}.dtw-body{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:rgba(10,12,20,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}.dtw-row{padding:6px 0;text-align:center;font-size:15px;line-height:1.3;color:#8f98ab;cursor:pointer}.dtw-cur{color:var(--accOn);font-weight:700;font-size:16px;background:var(--acc);border-radius:9px;cursor:default;animation:dtwp .16s ease}@keyframes dtwp{from{opacity:.4}to{opacity:1}}.hselwrap{display:flex;align-items:center;gap:10px;margin:6px auto 2px;max-width:680px;justify-content:center}
+.dtrow{display:flex;gap:6px;max-width:330px;margin-top:4px}.dtlbl{font-size:11px;color:#8f98ab;text-align:center;letter-spacing:.4px}.dtwheel{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;user-select:none;-webkit-user-select:none}.dtw-body{position:relative;height:102px;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scrollbar-width:none;-ms-overflow-style:none;border-radius:12px;background:rgba(10,12,20,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);touch-action:pan-y}.dtw-body::-webkit-scrollbar{display:none}.dtw-cursor{position:sticky;top:34px;height:0;z-index:2;pointer-events:none}.dtw-cursor::before{content:'';position:absolute;left:5px;right:5px;top:0;height:34px;border:2px solid var(--acc);border-radius:9px}.dtw-row{height:34px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#8f98ab;scroll-snap-align:center;cursor:pointer}.dtw-cur{color:var(--acc);font-weight:700}.hselwrap{display:flex;align-items:center;gap:10px;margin:6px auto 2px;max-width:680px;justify-content:center}
 .hselwrap label{font-size:14px;color:#b9c2d8}
 #hsel{background:#1c2233;color:#eef2ff;border:1px solid var(--acc);border-radius:10px;padding:8px 12px;font-size:15px;font-family:inherit;cursor:pointer;min-width:220px}.hselbtn{background:#1c2233;color:#eef2ff;border:1.5px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;font-size:15px;font-family:inherit;cursor:pointer;min-width:240px;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .2s ease,border-color .2s ease}.hselbtn:hover,.hselsel.open .hselbtn{background:#242b42;border-color:var(--acc)}.hsellist{position:absolute;top:calc(100% + 8px);left:0;width:100%;min-width:240px;background:#1e2436;border:none;border-radius:16px;max-height:320px;overflow:auto;z-index:90;box-shadow:0 18px 48px rgba(0,0,0,.6);padding:6px;animation:hseldrop .18s ease}@keyframes hseldrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}.hsellist::-webkit-scrollbar{width:6px}.hsellist::-webkit-scrollbar-thumb{background:rgba(var(--accRGB),.35);border-radius:3px}.hsellist::-webkit-scrollbar-track{background:transparent}.hli{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:15px;color:#eef2ff;cursor:pointer;border-radius:10px;transition:background .15s ease,color .15s ease}.hli:hover{background:rgba(var(--accRGB),.1)}.hli.on{background:rgba(var(--accRGB),.92);color:var(--accOn);font-weight:700}.hli.on::after{content:'✓';font-size:14px}.hselcaret{display:inline-flex;color:var(--acc);opacity:1;transition:transform .22s ease}.hselsel.open .hselcaret{transform:rotate(180deg)}
 
@@ -248,6 +248,52 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   var sp = document.getElementById('splash');
   if (!sp) return;
   var fill = document.getElementById('splFill'), cap = document.getElementById('splCap');
+  sp.style.visibility = 'hidden';
+  var CFGC = { ny:12, xmas:12, feb23:12, womens:12, vday:12, vdaym:20, russia:12, oil:12, victory:12, bday:12, april1:12, teacher:12, may1:12 };
+  var ALL_PATHS = [];
+  (function () { var ks = Object.keys(CFGC); for (var i = 0; i < ks.length; i++) { var cat = ks[i]; for (var n = 1; n <= CFGC[cat]; n++) ALL_PATHS.push('img/' + cat + '_' + n + '.jpg'); } })();
+  var GC_CAN_CACHE = /^https?:/.test(location.protocol) && !!window.caches;
+  window.GC_IMG_CACHE = (function () {
+    if (!GC_CAN_CACHE) return null;
+    var ready = caches.open('giftcard-img-v1').catch(function () { return null; });
+    function toObj(r, cb) { r.blob().then(function (b) { try { cb(URL.createObjectURL(b)); } catch (e) { cb(null); } }, function () { cb(null); }); }
+    function put(u, cb) {
+      ready.then(function (c) {
+        if (!c) { cb(null); return; }
+        c.match(u).then(function (r) {
+          if (r) { toObj(r, cb); return; }
+          fetch(u).then(function (nr) {
+            if (!nr || !nr.ok) { cb(null); return; }
+            try { c.put(u, nr.clone()).catch(function () {}); } catch (e) {}
+            toObj(nr, cb);
+          }, function () { cb(null); });
+        }, function () { cb(null); });
+      });
+    }
+    return { ready: ready, put: put };
+  })();
+  function gcAllCached(done) {
+    if (!GC_CAN_CACHE) { done(false); return; }
+    caches.open('giftcard-img-v1').then(function (c) {
+      var jobs = ALL_PATHS.map(function (p) { return c.match(p).then(function (r) { return !!r; }, function () { return false; }); });
+      Promise.all(jobs).then(function (a) { done(a.every(Boolean)); }, function () { done(false); });
+    }, function () { done(false); });
+  }
+  function warmAll() {
+    if (!GC_CAN_CACHE) return;
+    caches.open('giftcard-img-v1').then(function (c) {
+      var queue = ALL_PATHS.slice(), active = 0;
+      function next() {
+        if (!queue.length || active >= 4) return;
+        var u = queue.shift();
+        active++;
+        c.match(u).then(function (r) { return r ? null : fetch(u); }, function () { return null; }).then(function (nr) {
+          if (nr && nr.ok) { try { c.put(u, nr.clone()).catch(function () {}); } catch (e) {} }
+        }).catch(function () {}).then(function () { active--; next(); });
+      }
+      next(); next(); next(); next();
+    }, function () {});
+  }
   var ICONS = {
     winter: '<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/>',
     spring: '<circle cx="12" cy="6.8" r="2.4"/><circle cx="17.1" cy="10.3" r="2.4"/><circle cx="15.1" cy="16.4" r="2.4"/><circle cx="8.9" cy="16.4" r="2.4"/><circle cx="6.9" cy="10.3" r="2.4"/><circle cx="12" cy="12" r="1.4"/>',
@@ -284,7 +330,8 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
     });
   });
   var caps = (best && bestDist <= 31) ? best.caps : NEUTRAL;
-  var t0 = Date.now(), ci = 0, p = 0, done = false, loaded = false;
+  function startSplash() {
+    var t0 = Date.now(), ci = 0, p = 0, done = false, loaded = false;
   cap.textContent = caps[0];
   var capT = setInterval(function () { if (!done) cap.textContent = caps[ci = (ci + 1) % caps.length]; }, 900);
   var SPL_URLS = ["img/april1_1.jpg", "img/bday_1.jpg", "img/bday_2.jpg", "img/feb23_1.jpg", "img/feb23_2.jpg", "img/may1_1.jpg", "img/ny_1.jpg", "img/ny_10.jpg", "img/ny_11.jpg", "img/ny_12.jpg", "img/ny_2.jpg", "img/ny_3.jpg", "img/ny_4.jpg", "img/ny_5.jpg", "img/ny_6.jpg", "img/ny_7.jpg", "img/ny_8.jpg", "img/ny_9.jpg", "img/oil_1.jpg", "img/russia_1.jpg", "img/russia_2.jpg", "img/teacher_1.jpg", "img/teacher_2.jpg", "img/vday_1.jpg", "img/vday_2.jpg", "img/vdaym_1.jpg", "img/vdaym_2.jpg", "img/victory_1.jpg", "img/victory_2.jpg", "img/womens_1.jpg", "img/womens_2.jpg", "img/womens_3.jpg", "img/xmas_1.jpg", "img/xmas_2.jpg"];
@@ -321,6 +368,15 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   else window.addEventListener('load', function () { loaded = true; }, { once: true });
   var poll = setInterval(function () { tryFinish(); if (done) clearInterval(poll); }, 120);
   setTimeout(function () { finish(); clearInterval(poll); }, 20000);
+  }
+  gcAllCached(function (all) {
+    if (all) {
+      if (sp.parentNode) sp.parentNode.removeChild(sp);
+      return;
+    }
+    startSplash();
+    warmAll();
+  });
 })();
 </script>
 
@@ -365,7 +421,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 <div class="optname">Шрифт подписи</div><div class="optbtns" id="fontFR"></div>
 <div class="optname" style="margin-top:10px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="dtOnChk"> Указать дату</label></div>
 <div id="dtFields" style="display:none">
-<div class="optname" style="margin-top:6px">Дата</div><div class="dtrow dtwheel-row"><div class="dtwheel" id="dtwD"><div class="dtlbl">День</div><button type="button" id="dtddn" class="icn dtw-arr" aria-label="Предыдущий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dtw-body"><div class="dtw-row dtw-oth" id="dtdprev">31</div><div class="dtw-row dtw-cur" id="dtdval">01</div><div class="dtw-row dtw-oth" id="dtdnext">02</div></div><button type="button" id="dtdup" class="icn dtw-arr" aria-label="Следующий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="dtwheel" id="dtwM"><div class="dtlbl">Месяц</div><button type="button" id="dtmdn" class="icn dtw-arr" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dtw-body"><div class="dtw-row dtw-oth" id="dtmprev">дек</div><div class="dtw-row dtw-cur" id="dtmval">янв</div><div class="dtw-row dtw-oth" id="dtmnext">фев</div></div><button type="button" id="dtmup" class="icn dtw-arr" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="dtwheel" id="dtwY"><div class="dtlbl">Год</div><button type="button" id="dtydn" class="icn dtw-arr" aria-label="Предыдущий год"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dtw-body"><div class="dtw-row dtw-oth" id="dtyprev">2026</div><div class="dtw-row dtw-cur" id="dtyval">2027</div><div class="dtw-row dtw-oth" id="dtynext">2028</div></div><button type="button" id="dtyup" class="icn dtw-arr" aria-label="Следующий год"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="optname">Формат</div><div class="optbtns" id="dtFmt"></div>
+<div class="optname" style="margin-top:6px">Дата</div><div class="dtrow dtwheel-row"><div class="dtwheel" id="dtwD"><div class="dtlbl">День</div><div class="dtw-body" id="dtbD"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="dtwheel" id="dtwM"><div class="dtlbl">Месяц</div><div class="dtw-body" id="dtbM"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="dtwheel" id="dtwY"><div class="dtlbl">Год</div><div class="dtw-body" id="dtbY"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="optname">Формат</div><div class="optbtns" id="dtFmt"></div>
 <div class="optname">Расположение</div><div class="optbtns" id="dtPos"></div>
 <div class="optname">Размер даты</div><div class="optbtns ptrow"><button type="button" id="dts-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="dts-val" class="ptval">14 pt</span><button type="button" id="dts-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="optname">Шрифт даты</div><div class="optbtns" id="fontDT"></div>
@@ -862,7 +918,7 @@ function probeExtra() {
       misses = 0; n++; step();
     };
     im.onerror = function () { misses++; n++; step(); };
-    im.src = u;
+    if (window.GC_IMG_CACHE) { GC_IMG_CACHE.put(u, function (obj) { im.src = obj || u; }); } else im.src = u;
   };
   step();
 }
@@ -1215,7 +1271,8 @@ function rebuildBgs() {
   const pushFrame = function (u, pal) {
     if (seen[u]) return; seen[u] = 1;
     BACKGROUNDS.push(u); PALETTES.push(flatPal(pal));
-    const im = new Image(); im.src = u; BGIMAGES.push(im);
+    const im = new Image(); BGIMAGES.push(im);
+    if (window.GC_IMG_CACHE) { GC_IMG_CACHE.put(u, function (obj) { im.src = obj || u; }); } else im.src = u;
     im.onload = function () { frameLoaded(im, u); };
     im.onerror = function () {
       IMG_FAIL[u] = true;
@@ -3070,7 +3127,99 @@ const DT_MON = ['янв','фев','мар','апр','май','июн','июл','
 const dtp2 = function (n) { return (n < 10 ? '0' : '') + n; };
 function dtParts() { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(state.dtD || ''); if (!m) { var d0 = new Date(); return { y: d0.getFullYear(), mo: d0.getMonth() + 1, d: d0.getDate() }; } var r = { y: +m[1], mo: +m[2], d: +m[3] }; r.d = Math.min(r.d, new Date(r.y, r.mo, 0).getDate()); return r; }
 function dtNorm(v) { v.y = Math.min(2040, Math.max(2020, v.y)); var md = new Date(v.y, v.mo, 0).getDate(); v.d = Math.min(md, Math.max(1, v.d)); state.dtD = v.y + '-' + dtp2(v.mo) + '-' + dtp2(v.d); }
-function dtUI() { var v = dtParts(); var md = new Date(v.y, v.mo, 0).getDate(); var pd = v.d === 1 ? md : v.d - 1, nd = v.d === md ? 1 : v.d + 1; var pm = v.mo === 1 ? 12 : v.mo - 1, nm = v.mo === 12 ? 1 : v.mo + 1; var py = v.y === 2020 ? 2040 : v.y - 1, ny = v.y === 2040 ? 2020 : v.y + 1; function st(id, t) { var e = document.getElementById(id); if (e) e.textContent = t; } st("dtdprev", dtp2(pd)); st("dtdval", dtp2(v.d)); st("dtdnext", dtp2(nd)); st("dtmprev", DT_MON[pm - 1]); st("dtmval", DT_MON[v.mo - 1]); st("dtmnext", DT_MON[nm - 1]); st("dtyprev", String(py)); st("dtyval", String(v.y)); st("dtynext", String(ny)); }function dtShift(kind, dir) { var v = dtParts(); if (kind === "d") { var md = new Date(v.y, v.mo, 0).getDate(); v.d += dir; if (v.d < 1) v.d = md; if (v.d > md) v.d = 1; } else if (kind === "m") { v.mo += dir; if (v.mo < 1) v.mo = 12; if (v.mo > 12) v.mo = 1; } else { v.y += dir; if (v.y < 2020) v.y = 2040; if (v.y > 2040) v.y = 2020; } dtNorm(v); dtUI(); try { drawLive(lastT || 0); } catch (e) {} }function dtWheelDrag(wid, kind) { var w = document.getElementById(wid); if (!w) return; var sy = null, rowH = 30; w.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; sy = e.clientY; try { w.setPointerCapture(e.pointerId); } catch (e2) {} }); w.addEventListener("pointermove", function (e) { if (sy === null) return; var dy = sy - e.clientY;  while (dy >= rowH) { dtShift(kind, 1); sy += rowH; dy -= rowH; }  while (dy <= -rowH) { dtShift(kind, -1); sy -= rowH; dy += rowH; } }); ["pointerup", "pointercancel"].forEach(function (t) { w.addEventListener(t, function () { sy = null; }); }); w.querySelectorAll(".dtw-oth").forEach(function (r) {  r.addEventListener("click", function () { dtShift(kind, r.id.slice(-4) === "prev" ? -1 : 1); }); }); }function syncDtUI() {
+function dtShiftTo(kind, val) { var v = dtParts(); if (kind === 'd') v.d = val; else if (kind === 'm') v.mo = val; else v.y = val; dtNorm(v); dtUI(); try { drawLive(lastT || 0); } catch (e) {} }
+function dtShift(kind, dir) { var v = dtParts(); if (kind === 'd') { var md = new Date(v.y, v.mo, 0).getDate(); v.d += dir; if (v.d < 1) v.d = md; if (v.d > md) v.d = 1; } else if (kind === 'm') { v.mo += dir; if (v.mo < 1) v.mo = 12; if (v.mo > 12) v.mo = 1; } else { v.y += dir; if (v.y < 2020) v.y = 2040; if (v.y > 2040) v.y = 2020; } dtShiftTo(kind, kind === 'd' ? v.d : kind === 'm' ? v.mo : v.y); }
+function dtVals(kind) { if (kind === 'd') { var v = dtParts(); var md = new Date(v.y, v.mo, 0).getDate(); var a = []; for (var i = 1; i <= md; i++) a.push(i); return a; } if (kind === 'm') { var b = []; for (var j = 1; j <= 12; j++) b.push(j); return b; } var ys = []; for (var y = 2020; y <= 2040; y++) ys.push(y); return ys; }
+function dtDisp(kind, val) { return kind === 'd' ? dtp2(val) : kind === 'm' ? DT_MON[val - 1] : String(val); }
+var DT_ROW = 34, DT_CYC = 5;
+var DTWHEELS = {};
+function dtWheelFill(kind) {
+  var meta = DTWHEELS[kind]; if (!meta) return;
+  var vals = dtVals(kind);
+  meta.cyc = vals.length;
+  var html = '<div class="dtw-cursor" aria-hidden="true"></div>';
+  for (var c = 0; c < DT_CYC; c++) for (var i = 0; i < vals.length; i++) html += '<div class="dtw-row" data-k="' + (c * vals.length + i) + '">' + dtDisp(kind, vals[i]) + '</div>';
+  meta.body.innerHTML = html;
+  Array.prototype.forEach.call(meta.body.children, function (r) {
+    if (!r.classList || !r.classList.contains('dtw-row')) return;
+    r.addEventListener('click', function () {
+      if (meta.moved) return;
+      dtScrollToIndex(kind, +r.getAttribute('data-k'), true);
+    });
+  });
+}
+function dtWheelInit(kind, bodyId) {
+  var body = document.getElementById(bodyId); if (!body || DTWHEELS[kind]) return;
+  var meta = { kind: kind, body: body, cyc: 0, lock: 0, tm: null, px: null, py: null };
+  DTWHEELS[kind] = meta;
+  body.addEventListener('pointerdown', function (e) { meta.px = e.clientX; meta.py = e.clientY; meta.moved = false; });
+  body.addEventListener('pointermove', function (e) { if (meta.px !== null && (Math.abs(e.clientX - meta.px) > 12 || Math.abs(e.clientY - meta.py) > 12)) meta.moved = true; });
+  ['pointerup', 'pointercancel'].forEach(function (t) { body.addEventListener(t, function () { meta.px = null; meta.py = null; }); });
+  body.addEventListener('scroll', function () { dtWheelScroll(kind); });
+}
+function dtWheelScroll(kind) {
+  var meta = DTWHEELS[kind];
+  if (meta.lock > 0) return;
+  clearTimeout(meta.tm);
+  meta.tm = setTimeout(function () { dtWheelSettle(kind); }, 110);
+}
+function dtWheelK(meta) { return Math.round((meta.body.scrollTop + (meta.body.clientHeight - DT_ROW) / 2) / DT_ROW); }
+function dtWheelSettle(kind) {
+  var meta = DTWHEELS[kind]; if (!meta || !meta.cyc) return;
+  var body = meta.body;
+  var k = dtWheelK(meta);
+  if (k < 0) k = 0;
+  if (k > DT_CYC * meta.cyc - 1) k = DT_CYC * meta.cyc - 1;
+  var vals = dtVals(kind);
+  var cyc = meta.cyc;
+  var idx = ((k % cyc) + cyc) % cyc;
+  var v = dtParts();
+  var cur = kind === 'd' ? v.d : kind === 'm' ? v.mo : v.y;
+  var val = vals[idx];
+  if (val !== cur) dtShiftTo(kind, val);
+  var k2 = k;
+  if (k < Math.round(cyc * 1.5)) k2 = k + cyc * 2;
+  else if (k >= cyc * 3.5) k2 = k - cyc * 2;
+  if (k2 !== k) { dtScrollToIndex(kind, k2, false); k = k2; }
+  dtWheelHi(kind, k);
+}
+function dtScrollToIndex(kind, k, smooth) {
+  var meta = DTWHEELS[kind]; if (!meta) return;
+  var body = meta.body;
+  var target = Math.max(0, k * DT_ROW - (body.clientHeight - DT_ROW) / 2);
+  meta.lock++;
+  try { body.scrollTo({ top: target, behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { body.scrollTop = target; }
+  setTimeout(function () {
+    meta.lock = Math.max(0, meta.lock - 1);
+    if (smooth) { clearTimeout(meta.tm); meta.tm = setTimeout(function () { dtWheelSettle(kind); }, 40); }
+  }, smooth ? 420 : 80);
+}
+function dtWheelHi(kind, k) {
+  var meta = DTWHEELS[kind]; if (!meta) return;
+  var rows = meta.body.querySelectorAll('.dtw-row');
+  for (var i = 0; i < rows.length; i++) { if (rows[i].classList) rows[i].classList.toggle('dtw-cur', i === k); }
+}
+function dtUI() {
+  var v = dtParts();
+  ['d', 'm', 'y'].forEach(function (kind) {
+    var meta = DTWHEELS[kind]; if (!meta) return;
+    var cyc = dtVals(kind).length;
+    if (kind === 'd' && meta.cyc !== cyc) dtWheelFill('d');
+    meta = DTWHEELS[kind];
+    if (!meta.cyc) { dtWheelFill(kind); meta = DTWHEELS[kind]; }
+    var vals = dtVals(kind);
+    var want = kind === 'd' ? v.d : kind === 'm' ? v.mo : v.y;
+    var k = dtWheelK(meta);
+    if (k < 0) k = 0;
+    if (k > DT_CYC * meta.cyc - 1) k = DT_CYC * meta.cyc - 1;
+    var idx = ((k % meta.cyc) + meta.cyc) % meta.cyc;
+    if (vals[idx] === want) { dtWheelHi(kind, k); return; }
+    var ki = kind === 'y' ? want - 2020 : want - 1;
+    dtScrollToIndex(kind, meta.cyc * 2 + ki, false);
+    dtWheelHi(kind, meta.cyc * 2 + ki);
+  });
+}
+function syncDtUI() {
   const chk = document.getElementById('dtOnChk');
   const fld = document.getElementById('dtFields');
   if (chk) chk.checked = !!state.dtOn;
@@ -3085,7 +3234,7 @@ function dtUI() { var v = dtParts(); var md = new Date(v.y, v.mo, 0).getDate(); 
 (function bindDt() {
   const chk = document.getElementById('dtOnChk');
   if (chk) chk.addEventListener('change', function () { state.dtOn = chk.checked; try { syncDtUI(); } catch (e) {} try { drawLive(lastT || 0); } catch (e2) {} });
-  [['dtddn','d',-1],['dtdup','d',1],['dtmdn','m',-1],['dtmup','m',1],['dtydn','y',-1],['dtyup','y',1]].forEach(function (it) { var b = document.getElementById(it[0]); if (b) b.addEventListener('click', function () { dtShift(it[1], it[2]); }); }); dtWheelDrag("dtwD", "d"); dtWheelDrag("dtwM", "m"); dtWheelDrag("dtwY", "y");
+  dtWheelInit('d', 'dtbD'); dtWheelInit('m', 'dtbM'); dtWheelInit('y', 'dtbY');
   const sv = document.getElementById('dts-val');
   const setDtS = function (p) { state.dtS = Math.min(28, Math.max(10, p)); if (sv) sv.textContent = state.dtS + ' pt'; };
   const dn = document.getElementById('dts-dn'), up = document.getElementById('dts-up');
