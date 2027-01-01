@@ -1,4 +1,4 @@
-<!-- giftcard build v23 2027-01-01: экран загрузки с полосой прогресса, блок «Установка» внизу панели -->
+<!-- giftcard build v24 2027-01-01: экран загрузки с полосой прогресса, блок «Установка» внизу панели -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -272,29 +272,22 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
     });
   });
   var caps = (best && bestDist <= 31) ? best.caps : NEUTRAL;
-  if (best && bestDist <= 31) {
-    var sub = document.querySelector('.spl-sub');
-    if (sub) {
-      var nm = bestDist % 100; nm = (nm >= 11 && nm <= 14) ? 0 : nm % 10;
-      var word = bestDist === 1 ? 'день' : (nm >= 2 && nm <= 4) ? 'дня' : 'дней';
-      sub.textContent = 'До «' + best.n + '»: ' + bestDist + ' ' + word;
-    }
-  }
   var t0 = Date.now(), ci = 0, p = 0, done = false, loaded = false;
   cap.textContent = caps[0];
   var capT = setInterval(function () { if (!done) cap.textContent = caps[ci = (ci + 1) % caps.length]; }, 900);
-  function allImgs() {
-    try {
-      if (typeof BGIMAGES !== 'undefined' && BGIMAGES.length) {
-        for (var i = 0; i < BGIMAGES.length; i++) if (BGIMAGES[i] && !BGIMAGES[i].complete) return false;
-      }
-    } catch (e) {}
-    return true;
-  }
+  var SPL_URLS = ["img/april1_1.jpg", "img/bday_1.jpg", "img/bday_2.jpg", "img/feb23_1.jpg", "img/feb23_2.jpg", "img/may1_1.jpg", "img/ny_1.jpg", "img/ny_10.jpg", "img/ny_11.jpg", "img/ny_12.jpg", "img/ny_2.jpg", "img/ny_3.jpg", "img/ny_4.jpg", "img/ny_5.jpg", "img/ny_6.jpg", "img/ny_7.jpg", "img/ny_8.jpg", "img/ny_9.jpg", "img/oil_1.jpg", "img/russia_1.jpg", "img/russia_2.jpg", "img/teacher_1.jpg", "img/teacher_2.jpg", "img/vday_1.jpg", "img/vday_2.jpg", "img/vdaym_1.jpg", "img/vdaym_2.jpg", "img/victory_1.jpg", "img/victory_2.jpg", "img/womens_1.jpg", "img/womens_2.jpg", "img/womens_3.jpg", "img/xmas_1.jpg", "img/xmas_2.jpg"];
+  var splTotal = SPL_URLS.length, splDone = 0;
+  SPL_URLS.forEach(function (u) {
+    var im = new Image();
+    im.onload = function () { splDone++; };
+    im.onerror = function () { splDone++; };
+    im.src = u;
+  });
+  function allImgs() { return splDone >= splTotal; }
   function frame() {
     if (done) return;
     var el = (Date.now() - t0) / 1000;
-    var target = loaded && allImgs() ? 100 : 88;
+    var target = loaded && allImgs() ? 100 : Math.min(88, Math.max(3, 88 * (splTotal ? splDone / splTotal : 1)));
     p = Math.min(target, 100 * (1 - Math.exp(-el / 1.1)));
     if (fill) fill.style.width = p.toFixed(1) + '%';
     requestAnimationFrame(frame);
@@ -315,7 +308,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   if (document.readyState === 'complete') loaded = true;
   else window.addEventListener('load', function () { loaded = true; }, { once: true });
   var poll = setInterval(function () { tryFinish(); if (done) clearInterval(poll); }, 120);
-  setTimeout(function () { finish(); clearInterval(poll); }, 12000);
+  setTimeout(function () { finish(); clearInterval(poll); }, 20000);
 })();
 </script>
 
@@ -3414,6 +3407,53 @@ function packCompactState() {
     if (fm) out += '.f' + b64u(fm);
     return out;
   } catch (e) { return null; }
+}function packCompactState() {
+  try {
+    const nm = (state.name || '').trim();
+    const fm = (state.from || '').trim();
+    const cst = (state.custom || '').trim();
+    const chd = (state.customHeader || '').trim();
+    const hd = (state.covHeader || '').trim();
+    const FONTS = ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'];
+    const fi = function (v) { return FONTS.indexOf(v); };
+    const b36 = function (n) { return n < 0 ? 'z' : n.toString(36); };
+    const F = [
+      state.holiday || 0,
+      state.bg,
+      state.hi, state.wi, state.fi, state.vi,
+      Math.min(24, Math.max(12, state.pt)) - 12,
+      fi(state.font),
+      ['bottom', 'left', 'center', 'right'].indexOf(state.place),
+      ['left', 'center', 'right'].indexOf(state.align),
+      state.mode === 'verse' ? 1 : 0,
+      state.diag ? 1 : 0,
+      (state.effects.snow ? 1 : 0) | (state.effects.fireworks ? 2 : 0) | (state.effects.sparklers ? 4 : 0) | (state.effects.garland ? 8 : 0),
+      (state.cover ? 1 : 0) * 2 + (state.coverT ? 1 : 0),
+      state.coverBg,
+      (state.cs ? 1 : 0) * 2 + (state.cst ? 1 : 0),
+      ['sparks', 'stars', 'confetti', 'glow'].indexOf(state.oFx),
+      fi(state.cfont),
+      fi(state.fontH), fi(state.fontW), fi(state.fontF), fi(state.cfontH), fi(state.cfontN)
+    ];
+    const ZI = [2, 3, 4, 5, 18, 19, 20, 21, 22];
+    if (F.some(function (v, i) { return ZI.indexOf(i) >= 0 ? (v < -1 || v > 35) : (v < 0 || v > 35); })) return null;
+    if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18) return null;
+    if (state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false || state.tci === true || (state.covTcm && state.covTcm !== 'auto') || state.covTci || state.cheadCol || state.cwishCol || state.cfromCol || state.covHCol || state.covNCol || state.covYCol) return null;
+    let out = 'k' + F.map(b36).join('');
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1]];
+    const sv = SL.map(function (p) { return Math.round((state[p[0]] - p[2]) / p[3]); });
+    if (SL.some(function (p, i) { return sv[i] !== Math.round((p[1] - p[2]) / p[3]); })) out += '.s' + sv.map(b36).join('');
+    if (state.garShape !== 'round' || state.garCol !== 'multi' || state.garSide !== 'both') out += '.g' + b36(['round', 'drop', 'diamond'].indexOf(state.garShape)) + b36(['multi', 'gold', 'warm', 'cold'].indexOf(state.garCol)) + b36(['left', 'right', 'both'].indexOf(state.garSide));
+    if (state.genMode && state.genMode !== 'deck') { const gi = ['deck', 'ai', 'manual'].indexOf(state.genMode); if (gi >= 0) out += '.d' + b36(gi); }
+    const b64u = function (t) { return btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+    if (nm) out += '.n' + b64u(nm);
+    if (fm) out += '.f' + b64u(fm);
+    if (cst) out += '.u' + b64u(cst);
+    if (chd) out += '.U' + b64u(chd);
+    if (hd) out += '.H' + b64u(hd);
+    if (state.covName === false) out += '.C1';
+    return out;
+  } catch (e) { return null; }
 }
 function unpackCompact(s) {
   try {
@@ -3457,6 +3497,62 @@ function unpackCompact(s) {
       } else if (p === 'n' || p === 'f') {
         const t = decodeURIComponent(escape(atob(r.replace(/-/g, '+').replace(/_/g, '/'))));
         if (p === 'n') d.name = t; else d.from = t;
+      }
+    });
+    return d;
+  } catch (e) { return null; }
+}function unpackCompact(s) {
+  try {
+    if (typeof s !== 'string' || s[0] !== 'k') return null;
+    const b = function (c) { const v = parseInt(c, 36); return isNaN(v) ? 0 : v; };
+    const body = s.slice(1).split('.')[0];
+    if (body.length !== 17 && body.length !== 23) return null;
+    const NEW = body.length === 23;
+    const F = body;
+    const FONTS = ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'];
+    const fo = function (c) { return c === 'z' ? '' : FONTS[b(c)] || ''; };
+    const O = NEW ? 1 : 0;
+    const d = { bg: b(F[O]) };
+    if (NEW) d.holiday = b(F[0]);
+    d.hi = F[1 + O] === 'z' ? -1 : b(F[1 + O]);
+    d.wi = F[2 + O] === 'z' ? -1 : b(F[2 + O]);
+    d.fi = F[3 + O] === 'z' ? -1 : b(F[3 + O]);
+    d.vi = F[4 + O] === 'z' ? -1 : b(F[4 + O]);
+    d.pt = Math.min(24, Math.max(12, 12 + b(F[5 + O])));
+    d.font = FONTS[b(F[6 + O])];
+    d.place = ['bottom', 'left', 'center', 'right'][b(F[7 + O])];
+    d.align = ['left', 'center', 'right'][b(F[8 + O])];
+    if (b(F[9 + O])) d.mode = 'verse';
+    d.diag = !!b(F[10 + O]);
+    const e = b(F[11 + O]);
+    d.effects = { snow: !!(e & 1), fireworks: !!(e & 2), sparklers: !!(e & 4), garland: !!(e & 8) };
+    const c = b(F[12 + O]);
+    d.cover = (c & 2) > 0; d.coverT = (c & 1);
+    d.coverBg = b(F[13 + O]);
+    const cc = b(F[14 + O]);
+    d.cs = (cc & 2) > 0; d.cst = (cc & 1);
+    d.oFx = ['sparks', 'stars', 'confetti', 'glow'][b(F[15 + O])];
+    d.cfont = FONTS[b(F[16 + O])];
+    if (NEW) { d.fontH = fo(F[18]); d.fontW = fo(F[19]); d.fontF = fo(F[20]); d.cfontH = fo(F[21]); d.cfontN = fo(F[22]); }
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1]];
+    const b64d = function (t) { return decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/')))); };
+    s.slice(1 + body.length).split('.').forEach(function (seg) {
+      if (!seg) return;
+      const p = seg[0], r = seg.slice(1);
+      if (p === 's') {
+        for (let q = 0; q < SL.length && q < r.length; q++) d[SL[q][0]] = SL[q][2] + b(r[q]) * SL[q][3];
+      } else if (p === 'g') {
+        d.garShape = ['round', 'drop', 'diamond'][b(r[0])];
+        d.garCol = ['multi', 'gold', 'warm', 'cold'][b(r[1])];
+        d.garSide = ['left', 'right', 'both'][b(r[2])];
+      } else if (p === 'd') {
+        d.genMode = ['deck', 'ai', 'manual'][b(r[0])];
+      } else if (p === 'n' || p === 'f' || p === 'u' || p === 'U' || p === 'H') {
+        const t = b64d(r);
+        if (p === 'n') d.name = t; else if (p === 'f') d.from = t;
+        else if (p === 'u') d.custom = t; else if (p === 'U') d.customHeader = t; else d.covHeader = t;
+      } else if (p === 'C') {
+        d.covName = false;
       }
     });
     return d;
@@ -3581,7 +3677,9 @@ function buildShareLinks() {
   if (pick.cover !== undefined) { pick.coverT = pick.cover ? 0 : 1; pick.cs = pick.cover ? 0 : 1; }
   window.__sharePick = pick; // полный конфиг открытки — уйдёт боту коротким токеном
   const payload = b64e(JSON.stringify(pick));
-  const url = (location.href.split('#')[0].split('?')[0]) + (payload ? '?v=' + payload + '&t=' + Date.now() : '');
+  const comp = packCompactState();
+  const param = comp || payload;
+  const url = (location.href.split('#')[0].split('?')[0]) + (param ? '?v=' + param + '&t=' + Date.now() : '');
   if (!/^https?:/i.test(location.href)) {
     statusEl.textContent = 'Ссылку нельзя собрать с локального файла: сначала выложите открытку на хостинг с HTTPS (GitHub Pages, Vercel), откройте её в браузере — и кнопка заработает';
     return null;
@@ -3814,6 +3912,8 @@ document.getElementById('cardSite').addEventListener('click', function () {
     statusEl.textContent = 'Открытка сохранена отдельным файлом — отправьте его получателю';
   } catch (e) {
     statusEl.textContent = 'Не удалось собрать открытку: ' + ((e && e.message) || e);
+  }
+});
 (function () {
   var bi = document.getElementById('pwaInstall'); if (!bi) return;
   var bh = document.getElementById('pwaHint'), ht = document.getElementById('pwaHintText');
@@ -3822,7 +3922,7 @@ document.getElementById('cardSite').addEventListener('click', function () {
   function say(t) { if (ht) { ht.textContent = t; ht.style.display = 'block'; } }
   if (standalone) { bh.style.display = 'none'; return; }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; bi.style.display = ''; });
-  window.addEventListener('appinstalled', function () { bi.style.display = 'none'; say('Приложение установлено — ищите иконку на главном экране'); });
+  window.addEventListener('appinstalled', function () { bi.style.display = 'none'; if (bh) bh.style.display = 'none'; say('Приложение установлено — ищите иконку на главном экране'); });
   if (bi) bi.addEventListener('click', function () {
     if (!dp) return;
     dp.prompt();
@@ -3838,9 +3938,6 @@ document.getElementById('cardSite').addEventListener('click', function () {
       : 'Меню браузера (⋮) → «Установить приложение» или «Добавить на главный экран»');
   });
 })();
-
-  }
-});
 </script>
 <footer class="creator-foot">
   <span class="cf-name">Шевченко Алексей</span>
