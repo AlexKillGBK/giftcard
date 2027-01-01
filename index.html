@@ -1,4 +1,4 @@
-<!-- giftcard build v36 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
+<!-- giftcard build v37 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -458,6 +458,9 @@ try {
   var tgApp = window.Telegram && window.Telegram.WebApp;
   var inMiniApp = !!(tgApp && ((tgApp.initData && tgApp.initData.length) || (tgApp.platform && tgApp.platform !== 'unknown')));
   if (tgApp && inMiniApp) {
+    window.__tgMiniApp = true;
+    try { var ml = document.querySelector('link[rel="manifest"]'); if (ml) ml.remove(); } catch (e) {}
+    try { window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); }); } catch (e) {}
     tgApp.ready(); tgApp.expand();
     function tgApplyTopInset() {
       var top = 0;
@@ -4022,6 +4025,7 @@ document.getElementById('cardSite').addEventListener('click', function () {
   try { standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) {}
   function say(t) { if (ht) { ht.textContent = t; ht.style.display = 'block'; } }
   function hideAll() { if (grp) grp.style.display = 'none'; }
+  if (window.__tgMiniApp) { hideAll(); return; }
   if (standalone) { hideAll(); return; }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; bi.style.display = ''; });
   window.addEventListener('appinstalled', function () { hideAll(); try { statusEl.textContent = 'Приложение установлено — ищите иконку на главном экране'; } catch (e) {} });
