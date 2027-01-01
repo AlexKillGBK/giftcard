@@ -1,4 +1,4 @@
-<!-- giftcard build v38 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
+<!-- giftcard build v39 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -392,18 +392,23 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
     <label class="sld" id="sld-snowN"><span>Количество</span><input type="range" id="sl-snowN" min="20" max="300" step="10" value="130"><b id="sl-snowN-v">130</b></label>
     <label class="sld" id="sld-snowV"><span>Скорость</span><input type="range" id="sl-snowV" min="0.2" max="2.5" step="0.1" value="1"><b id="sl-snowV-v">1</b></label>
     <label class="sld" id="sld-snowA"><span>Наклон падения</span><input type="range" id="sl-snowA" min="-100" max="100" step="10" value="0"><b id="sl-snowA-v">0</b></label>
+    <label class="sld" id="sld-snZ"><span>Размер</span><input type="range" id="sl-snZ" min="0.4" max="2.5" step="0.1" value="1"><b id="sl-snZ-v">1</b></label>
     </div></div>
     <div class="spoiler sg" id="sg-fw"><button type="button" class="sphead"><span>Салют</span><span class="chev">&#9662;</span></button><div class="spbody">
     <label class="sld" id="sld-fwN"><span>Частота залпов</span><input type="range" id="sl-fwN" min="2" max="20" step="1" value="14"><b id="sl-fwN-v">14</b></label>
+    <label class="sld" id="sld-fwZ"><span>Размер</span><input type="range" id="sl-fwZ" min="0.5" max="2" step="0.1" value="1"><b id="sl-fwZ-v">1</b></label>
+    <label class="sld" id="sld-fwV"><span>Скорость</span><input type="range" id="sl-fwV" min="0.4" max="2" step="0.1" value="1"><b id="sl-fwV-v">1</b></label>
     </div></div>
     <div class="spoiler sg" id="sg-spk"><button type="button" class="sphead"><span>Бенгальские огни</span><span class="chev">&#9662;</span></button><div class="spbody">
     <label class="sld" id="sld-spkN"><span>Количество</span><input type="range" id="sl-spkN" min="1" max="10" step="1" value="4"><b id="sl-spkN-v">4</b></label>
     <label class="sld" id="sld-spkS"><span>Размер</span><input type="range" id="sl-spkS" min="0.5" max="3.5" step="0.1" value="1"><b id="sl-spkS-v">1</b></label>
+    <label class="sld" id="sld-spkV"><span>Скорость</span><input type="range" id="sl-spkV" min="0.2" max="2.5" step="0.1" value="1"><b id="sl-spkV-v">1</b></label>
     </div></div>
     <div class="spoiler sg" id="sg-gar"><button type="button" class="sphead"><span>Гирлянда</span><span class="chev">&#9662;</span></button><div class="spbody">
     <label class="sld" id="sld-garC"><span>Количество</span><input type="range" id="sl-garC" min="1" max="6" step="1" value="3"><b id="sl-garC-v">3</b></label>
     <label class="sld" id="sld-garN"><span>Лампочек на гирлянде</span><input type="range" id="sl-garN" min="4" max="24" step="1" value="10"><b id="sl-garN-v">10</b></label>
     <label class="sld" id="sld-garV"><span>Скорость мерцания</span><input type="range" id="sl-garV" min="0.2" max="3" step="0.1" value="1"><b id="sl-garV-v">1</b></label>
+    <label class="sld" id="sld-garZ"><span>Размер лампочек</span><input type="range" id="sl-garZ" min="0.5" max="2" step="0.1" value="1"><b id="sl-garZ-v">1</b></label>
   <div class="garopts" id="garopts">
     <div class="optgrp"><div class="optname">Форма лампочек</div><div class="optbtns" id="gar-shape"><button type="button" data-v="round" class="active">Круглые</button><button type="button" data-v="drop">Капли</button><button type="button" data-v="diamond">Ромбы</button></div></div>
     <div class="optgrp"><div class="optname">Цвета</div><div class="optbtns" id="gar-col"><button type="button" data-v="multi" class="active">Разноцветные</button><button type="button" data-v="gold">Золото</button><button type="button" data-v="warm">Тёплые</button><button type="button" data-v="cold">Холодные</button></div></div>
@@ -419,6 +424,31 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
     <label class="sld" id="sld-plN"><span>Количество</span><input type="range" id="sl-plN" min="1" max="16" step="1" value="7"><b id="sl-plN-v">7</b></label>
     <label class="sld" id="sld-plS"><span>Размер</span><input type="range" id="sl-plS" min="6" max="40" step="1" value="14"><b id="sl-plS-v">14</b></label>
     <label class="sld" id="sld-plV"><span>Скорость</span><input type="range" id="sl-plV" min="0.5" max="2" step="0.1" value="1"><b id="sl-plV-v">1</b></label>
+    </div></div>
+    <div class="spoiler sg" id="sg-hearts"><button type="button" class="sphead"><span>Сердечки</span><span class="chev">&#9662;</span></button><div class="spbody">
+    <label class="sld" id="sld-htN"><span>Количество</span><input type="range" id="sl-htN" min="5" max="90" step="1" value="34"><b id="sl-htN-v">34</b></label>
+    <label class="sld" id="sld-htS"><span>Размер</span><input type="range" id="sl-htS" min="0.4" max="2.5" step="0.1" value="1"><b id="sl-htS-v">1</b></label>
+    <label class="sld" id="sld-htV"><span>Скорость</span><input type="range" id="sl-htV" min="0.2" max="2.5" step="0.1" value="1"><b id="sl-htV-v">1</b></label>
+    </div></div>
+    <div class="spoiler sg" id="sg-petals"><button type="button" class="sphead"><span>Лепестки</span><span class="chev">&#9662;</span></button><div class="spbody">
+    <label class="sld" id="sld-peN"><span>Количество</span><input type="range" id="sl-peN" min="5" max="90" step="1" value="30"><b id="sl-peN-v">30</b></label>
+    <label class="sld" id="sld-peS"><span>Размер</span><input type="range" id="sl-peS" min="0.4" max="2.5" step="0.1" value="1"><b id="sl-peS-v">1</b></label>
+    <label class="sld" id="sld-peV"><span>Скорость</span><input type="range" id="sl-peV" min="0.2" max="2.5" step="0.1" value="1"><b id="sl-peV-v">1</b></label>
+    </div></div>
+    <div class="spoiler sg" id="sg-confetti"><button type="button" class="sphead"><span>Конфетти</span><span class="chev">&#9662;</span></button><div class="spbody">
+    <label class="sld" id="sld-cfN"><span>Количество</span><input type="range" id="sl-cfN" min="5" max="90" step="1" value="44"><b id="sl-cfN-v">44</b></label>
+    <label class="sld" id="sld-cfS"><span>Размер</span><input type="range" id="sl-cfS" min="0.4" max="2.5" step="0.1" value="1"><b id="sl-cfS-v">1</b></label>
+    <label class="sld" id="sld-cfV"><span>Скорость</span><input type="range" id="sl-cfV" min="0.2" max="2.5" step="0.1" value="1"><b id="sl-cfV-v">1</b></label>
+    </div></div>
+    <div class="spoiler sg" id="sg-starsfx"><button type="button" class="sphead"><span>Звёзды</span><span class="chev">&#9662;</span></button><div class="spbody">
+    <label class="sld" id="sld-stN"><span>Количество</span><input type="range" id="sl-stN" min="5" max="90" step="1" value="26"><b id="sl-stN-v">26</b></label>
+    <label class="sld" id="sld-stS"><span>Размер</span><input type="range" id="sl-stS" min="0.4" max="2.5" step="0.1" value="1"><b id="sl-stS-v">1</b></label>
+    <label class="sld" id="sld-stV"><span>Скорость</span><input type="range" id="sl-stV" min="0.2" max="2.5" step="0.1" value="1"><b id="sl-stV-v">1</b></label>
+    </div></div>
+    <div class="spoiler sg" id="sg-leaves"><button type="button" class="sphead"><span>Листья</span><span class="chev">&#9662;</span></button><div class="spbody">
+    <label class="sld" id="sld-lvN"><span>Количество</span><input type="range" id="sl-lvN" min="5" max="90" step="1" value="24"><b id="sl-lvN-v">24</b></label>
+    <label class="sld" id="sld-lvS"><span>Размер</span><input type="range" id="sl-lvS" min="0.4" max="2.5" step="0.1" value="1"><b id="sl-lvS-v">1</b></label>
+    <label class="sld" id="sld-lvV"><span>Скорость</span><input type="range" id="sl-lvV" min="0.2" max="2.5" step="0.1" value="1"><b id="sl-lvV-v">1</b></label>
     </div></div>
   </div>
     <div class="garopts" id="coveropts">
@@ -592,7 +622,7 @@ function buildCovHeads() {
     host.appendChild(b);
   });
 }
-const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, fwN: 14, spkN: 4, spkS: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garCount: 3, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic', fontH: '', fontW: '', fontF: '', cfontH: '', cfontN: '' };
+const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, snZ: 1, fwN: 14, fwZ: 1, fwV: 1, spkN: 4, spkS: 1, spkV: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garZ: 1, garCount: 3, htN: 34, htS: 1, htV: 1, peN: 30, peS: 1, peV: 1, cfN: 44, cfS: 1, cfV: 1, stN: 26, stS: 1, stV: 1, lvN: 24, lvS: 1, lvV: 1, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic', fontH: '', fontW: '', fontF: '', cfontH: '', cfontN: '' };
 const DEFAULTS = JSON.parse(JSON.stringify(state));
 const decks = {};
 function makeDeck(n) {
@@ -1827,42 +1857,43 @@ function drawTexts(ctx, L, o) {
 function markRects(rects, x0, y0, x1, y1) {
   if (rects) rects.push([x0, y0, x1, y1]);
 }
-function drawBurst(ctx, cx, cy, col, col2, age, seed, rects, n) {
+function drawBurst(ctx, cx, cy, col, col2, age, seed, rects, n, z, v) {
+  z = z || 1; v = v || 1; age = age * v;
   if (age < 5) {
-    const fr = 10 + age * 6.5, fa = Math.max(0, 1 - age / 5) * 0.95;
+    const fr = (10 + age * 6.5) * z, fa = Math.max(0, 1 - age / 5) * 0.95;
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, fr);
     g.addColorStop(0, 'rgba(255,255,255,' + fa + ')');
     g.addColorStop(0.45, col);
     g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.globalAlpha = 1; ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(cx, cy, fr + 3, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, fr + 3 * z, 0, 6.283); ctx.fill();
     markRects(rects, cx - fr - 4, cy - fr - 4, cx + fr + 4, cy + fr + 4);
   }
   for (let i = 0; i < n; i++) {
     const ang = 6.283 * i / n + h32(seed * 1000 + i) * 0.5;
-    const spd = (3.0 + h32(seed * 517 + i * 7) * 2.8) * (0.8 + 0.4 * h32(seed * 733 + i));
+    const spd = (3.0 + h32(seed * 517 + i * 7) * 2.8) * (0.8 + 0.4 * h32(seed * 733 + i)) * z;
     const decay = 1 - age / 58;
     const px = cx + Math.cos(ang) * spd * age * decay;
-    const py = cy + Math.sin(ang) * spd * age + 0.05 * age * age;
+    const py = cy + Math.sin(ang) * spd * age + 0.05 * z * age * age;
     const a2 = Math.max(0, age - 2.4);
     const px2 = cx + Math.cos(ang) * spd * a2 * decay;
-    const py2 = cy + Math.sin(ang) * spd * a2 + 0.05 * a2 * a2;
+    const py2 = cy + Math.sin(ang) * spd * a2 + 0.05 * z * a2 * a2;
     let al = age < 5 ? 1 : Math.max(0, 1 - age / 28);
     al *= 0.6 + 0.4 * Math.abs(Math.sin(6.283 * age / 9 + i));
     if (al <= 0.02) continue;
-    ctx.globalAlpha = al * 0.55; ctx.strokeStyle = col2; ctx.lineWidth = 2;
+    ctx.globalAlpha = al * 0.55; ctx.strokeStyle = col2; ctx.lineWidth = 2 * Math.max(0.7, z);
     ctx.beginPath(); ctx.moveTo(px2, py2); ctx.lineTo(px, py); ctx.stroke();
     ctx.globalAlpha = al; ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(px, py, 2.1 + h32(seed * 911 + i) * 1.6, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(px, py, (2.1 + h32(seed * 911 + i) * 1.6) * z, 0, 6.283); ctx.fill();
     markRects(rects, Math.min(px, px2) - 6, Math.min(py, py2) - 6, Math.max(px, px2) + 6, Math.max(py, py2) + 6);
   }
   if (age > 4 && age < 24) {
-    const ra = (age - 4) * 3.4, na = Math.max(0, 1 - (age - 4) / 20);
+    const ra = (age - 4) * 3.4 * z, na = Math.max(0, 1 - (age - 4) / 20);
     for (let i = 0; i < 40; i++) {
       const ang2 = 6.283 * i / 40 + seed;
       const rx = cx + Math.cos(ang2) * ra, ry = cy + Math.sin(ang2) * ra + 0.02 * (age - 4) * (age - 4);
       ctx.globalAlpha = na * 0.5; ctx.fillStyle = col2;
-      ctx.beginPath(); ctx.arc(rx, ry, 1.2, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(rx, ry, 1.2 * z, 0, 6.283); ctx.fill();
       markRects(rects, rx - 4, ry - 4, rx + 4, ry + 4);
     }
   }
@@ -1871,8 +1902,9 @@ const burstsLive = [];
 const sparkBurstsLive = [];
 const FW_COLORS = ['#ffd27a', '#ff7e5f', '#7ae0ff', '#9dff7a', '#ff9dd4', '#8fa8ff', '#ff7ae0', '#ffb36b', '#fff3c4', '#ffe66b', '#66ffd9', '#ff6b8a', '#a97aff', '#66b8ff'];
 function drawSparkCluster(ctx, cx, cy, tt, phase, rects) {
+  const tv = tt * Math.max(0.2, Math.min(3, state.spkV || 1));
   const sc = Math.max(0.5, Math.min(3.5, state.spkS || 1));
-  const pulse = 0.8 + 0.2 * Math.abs(Math.sin(6.283 * tt / CYCLE * 2.3 + phase));
+  const pulse = 0.8 + 0.2 * Math.abs(Math.sin(6.283 * tv / CYCLE * 2.3 + phase));
   // раскалённое ядро: компактная белая точка с золотой каймой
   let g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 9 * pulse * sc);
   g.addColorStop(0, 'rgba(255,255,252,' + (0.98 * pulse).toFixed(3) + ')');
@@ -1890,7 +1922,7 @@ function drawSparkCluster(ctx, cx, cy, tt, phase, rects) {
   const NR = 240;
   for (let j = 0; j < NR; j++) {
     const birth = (j * 0.62 + phase * 29) % CYCLE;
-    const age = ((tt - birth) % CYCLE + CYCLE) % CYCLE;
+    const age = ((tv - birth) % CYCLE + CYCLE) % CYCLE;
     const life = 7 + h32(j * 131 + 7) * 8;
     if (age >= life) continue;
     const ang = h32(j * 613 + 5) * 6.283 + Math.sin(age * 1.7 + j * 2.1) * 0.06;
@@ -1974,7 +2006,7 @@ function drawGarland(ctx, t, rects) {
       const wave = Math.sin(6.283 * t / CYCLE * spd * kf * 0.7 + ph * 1.3) * 0.5 + 0.5;
       const flick = 0.3 + wave * 0.7;
       const col = pal[gi % pal.length];
-      const r = 4.6 + h32(gi * 71 + 3) * 2.2;
+      const r = (4.6 + h32(gi * 71 + 3) * 2.2) * (state.garZ || 1);
       const L = 5 + r;
       const hx = bx + Math.sin(sway) * L;
       const hy = by + Math.cos(sway) * L;
@@ -2034,29 +2066,32 @@ function heartPathOnly(ctx, px, py, s) {
 }
 function drawEffect(ctx, t, rects, o) {
   const safe = TEXT_BOX || [0, GIF_H * 0.44, GIF_W, GIF_H + 60];
+  const liveFx = !!(o && o.live);
+  // на сайте (живой режим) эффекты идут по абсолютному времени, а не по общему зацикленному тику
+  const tt = liveFx ? (typeof performance !== 'undefined' ? performance.now() : Date.now()) / TICK_MS : t;
   function hit(x, y, m) { return x > safe[0] - m && x < safe[2] + m && y > safe[1] - m && y < safe[3] + m; }
   ctx.save();
   if (state.effects.hearts || state.effects.petals || state.effects.confetti || state.effects.starsfx || state.effects.leaves || state.effects.flowers || state.effects.pulse) {
     ctx.globalCompositeOperation = 'source-over';
     const W = GIF_W, H = GIF_H;
     const kinds = [];
-    if (state.effects.hearts) kinds.push({ n: 34, col: ['#ff5a7a', '#ff8aa0', '#e63950'], shape: 'heart', sz: 9 });
-    if (state.effects.petals) kinds.push({ n: 30, col: ['#ffb3c8', '#ff8fb1', '#ffd1df'], shape: 'petal', sz: 8 });
-    if (state.effects.confetti) kinds.push({ n: 44, col: (HT().id === 'valentine' && state.greet === 'm') ? ['#5ad2ff', '#ffd633', '#c9d4de', '#7f95a8', '#e8edf2'] : ['#ff5a7a', '#ffd633', '#5ad2ff', '#7cc576', '#c792ff'], shape: 'conf', sz: 6 });
-    if (state.effects.starsfx) kinds.push({ n: 26, col: ['#ffe9a8', ACC_HEX, '#fffbe6'], shape: 'star', sz: 7 });
-    if (state.effects.leaves) kinds.push({ n: 24, col: ['#d9a45b', '#c2703d', '#b8c46a'], shape: 'leaf', sz: 9 });
+    if (state.effects.hearts) kinds.push({ n: Math.max(1, Math.round(state.htN || 34)), col: ['#ff5a7a', '#ff8aa0', '#e63950'], shape: 'heart', sz: 9 * (state.htS || 1), v: state.htV || 1 });
+    if (state.effects.petals) kinds.push({ n: Math.max(1, Math.round(state.peN || 30)), col: ['#ffb3c8', '#ff8fb1', '#ffd1df'], shape: 'petal', sz: 8 * (state.peS || 1), v: state.peV || 1 });
+    if (state.effects.confetti) kinds.push({ n: Math.max(1, Math.round(state.cfN || 44)), col: (HT().id === 'valentine' && state.greet === 'm') ? ['#5ad2ff', '#ffd633', '#c9d4de', '#7f95a8', '#e8edf2'] : ['#ff5a7a', '#ffd633', '#5ad2ff', '#7cc576', '#c792ff'], shape: 'conf', sz: 6 * (state.cfS || 1), v: state.cfV || 1 });
+    if (state.effects.starsfx) kinds.push({ n: Math.max(1, Math.round(state.stN || 26)), col: ['#ffe9a8', ACC_HEX, '#fffbe6'], shape: 'star', sz: 7 * (state.stS || 1), v: state.stV || 1 });
+    if (state.effects.leaves) kinds.push({ n: Math.max(1, Math.round(state.lvN || 24)), col: ['#d9a45b', '#c2703d', '#b8c46a'], shape: 'leaf', sz: 9 * (state.lvS || 1), v: state.lvV || 1 });
     kinds.forEach(function (K, ki) {
       for (let i = 0; i < K.n; i++) {
         const layer = i % 3;
         const size = K.sz * (0.7 + layer * 0.3 + h32(i * 13 + ki * 71) * 0.6);
         const x0 = h32(i * 97 + ki * 41 + 3) * W, y0 = h32(i * 191 + ki * 53 + 7) * H;
-        const dy = H * (0.55 + layer * 0.35) / CYCLE * 0.9;
-        const dx = W * (1 + layer) / CYCLE * 0.7;
+        const dy = H * (0.55 + layer * 0.35) / CYCLE * 0.9 * K.v;
+        const dx = W * (1 + layer) / CYCLE * 0.7 * K.v;
         const ph = h32(i * 29 + ki * 17) * 6.283, amp = 10 + layer * 8;
-        const x = ((x0 + dx * t + Math.sin(6.283 * t / CYCLE * (1 + layer) + ph) * amp) % W + W) % W;
-        const y = ((y0 + dy * t) % H + H) % H;
+        const x = ((x0 + dx * tt + Math.sin(6.283 * tt / CYCLE * (1 + layer) + ph) * amp) % W + W) % W;
+        const y = ((y0 + dy * tt) % H + H) % H;
         ctx.globalAlpha = 0.5 + layer * 0.18;
-        driftShape(ctx, K.shape, x, y, size, ph + t * 0.8 + layer, K.col[i % K.col.length]);
+        driftShape(ctx, K.shape, x, y, size, ph + (liveFx ? tt : t) * 0.8 + layer, K.col[i % K.col.length]);
         markRects(rects, x - size - 3, y - size - 3, x + size + 3, y + size + 3);
       }
     });
@@ -2064,17 +2099,39 @@ function drawEffect(ctx, t, rects, o) {
       const k = 1 / Math.max(0.2, state.flV || 1);
       const OPN = 3 * k, HOLD = 6 * k, CYC = 12 * k, NF = Math.max(1, Math.round(state.flN || 5));
       const fcol = [['#ff9db8', '#fff1f5', '#e26a92'], ['#ffd166', '#fff4d1', '#e0a93e'], ['#d6a5ff', '#f4e6ff', '#a66fd6']];
+      const fpos = function (i, wv, c) {
+        let cx = 46 + h32(i * 77 + c * 131 + wv * 53) * (GIF_W - 92);
+        let cy = 46 + h32(i * 91 + c * 197 + wv * 61) * (GIF_H * 0.5);
+        if (hit(cx, cy, 44)) cy = Math.max(44, safe[1] - 58);
+        return [cx, cy];
+      };
+      const tuse = liveFx ? tt : t;
       for (let i = 0; i < NF; i++) {
         for (let wv = 0; wv < 2; wv++) {
           const off = wv * (CYC / 2) + i * (CYC / NF);
-          const age = ((t + off) % CYC + CYC) % CYC;
+          let cyc, age, cx, cy;
+          if (liveFx) {
+            const u = (tuse + off) / CYC;
+            cyc = Math.floor(u);
+            const f = u - cyc;
+            age = f * CYC;
+            // плавный перелет: во время раскрытия цветок летит с прошлой позиции на новую
+            const FT = OPN / CYC;
+            let tr = 1;
+            if (f < FT) { const s = f / FT; tr = s * s * (3 - 2 * s); }
+            const pk = fpos(i, wv, cyc), pp = fpos(i, wv, cyc - 1);
+            cx = pp[0] + (pk[0] - pp[0]) * tr;
+            cy = pp[1] + (pk[1] - pp[1]) * tr;
+          } else {
+            age = ((tuse + off) % CYC + CYC) % CYC;
+            cyc = Math.floor((tuse + off) / CYC);
+            cx = 46 + h32(i * 77 + cyc * 131 + wv * 53) * (GIF_W - 92);
+            cy = 46 + h32(i * 91 + cyc * 197 + wv * 61) * (GIF_H * 0.5);
+            if (hit(cx, cy, 44)) cy = Math.max(44, safe[1] - 58);
+          }
           let op;
           if (age < OPN) op = age / OPN; else if (age < OPN + HOLD) op = 1; else op = Math.max(0, 1 - (age - OPN - HOLD) / OPN);
           if (op <= 0.02) continue;
-          const cyc = Math.floor((t + off) / CYC);
-          let cx = 46 + h32(i * 77 + cyc * 131 + wv * 53) * (GIF_W - 92);
-          let cy = 46 + h32(i * 91 + cyc * 197 + wv * 61) * (GIF_H * 0.5);
-          if (hit(cx, cy, 44)) cy = Math.max(44, safe[1] - 58);
           const R0 = ((state.flS || 10) * (1.6 + h32(i * 53 + cyc * 7) * 1.2)) * op;
           if (R0 < 2) continue;
           const C3 = fcol[(i + cyc + wv) % 3];
@@ -2110,7 +2167,7 @@ function drawEffect(ctx, t, rects, o) {
     const W = GIF_W, H = GIF_H;
     for (let i = 0; i < state.snowN; i++) {
       const layer = i % 3;
-      const size = 1.3 + layer * 0.5 + h32(i * 17 + 5) * 0.8;
+      const size = (1.3 + layer * 0.5 + h32(i * 17 + 5) * 0.8) * (state.snZ || 1);
       const x0 = h32(i * 101 + 3) * W, y0 = h32(i * 211 + 7) * H;
       const wind = Math.max(-1, Math.min(1, state.snowA || 0));
       const dy = H * (0.8 + layer * 0.6) / CYCLE * state.snowV;
@@ -2139,7 +2196,7 @@ function drawEffect(ctx, t, rects, o) {
       if (!ok) continue;
       const col = FW_COLORS[k % FW_COLORS.length];
       const col2 = FW_COLORS[(k + 5) % FW_COLORS.length];
-      drawBurst(ctx, cx, cy, col, col2, age, k + 1, rects, 110);
+      drawBurst(ctx, cx, cy, col, col2, age, k + 1, rects, 110, state.fwZ || 1, state.fwV || 1);
     }
     for (let b = 0; b < burstsLive.length; b++) {
       const bu = burstsLive[b];
@@ -2147,7 +2204,7 @@ function drawEffect(ctx, t, rects, o) {
       if (age < 0 || age >= 30) continue;
       let bx = bu.x, by = bu.y;
       if (hit(bx, by, 60)) { by = Math.max(56, safe[1] - 72); if (hit(bx, by, 60)) continue; }
-      drawBurst(ctx, bx, by, bu.col, bu.col2, age, 900 + b, rects, 110);
+      drawBurst(ctx, bx, by, bu.col, bu.col2, age, 900 + b, rects, 110, state.fwZ || 1, state.fwV || 1);
     }
   }
   if (state.effects.garland) {
@@ -2459,7 +2516,7 @@ function syncCoverUI() {
 function drawLive(t) {
   try { syncCoverUI(); } catch (e) {}
   if (!imagesReady) return;
-  const o = opts();
+  const o = opts(); o.live = true;
   renderCard(lctx, liveScale, BGIMAGES[state.bg], L, t, null, o, PLX.x || PLX.y ? PLX : null);
 }
 const PLX = { x: 0, y: 0, tx: 0, ty: 0, on: false, base: null };
@@ -2880,7 +2937,17 @@ const SLDS = [
   { id: 'sl-flV', key: 'flV', val: 'sl-flV-v' },
   { id: 'sl-plN', key: 'plN', val: 'sl-plN-v' },
   { id: 'sl-plS', key: 'plS', val: 'sl-plS-v' },
-  { id: 'sl-plV', key: 'plV', val: 'sl-plV-v' }
+  { id: 'sl-plV', key: 'plV', val: 'sl-plV-v' },
+  { id: 'sl-snZ', key: 'snZ', val: 'sl-snZ-v' },
+  { id: 'sl-fwZ', key: 'fwZ', val: 'sl-fwZ-v' },
+  { id: 'sl-fwV', key: 'fwV', val: 'sl-fwV-v' },
+  { id: 'sl-spkV', key: 'spkV', val: 'sl-spkV-v' },
+  { id: 'sl-garZ', key: 'garZ', val: 'sl-garZ-v' },
+  { id: 'sl-htN', key: 'htN', val: 'sl-htN-v' }, { id: 'sl-htS', key: 'htS', val: 'sl-htS-v' }, { id: 'sl-htV', key: 'htV', val: 'sl-htV-v' },
+  { id: 'sl-peN', key: 'peN', val: 'sl-peN-v' }, { id: 'sl-peS', key: 'peS', val: 'sl-peS-v' }, { id: 'sl-peV', key: 'peV', val: 'sl-peV-v' },
+  { id: 'sl-cfN', key: 'cfN', val: 'sl-cfN-v' }, { id: 'sl-cfS', key: 'cfS', val: 'sl-cfS-v' }, { id: 'sl-cfV', key: 'cfV', val: 'sl-cfV-v' },
+  { id: 'sl-stN', key: 'stN', val: 'sl-stN-v' }, { id: 'sl-stS', key: 'stS', val: 'sl-stS-v' }, { id: 'sl-stV', key: 'stV', val: 'sl-stV-v' },
+  { id: 'sl-lvN', key: 'lvN', val: 'sl-lvN-v' }, { id: 'sl-lvS', key: 'lvS', val: 'sl-lvS-v' }, { id: 'sl-lvV', key: 'lvV', val: 'sl-lvV-v' }
 ];
 SLDS.forEach(function (s) {
   const el = document.getElementById(s.id);
@@ -2898,7 +2965,7 @@ function updateSliders() {
     el.style.display = on ? '' : 'none';
     if (on && !was) { el.classList.remove('open'); const b = el.querySelector('.spbody'); if (b) b.style.maxHeight = '0px'; }
   };
-  show('sg-snow', E.snow); show('sg-fw', E.fireworks); show('sg-spk', E.sparklers); show('sg-gar', E.garland); show('sg-flowers', E.flowers); show('sg-pulse', E.pulse);
+  show('sg-snow', E.snow); show('sg-fw', E.fireworks); show('sg-spk', E.sparklers); show('sg-gar', E.garland); show('sg-flowers', E.flowers); show('sg-pulse', E.pulse); show('sg-hearts', E.hearts); show('sg-petals', E.petals); show('sg-confetti', E.confetti); show('sg-starsfx', E.starsfx); show('sg-leaves', E.leaves);
   document.getElementById('garopts').classList.toggle('show', E.garland);
 }
 updateSliders();
@@ -3424,7 +3491,8 @@ function b64d(str) {
   return decodeURIComponent(escape(atob(t)));
 }
 const SHARE_KEYS = ['holiday', 'name', 'from', 'custom', 'customHeader', 'ptH', 'ptW', 'ptF', 'bg', 'hi', 'wi', 'fi', 'vi', 'pt', 'font', 'fontH', 'fontW', 'fontF', 'cfontH', 'cfontN', 'place', 'align', 'diag', 'mode', 'genMode',
-  'snowN', 'snowV', 'snowA', 'fwN', 'spkN', 'spkS', 'flN', 'flS', 'flV', 'plN', 'plS', 'plV', 'garN', 'garV', 'garCount', 'garShape', 'garCol', 'garSide',
+  'snowN', 'snowV', 'snowA', 'snZ', 'fwN', 'fwZ', 'fwV', 'spkN', 'spkS', 'spkV', 'flN', 'flS', 'flV', 'plN', 'plS', 'plV', 'garN', 'garV', 'garZ', 'garCount', 'garShape', 'garCol', 'garSide',
+  'htN', 'htS', 'htV', 'peN', 'peS', 'peV', 'cfN', 'cfS', 'cfV', 'stN', 'stS', 'stV', 'lvN', 'lvS', 'lvV',
   'cover', 'coverT', 'coverBg', 'cs', 'cst', 'oFx', 'cfont', 'covHeader', 'covName', 'covYear', 'covHeadAuto', 'covH', 'covN', 'tcm', 'cframe', 'tci'];
 
 function packCompactState() {
@@ -3455,7 +3523,7 @@ function packCompactState() {
     ];
     if (F.some(function (v, i) { return (i >= 1 && i <= 4) ? (v < -1 || v > 35) : (v < 0 || v > 35); })) return null
     let out = 'k' + F.map(b36).join('');
-    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1]];
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
     const sv = SL.map(function (p) { return Math.round((state[p[0]] - p[2]) / p[3]); });
     if (SL.some(function (p, i) { return sv[i] !== Math.round((p[1] - p[2]) / p[3]); })) out += '.s' + sv.map(b36).join('');
     if (state.garShape !== 'round' || state.garCol !== 'multi' || state.garSide !== 'both') out += '.g' + b36(['round', 'drop', 'diamond'].indexOf(state.garShape)) + b36(['multi', 'gold', 'warm', 'cold'].indexOf(state.garCol)) + b36(['left', 'right', 'both'].indexOf(state.garSide));
@@ -3498,7 +3566,7 @@ function packCompactState() {
     if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18) return null;
     if (state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false || state.tci === true || (state.covTcm && state.covTcm !== 'auto') || state.covTci || state.cheadCol || state.cwishCol || state.cfromCol || state.covHCol || state.covNCol || state.covYCol) return null;
     let out = 'k' + F.map(b36).join('');
-    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1]];
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
     const sv = SL.map(function (p) { return Math.round((state[p[0]] - p[2]) / p[3]); });
     if (SL.some(function (p, i) { return sv[i] !== Math.round((p[1] - p[2]) / p[3]); })) out += '.s' + sv.map(b36).join('');
     if (state.garShape !== 'round' || state.garCol !== 'multi' || state.garSide !== 'both') out += '.g' + b36(['round', 'drop', 'diamond'].indexOf(state.garShape)) + b36(['multi', 'gold', 'warm', 'cold'].indexOf(state.garCol)) + b36(['left', 'right', 'both'].indexOf(state.garSide));
@@ -3540,7 +3608,7 @@ function unpackCompact(s) {
     d.cs = (cc & 2) > 0; d.cst = (cc & 1);
     d.oFx = ['sparks', 'stars', 'confetti', 'glow'][b(F[15])];
     d.cfont = FONTS[b(F[16])];
-    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1]];
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
     s.slice(18).split('.').forEach(function (seg) {
       if (!seg) return;
       const p = seg[0], r = seg.slice(1);
@@ -3592,7 +3660,7 @@ function unpackCompact(s) {
     d.oFx = ['sparks', 'stars', 'confetti', 'glow'][b(F[15 + O])];
     d.cfont = FONTS[b(F[16 + O])];
     if (NEW) { d.fontH = fo(F[18]); d.fontW = fo(F[19]); d.fontF = fo(F[20]); d.cfontH = fo(F[21]); d.cfontN = fo(F[22]); }
-    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1]];
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
     const b64d = function (t) { return decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/')))); };
     s.slice(1 + body.length).split('.').forEach(function (seg) {
       if (!seg) return;
@@ -3695,6 +3763,13 @@ function mergeSharedState(d) {
   setSl('garC', 'garCount', false); setSl('garN', 'garN', false); setSl('garV', 'garV', true);
   setSl('flN', 'flN', false); setSl('flS', 'flS', false); setSl('flV', 'flV', true);
   setSl('plN', 'plN', false); setSl('plS', 'plS', false); setSl('plV', 'plV', true);
+  setSl('snZ', 'snZ', true); setSl('fwZ', 'fwZ', true); setSl('fwV', 'fwV', true);
+  setSl('spkV', 'spkV', true); setSl('garZ', 'garZ', true);
+  setSl('htN', 'htN', false); setSl('htS', 'htS', true); setSl('htV', 'htV', true);
+  setSl('peN', 'peN', false); setSl('peS', 'peS', true); setSl('peV', 'peV', true);
+  setSl('cfN', 'cfN', false); setSl('cfS', 'cfS', true); setSl('cfV', 'cfV', true);
+  setSl('stN', 'stN', false); setSl('stS', 'stS', true); setSl('stV', 'stV', true);
+  setSl('lvN', 'lvN', false); setSl('lvS', 'lvS', true); setSl('lvV', 'lvV', true);
   updateSliders();
   try { selectBg(state.bg); } catch (e) {}
   syncFields();
