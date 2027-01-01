@@ -1,4 +1,4 @@
-<!-- giftcard build v34 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
+<!-- giftcard build v36 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -210,6 +210,16 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   .creator-foot a.cf-tg:hover { background:#1f93d6; }
   .creator-foot a.cf-tg:active { transform:scale(.94); }
   .creator-foot a.cf-tg svg { width:17px; height:17px; display:block; }
+  .creator-foot a.cf-tg:active, .creator-foot a.cf-gh:active, .creator-foot button.cf-ds:active { transform:scale(.94); }
+  .creator-foot a.cf-gh { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#24292f; color:#fff; text-decoration:none; border:1px solid #0d1117; transition:transform .15s ease, background .15s ease; }
+  .creator-foot a.cf-gh:hover { background:#383f46; }
+  .creator-foot a.cf-gh svg { width:17px; height:17px; display:block; }
+  .creator-foot button.cf-ds { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#5865f2; color:#fff; border:1px solid #4752c4; cursor:pointer; padding:0; transition:transform .15s ease, background .15s ease; }
+  .creator-foot button.cf-ds:hover { background:#6873f5; }
+  .creator-foot button.cf-ds svg { width:17px; height:17px; display:block; }
+  .cf-title { text-align:center; color:#8b93a7; font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin-top:18px; }
+  #cfToast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#242c3f; color:#fff; font:600 14px/1.2 'PT Sans',Arial,sans-serif; padding:10px 16px; border-radius:10px; border:1px solid rgba(var(--accRGB),.5); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:60; max-width:88vw; text-align:center; }
+  #cfToast.on { opacity:1; }
   .actions.quickbar { display: flex; gap: 8px; margin: 8px auto 0; max-width: 680px; }
   .actions.quickbar button { flex: 1 1 auto; min-width: 0; padding: 12px 10px; border-radius: 10px; font-size: 15px; }
   .actions.quickbar .icob { flex: 0 0 48px; width: 48px; padding: 12px 0; display: inline-flex; align-items: center; justify-content: center; }
@@ -446,7 +456,8 @@ let PALETTE=new Array(765).fill(150);
 'use strict';
 try {
   var tgApp = window.Telegram && window.Telegram.WebApp;
-  if (tgApp) {
+  var inMiniApp = !!(tgApp && ((tgApp.initData && tgApp.initData.length) || (tgApp.platform && tgApp.platform !== 'unknown')));
+  if (tgApp && inMiniApp) {
     tgApp.ready(); tgApp.expand();
     function tgApplyTopInset() {
       var top = 0;
@@ -3953,7 +3964,7 @@ applyTokenState();
   if (!isView) return;
   const css = document.createElement('style');
   css.textContent = 'body{background:#1a140f!important;margin:0!important;min-height:100vh!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:10px!important}' +
-    '.hselwrap,.panel,.strip-host,.status,.bgstrip,.optgrp,.cardwrap-note,h1,.sub,#gen,.actions{display:none!important}' +
+    '.hselwrap,.panel,.strip-host,.status,.bgstrip,.optgrp,.cardwrap-note,h1,.sub,#gen,.actions,.creator-foot,.cf-title,#cfToast{display:none!important}' +
     '.layout{max-width:none!important;width:100%!important;padding:0!important}' +
     '.rightcol{width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}' +
     '.card{width:min(92vw,860px)!important;margin:0!important;position:relative!important}';
@@ -4030,12 +4041,51 @@ document.getElementById('cardSite').addEventListener('click', function () {
   });
 })();
 </script>
+<div class="cf-title">Контакты</div>
 <footer class="creator-foot">
-  <span class="cf-name">Шевченко Алексей</span>
   <a class="cf-tg" href="https://t.me/no_way_home77" target="_blank" rel="noopener" aria-label="Телеграм: @no_way_home77" title="@no_way_home77">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.47 8.9 19.1c.37 0 .53-.16.72-.35l1.73-1.66 3.58 2.63c.66.36 1.13.17 1.31-.61l2.38-11.15c.21-.99-.36-1.38-1.01-1.14L3.7 12.06c-.96.37-.94.9-.16 1.14l3.5 1.09 8.13-5.13c.38-.23.73-.1.44.13z"/></svg>
   </a>
+  <a class="cf-gh" href="https://github.com/AlexKillGBK" target="_blank" rel="noopener" aria-label="GitHub: AlexKillGBK" title="AlexKillGBK">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56C20.22 21.38 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+  </a>
+  <button class="cf-ds" type="button" aria-label="Discord: alexkillgbk — нажмите, чтобы скопировать имя" title="Discord: alexkillgbk">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+  </button>
 </footer>
+<div id="cfToast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var btn = document.querySelector('.cf-ds');
+  var toast = document.getElementById('cfToast');
+  if (!btn || !toast) return;
+  var tmr = null;
+  function show(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    if (tmr) clearTimeout(tmr);
+    tmr = setTimeout(function () { toast.classList.remove('on'); }, 2600);
+  }
+  btn.addEventListener('click', function () {
+    var name = 'alexkillgbk';
+    var done = function () { show('Имя Discord скопировано: alexkillgbk — добавьте его в друзья'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(name).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = name;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else show('Discord: alexkillgbk — скопируйте имя вручную');
+    }
+  });
+})();
+</script>
 
 <div id="palPanel" style="display:none;margin:8px 0;padding:12px;border:1px solid rgba(var(--accRGB),.55);border-radius:12px;background:#161b2c;max-width:420px">
   <div style="display:flex;align-items:center;gap:10px">
