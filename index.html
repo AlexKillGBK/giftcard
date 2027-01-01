@@ -1,4 +1,4 @@
-<!-- giftcard build v43 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v44 2027-01-02: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -1816,7 +1816,8 @@ function layoutTexts(ctx, L, o) {
   const dTxt = o.dtOn ? fmtDate(o.dtD, o.dtF) : '';
   const dSz = Math.max(9, Math.min(40, o.dtS || 14));
   const ffDt = FONTS[o.fontDt] || ffF;
-  const dtExtra = dTxt && (o.dtP === 'above' || o.dtP === 'below') ? dSz + 8 : 0;
+  const dtPos = (o.dtP === 'left' || o.dtP === 'right') ? o.dtP : 'center';
+  const dtExtra = dTxt ? dSz + 8 : 0;
   const fixedH = S.gh + 12 + hLines.length * hlh + 10 + S.f + sigH + dtExtra;
   let wSize = S.w;
   const wMin = Math.max(14, Math.round(S.w * 0.55));
@@ -1844,26 +1845,17 @@ function layoutTexts(ctx, L, o) {
   for (let hi = 0; hi < hLines.length; hi++) bx(hLines[hi], 'bold ' + S.h + 'px ' + ffH, yTop + S.h + hi * hlh);
   for (let i = 0; i < wLines.length; i++) bx(wLines[i], wFont, yTop + S.gh + 12 + hEx + S.w + i * lh);
   let fy = yTop + S.gh + 12 + hEx + wLines.length * lh + 10 + S.f;
-  if (dTxt && o.dtP === 'above') fy += dtExtra;
   bx(L.fin, 'bold ' + S.f + 'px ' + ffF, fy);
   if (L.from) bx('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF, fy + sigH - 2);
   let dPos = null;
   if (dTxt) {
     const dFont = dSz + 'px ' + ffDt;
-    if (o.dtP === 'left' || o.dtP === 'right') {
-      const finFont = 'bold ' + S.f + 'px ' + ffF;
-      const finX = lineX(L.fin, finFont);
-      const finW = ctx.measureText(L.fin).width;
-      const dw = ctx.measureText(dTxt).width;
-      const dx = o.dtP === 'right' ? Math.min(x1 - dw, finX + finW + 14) : Math.max(x0, finX - 14 - dw);
-      dPos = { txt: dTxt, x: dx, y: fy, font: dFont };
-      if (dx < bx0) bx0 = dx; if (dx + dw > bx1) bx1 = dx + dw; if (fy > by1) by1 = fy;
-    } else {
-      const dy = o.dtP === 'above' ? fy - S.f - 6 : fy + (L.from ? sigH : 0) + dSz + 4;
-      const lx = lineX(dTxt, dFont), dw = ctx.measureText(dTxt).width;
-      dPos = { txt: dTxt, x: lx, y: dy, font: dFont };
-      if (lx < bx0) bx0 = lx; if (lx + dw > bx1) bx1 = lx + dw; if (dy > by1) by1 = dy;
-    }
+    ctx.font = dFont;
+    const dw = ctx.measureText(dTxt).width;
+    const dy = H - 16;
+    const dx = dtPos === 'right' ? W - 18 - dw : dtPos === 'left' ? 18 : (W - dw) / 2;
+    dPos = { txt: dTxt, x: dx, y: dy, font: dFont };
+    if (dx < bx0) bx0 = dx; if (dx + dw > bx1) bx1 = dx + dw; if (dy > by1) by1 = dy;
   }
   ctx.restore();
   const box = bx1 > bx0 ? [bx0 - 26, Math.max(0, yTop - 14), bx1 + 26, Math.min(H, by1 + 14)]
@@ -3090,7 +3082,7 @@ function syncDtUI() {
   try { dtUI(); } catch (e) {}
   const sv = document.getElementById('dts-val'); if (sv) sv.textContent = (state.dtS || 14) + ' pt';
   buildBtnGroupDt('dtFmt', [['dot', '01.01.2027'], ['slash', '01/01/2027'], ['word', '01 янв 2027']], 'dtF');
-  buildBtnGroupDt('dtPos', [['left', 'Слева от подписи', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="6.5" width="4.5" height="5" rx="1.2" fill="currentColor"/><rect x="10.5" y="7.5" width="9" height="3" rx="1.2" fill="currentColor"/></svg>'], ['right', 'Справа от подписи', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.5" y="7.5" width="9" height="3" rx="1.2" fill="currentColor"/><rect x="15.5" y="6.5" width="4.5" height="5" rx="1.2" fill="currentColor"/></svg>'], ['above', 'Над подписью', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9.5" y="4" width="5" height="4" rx="1.2" fill="currentColor"/><rect x="4.5" y="11" width="15" height="3" rx="1.2" fill="currentColor"/></svg>'], ['below', 'Под подписью', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.5" y="4" width="15" height="3" rx="1.2" fill="currentColor"/><rect x="9.5" y="10" width="5" height="4" rx="1.2" fill="currentColor"/></svg>']], 'dtP');
+  buildBtnGroupDt('dtPos', [['left', 'В левом нижнем углу', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="11.5" width="5" height="3" rx="1.2" fill="currentColor"/></svg>'], ['center', 'По центру внизу', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9.5" y="11.5" width="5" height="3" rx="1.2" fill="currentColor"/></svg>'], ['right', 'В правом нижнем углу', '<svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="15.5" y="11.5" width="5" height="3" rx="1.2" fill="currentColor"/></svg>']], 'dtP');
   try { buildBlockFonts(); } catch (e) {}
 }
 (function bindDt() {
