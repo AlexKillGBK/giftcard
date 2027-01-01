@@ -1,4 +1,4 @@
-<!-- giftcard build v39 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v40 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -210,13 +210,13 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   .creator-foot a.cf-tg:hover { background:#1f93d6; }
   .creator-foot a.cf-tg:active { transform:scale(.94); }
   .creator-foot a.cf-tg svg { width:17px; height:17px; display:block; }
-  .creator-foot a.cf-tg:active, .creator-foot a.cf-gh:active, .creator-foot button.cf-ds:active { transform:scale(.94); }
+  .creator-foot a.cf-tg:active, .creator-foot a.cf-gh:active, .creator-foot a.cf-ds:active { transform:scale(.94); }
   .creator-foot a.cf-gh { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#24292f; color:#fff; text-decoration:none; border:1px solid #0d1117; transition:transform .15s ease, background .15s ease; }
   .creator-foot a.cf-gh:hover { background:#383f46; }
   .creator-foot a.cf-gh svg { width:17px; height:17px; display:block; }
-  .creator-foot button.cf-ds { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#5865f2; color:#fff; border:1px solid #4752c4; cursor:pointer; padding:0; transition:transform .15s ease, background .15s ease; }
-  .creator-foot button.cf-ds:hover { background:#6873f5; }
-  .creator-foot button.cf-ds svg { width:17px; height:17px; display:block; }
+  .creator-foot a.cf-ds { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#5865f2; color:#fff; border:1px solid #4752c4; cursor:pointer; padding:0; transition:transform .15s ease, background .15s ease; }
+  .creator-foot a.cf-ds:hover { background:#6873f5; }
+  .creator-foot a.cf-ds svg { width:17px; height:17px; display:block; }
   .cf-title { text-align:center; color:#8b93a7; font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin-top:18px; }
   #cfToast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#242c3f; color:#fff; font:600 14px/1.2 'PT Sans',Arial,sans-serif; padding:10px 16px; border-radius:10px; border:1px solid rgba(var(--accRGB),.5); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:60; max-width:88vw; text-align:center; }
   #cfToast.on { opacity:1; }
