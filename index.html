@@ -1,4 +1,4 @@
-<!-- giftcard build v40 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v41 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -361,7 +361,16 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
     <div class="optgrp"><div class="optname">Размер заголовка</div><div class="optbtns ptrow"><button type="button" id="pth-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pth-val" class="ptval">18 pt</span><button type="button" id="pth-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="optname">Шрифт заголовка</div><div class="optbtns" id="fontHR"></div><div class="optname">Размер текста</div><div class="optbtns ptrow"><button type="button" id="pt-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pt-val" class="ptval">18 pt</span><button type="button" id="pt-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="optname">Шрифт текста</div><div class="optbtns" id="fontWR"></div><div class="optname">Размер подписи</div><div class="optbtns ptrow"><button type="button" id="ptf-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="ptf-val" class="ptval">18 pt</span><button type="button" id="ptf-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<div class="optname">Шрифт подписи</div><div class="optbtns" id="fontFR"></div></div>
+<div class="optname">Шрифт подписи</div><div class="optbtns" id="fontFR"></div>
+<div class="optname" style="margin-top:10px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="dtOnChk"> Указать дату</label></div>
+<div id="dtFields" style="display:none">
+<div style="margin-top:6px"><input type="date" id="dtDate" style="font:14px 'PT Sans',Arial,sans-serif;color:#e8ecf3;background:#1c2030;border:1px solid rgba(var(--accRGB),.45);border-radius:8px;padding:7px 10px;width:100%;max-width:230px;box-sizing:border-box;color-scheme:dark"></div>
+<div class="optname">Формат</div><div class="optbtns" id="dtFmt"></div>
+<div class="optname">Расположение</div><div class="optbtns" id="dtPos"></div>
+<div class="optname">Размер даты</div><div class="optbtns ptrow"><button type="button" id="dts-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="dts-val" class="ptval">14 pt</span><button type="button" id="dts-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="optname">Шрифт даты</div><div class="optbtns" id="fontDT"></div>
+<div style="display:flex;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="dtColChk"> Свой цвет</label><input type="color" id="dtColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="dtColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div>
+</div></div>
     <div class="optgrp"><div class="optname">Расположение</div><div class="optbtns">
       <button type="button" id="plc-bottom" class="icn active" title="Внизу" aria-label="Внизу"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="11" width="14" height="3.4" rx="1.2" fill="currentColor"/></svg></button><button type="button" id="plc-left" class="icn" title="Слева" aria-label="Слева"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="4" width="5.5" height="10" rx="1.2" fill="currentColor"/></svg></button><button type="button" id="plc-right" class="icn" title="Справа" aria-label="Справа"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14.5" y="4" width="5.5" height="10" rx="1.2" fill="currentColor"/></svg></button><button type="button" id="plc-center" class="icn" title="По центру" aria-label="По центру"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6.5" y="6.5" width="11" height="5" rx="1.2" fill="currentColor"/></svg></button>
     </div></div>
@@ -622,7 +631,7 @@ function buildCovHeads() {
     host.appendChild(b);
   });
 }
-const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, snZ: 1, fwN: 14, fwZ: 1, fwV: 1, spkN: 4, spkS: 1, spkV: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garZ: 1, garCount: 3, htN: 34, htS: 1, htV: 1, peN: 30, peS: 1, peV: 1, cfN: 44, cfS: 1, cfV: 1, stN: 26, stS: 1, stV: 1, lvN: 24, lvS: 1, lvV: 1, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic', fontH: '', fontW: '', fontF: '', cfontH: '', cfontN: '' };
+const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, snZ: 1, fwN: 14, fwZ: 1, fwV: 1, spkN: 4, spkS: 1, spkV: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garZ: 1, garCount: 3, htN: 34, htS: 1, htV: 1, peN: 30, peS: 1, peV: 1, cfN: 44, cfS: 1, cfV: 1, stN: 26, stS: 1, stV: 1, lvN: 24, lvS: 1, lvV: 1, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic', fontH: '', fontW: '', fontF: '', cfontH: '', cfontN: '', dtOn: false, dtF: 'dot', dtP: 'right', dtD: '', dtS: 14, dtCol: '', fontDt: '' };
 const DEFAULTS = JSON.parse(JSON.stringify(state));
 const decks = {};
 function makeDeck(n) {
@@ -1304,7 +1313,7 @@ function buildLayout(keep) {
   if (state.custom.trim()) L.wish = state.custom.trim();
   return L;
 }
-function opts() { return { pt: state.pt, ptH: state.ptH, ptW: state.ptW, ptF: state.ptF, font: state.font, fontH: state.fontH, fontW: state.fontW, fontF: state.fontF, place: state.place, align: state.align, diag: state.diag, cover: state.cover, coverT: state.coverT, cz: 1, ccx: GIF_W * 1.5 }; }
+function opts() { return { pt: state.pt, ptH: state.ptH, ptW: state.ptW, ptF: state.ptF, font: state.font, fontH: state.fontH, fontW: state.fontW, fontF: state.fontF, place: state.place, align: state.align, diag: state.diag, cover: state.cover, coverT: state.coverT, dtOn: state.dtOn, dtF: state.dtF, dtP: state.dtP, dtD: state.dtD, dtS: state.dtS, dtCol: state.dtCol, fontDt: state.fontDt, cz: 1, ccx: GIF_W * 1.5 }; }
 function wrapLines(ctx, text, maxW, font) {
   ctx.font = font;
   const out = [];
@@ -1333,7 +1342,7 @@ const SCRIM_OK = (function () { try { return typeof document.createElement('canv
 const scrimA = document.createElement('canvas'), scrimB = document.createElement('canvas');
 const scrimMask = { key: '', c: null };
 function buildScrimMask(W, H, L, o) {
-  const key = [W, H, o.font, o.fontH, o.fontW, o.fontF, o.pt, o.place, o.align, o.diag || false, L.header, L.wish, L.fin, L.from].join('|');
+  const key = [W, H, o.font, o.fontH, o.fontW, o.fontF, o.pt, o.place, o.align, o.diag || false, o.dtOn || false, o.dtF || '', o.dtP || '', o.dtD || '', o.dtS || 14, o.fontDt || '', L.header, L.wish, L.fin, L.from].join('|');
   if (scrimMask.key === key && scrimMask.c) return scrimMask.c;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const m = c.getContext('2d');
@@ -1350,6 +1359,7 @@ function buildScrimMask(W, H, L, o) {
   for (let i = 0; i < T.wLines.length; i++) put(T.wLines[i], S.w + 'px ' + ffW, 7, lineX(T.wLines[i], S.w + 'px ' + ffW), yTop + S.gh + 12 + T.hEx + S.w + i * T.lh);
   put(L.fin, 'bold ' + S.f + 'px ' + ffF, 9, lineX(L.fin, 'bold ' + S.f + 'px ' + ffF), fy);
   if (L.from) put('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF, 6, lineX('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF), fy + T.sigH - 2);
+  if (T.date) put(T.date.txt, T.date.font, 5, T.date.x, T.date.y);
   scrimMask.key = key; scrimMask.c = c; return c;
 }
 function drawScrim(ctx, o, box, L) {
@@ -1768,6 +1778,16 @@ function drawCoverView(ctx, o, W, H, bgImg, L, t, rects) {
   ctx.restore();
 }
 let TEXT_BOX = null;
+const RU_MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+function fmtDate(v, f) {
+  let d = null;
+  if (v) { const p = String(v).split('-'); if (p.length === 3) d = new Date(+p[0], +p[1] - 1, +p[2]); }
+  if (!d || isNaN(d)) d = new Date();
+  const p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  if (f === 'slash') return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
+  if (f === 'word') return d.getDate() + ' ' + (RU_MONTHS[d.getMonth()] || '') + ' ' + d.getFullYear();
+  return p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear();
+}
 function layoutTexts(ctx, L, o) {
   const W = GIF_W, H = GIF_H;
   const S = sizesFor(o.pt, o.ptH, o.ptW, o.ptF);
@@ -1792,7 +1812,11 @@ function layoutTexts(ctx, L, o) {
   const hlh = Math.round(S.h * 1.12);
   const hEx = (hLines.length - 1) * hlh;
   const lh = S.lh, sigH = L.from ? S.lh + 6 : 0;
-  const fixedH = S.gh + 12 + hLines.length * hlh + 10 + S.f + sigH;
+  const dTxt = o.dtOn ? fmtDate(o.dtD, o.dtF) : '';
+  const dSz = Math.max(9, Math.min(40, o.dtS || 14));
+  const ffDt = FONTS[o.fontDt] || ffF;
+  const dtExtra = dTxt && (o.dtP === 'above' || o.dtP === 'below') ? dSz + 8 : 0;
+  const fixedH = S.gh + 12 + hLines.length * hlh + 10 + S.f + sigH + dtExtra;
   let wSize = S.w;
   const wMin = Math.max(14, Math.round(S.w * 0.55));
   let wLines = wrapLines(ctx, L.wish, regionW, wSize + 'px ' + ffW);
@@ -1818,13 +1842,32 @@ function layoutTexts(ctx, L, o) {
   }
   for (let hi = 0; hi < hLines.length; hi++) bx(hLines[hi], 'bold ' + S.h + 'px ' + ffH, yTop + S.h + hi * hlh);
   for (let i = 0; i < wLines.length; i++) bx(wLines[i], wFont, yTop + S.gh + 12 + hEx + S.w + i * lh);
-  const fy = yTop + S.gh + 12 + hEx + wLines.length * lh + 10 + S.f;
+  let fy = yTop + S.gh + 12 + hEx + wLines.length * lh + 10 + S.f;
+  if (dTxt && o.dtP === 'above') fy += dtExtra;
   bx(L.fin, 'bold ' + S.f + 'px ' + ffF, fy);
   if (L.from) bx('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF, fy + sigH - 2);
+  let dPos = null;
+  if (dTxt) {
+    const dFont = dSz + 'px ' + ffDt;
+    if (o.dtP === 'left' || o.dtP === 'right') {
+      const finFont = 'bold ' + S.f + 'px ' + ffF;
+      const finX = lineX(L.fin, finFont);
+      const finW = ctx.measureText(L.fin).width;
+      const dw = ctx.measureText(dTxt).width;
+      const dx = o.dtP === 'right' ? Math.min(x1 - dw, finX + finW + 14) : Math.max(x0, finX - 14 - dw);
+      dPos = { txt: dTxt, x: dx, y: fy, font: dFont };
+      if (dx < bx0) bx0 = dx; if (dx + dw > bx1) bx1 = dx + dw; if (fy > by1) by1 = fy;
+    } else {
+      const dy = o.dtP === 'above' ? fy - S.f - 6 : fy + (L.from ? sigH : 0) + dSz + 4;
+      const lx = lineX(dTxt, dFont), dw = ctx.measureText(dTxt).width;
+      dPos = { txt: dTxt, x: lx, y: dy, font: dFont };
+      if (lx < bx0) bx0 = lx; if (lx + dw > bx1) bx1 = lx + dw; if (dy > by1) by1 = dy;
+    }
+  }
   ctx.restore();
   const box = bx1 > bx0 ? [bx0 - 26, Math.max(0, yTop - 14), bx1 + 26, Math.min(H, by1 + 14)]
                         : [x0, Math.max(0, yTop), x1, Math.min(H, yTop + 40)];
-  return { S: S, ff: ff, ffH: ffH, ffW: ffW, ffF: ffF, wLines: wLines, hLines: hLines, hlh: hlh, hEx: hEx, lh: lh, sigH: sigH, yTop: yTop, fy: fy, lineX: lineX, box: box };
+  return { S: S, ff: ff, ffH: ffH, ffW: ffW, ffF: ffF, wLines: wLines, hLines: hLines, hlh: hlh, hEx: hEx, lh: lh, sigH: sigH, yTop: yTop, fy: fy, lineX: lineX, box: box, date: dPos };
 }
 function diagT(o, box) { if (!o || !o.diag || !box) return null; return [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2, -0.26]; }
 function drawTexts(ctx, L, o) {
@@ -1851,6 +1894,10 @@ function drawTexts(ctx, L, o) {
     const sig = '\u2014 ' + L.from;
     ctx.font = 'italic ' + S.f + 'px ' + ffF; ctx.fillStyle = state.cfromCol || TXT_S;
     ctx.fillText(sig, lineX(sig, 'italic ' + S.f + 'px ' + ffF), fy + sigH - 2);
+  }
+  if (T.date) {
+    ctx.font = T.date.font; ctx.fillStyle = state.dtCol || TXT_S;
+    ctx.fillText(T.date.txt, T.date.x, T.date.y);
   }
   ctx.restore();
 }
@@ -2775,6 +2822,7 @@ function bindAllCcols() {
   bindCcol('covHColChk', 'covHColVal', 'covHCol');
   bindCcol('covNColChk', 'covNColVal', 'covNCol');
   bindCcol('covYColChk', 'covYColVal', 'covYCol');
+  bindCcol('dtColChk', 'dtColVal', 'dtCol');
 }
 try { bindAllCcols(); } catch (e) {}
 function buildOpenFx() {
@@ -2816,7 +2864,7 @@ function buildBlockFonts() {
     ['neucha','Небрежный',"'Neucha','Comic Sans MS',cursive",'16px'],
     ['bad','Изящный',"'Bad Script','Marck Script',cursive",'17px'],
     ['modern','Современный',"'PT Sans',Arial,sans-serif",'']];
-  [['fontHR','fontH'],['fontWR','fontW'],['fontFR','fontF'],['covFontHR','cfontH'],['covFontNR','cfontN']].forEach(function (p) {
+  [['fontHR','fontH'],['fontWR','fontW'],['fontFR','fontF'],['fontDT','fontDt'],['covFontHR','cfontH'],['covFontNR','cfontN']].forEach(function (p) {
     const host = document.getElementById(p[0]); if (!host) return;
     host.innerHTML = '';
     LIST.forEach(function (q) {
@@ -3015,6 +3063,41 @@ const ptfVal = document.getElementById('ptf-val');
 const setPtF = function (p) { state.ptF = Math.min(24, Math.max(12, p)); if (ptfVal) ptfVal.textContent = state.ptF + ' pt'; };
 document.getElementById('ptf-dn').addEventListener('click', function () { setPtF(state.ptF - 2); });
 document.getElementById('ptf-up').addEventListener('click', function () { setPtF(state.ptF + 2); });
+function buildBtnGroupDt(hostId, list, key) {
+  const host = document.getElementById(hostId); if (!host) return;
+  host.innerHTML = '';
+  list.forEach(function (p) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = (state[key] === p[0] ? 'active' : '');
+    b.textContent = p[1];
+    b.addEventListener('click', function () { state[key] = p[0]; buildBtnGroupDt(hostId, list, key); try { drawLive(lastT || 0); } catch (e) {} });
+    host.appendChild(b);
+  });
+}
+function syncDtUI() {
+  const chk = document.getElementById('dtOnChk');
+  const fld = document.getElementById('dtFields');
+  if (chk) chk.checked = !!state.dtOn;
+  if (fld) fld.style.display = state.dtOn ? '' : 'none';
+  const de = document.getElementById('dtDate');
+  if (de) { if (!state.dtD) { const d = new Date(); const p = function (n) { return (n < 10 ? '0' : '') + n; }; state.dtD = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); } de.value = state.dtD; }
+  const sv = document.getElementById('dts-val'); if (sv) sv.textContent = (state.dtS || 14) + ' pt';
+  buildBtnGroupDt('dtFmt', [['dot', 'ДД.ММ.ГГГГ'], ['slash', 'ДД/ММ/ГГГГ'], ['word', '01 января 2027']], 'dtF');
+  buildBtnGroupDt('dtPos', [['left', 'Слева'], ['right', 'Справа'], ['above', 'Над подписью'], ['below', 'Под подписью']], 'dtP');
+  try { buildBlockFonts(); } catch (e) {}
+}
+(function bindDt() {
+  const chk = document.getElementById('dtOnChk');
+  if (chk) chk.addEventListener('change', function () { state.dtOn = chk.checked; try { syncDtUI(); } catch (e) {} try { drawLive(lastT || 0); } catch (e2) {} });
+  const de = document.getElementById('dtDate');
+  if (de) de.addEventListener('input', function () { state.dtD = de.value; try { drawLive(lastT || 0); } catch (e) {} });
+  const sv = document.getElementById('dts-val');
+  const setDtS = function (p) { state.dtS = Math.min(28, Math.max(10, p)); if (sv) sv.textContent = state.dtS + ' pt'; };
+  const dn = document.getElementById('dts-dn'), up = document.getElementById('dts-up');
+  if (dn) dn.addEventListener('click', function () { setDtS(state.dtS - 2); try { drawLive(lastT || 0); } catch (e) {} });
+  if (up) up.addEventListener('click', function () { setDtS(state.dtS + 2); try { drawLive(lastT || 0); } catch (e) {} });
+})();
+try { syncDtUI(); } catch (e) {}
 const covToggle = document.getElementById('covToggle');
 if (covToggle) covToggle.addEventListener('click', function () {
   const f = document.getElementById('covFields');
@@ -3492,7 +3575,7 @@ function b64d(str) {
 }
 const SHARE_KEYS = ['holiday', 'name', 'from', 'custom', 'customHeader', 'ptH', 'ptW', 'ptF', 'bg', 'hi', 'wi', 'fi', 'vi', 'pt', 'font', 'fontH', 'fontW', 'fontF', 'cfontH', 'cfontN', 'place', 'align', 'diag', 'mode', 'genMode',
   'snowN', 'snowV', 'snowA', 'snZ', 'fwN', 'fwZ', 'fwV', 'spkN', 'spkS', 'spkV', 'flN', 'flS', 'flV', 'plN', 'plS', 'plV', 'garN', 'garV', 'garZ', 'garCount', 'garShape', 'garCol', 'garSide',
-  'htN', 'htS', 'htV', 'peN', 'peS', 'peV', 'cfN', 'cfS', 'cfV', 'stN', 'stS', 'stV', 'lvN', 'lvS', 'lvV',
+  'htN', 'htS', 'htV', 'peN', 'peS', 'peV', 'cfN', 'cfS', 'cfV', 'stN', 'stS', 'stV', 'lvN', 'lvS', 'lvV', 'dtOn', 'dtF', 'dtP', 'dtD', 'dtS', 'dtCol', 'fontDt',
   'cover', 'coverT', 'coverBg', 'cs', 'cst', 'oFx', 'cfont', 'covHeader', 'covName', 'covYear', 'covHeadAuto', 'covH', 'covN', 'tcm', 'cframe', 'tci'];
 
 function packCompactState() {
@@ -3502,7 +3585,7 @@ function packCompactState() {
     const fm = (state.from || '').trim();
     if ((state.custom || '').trim() || (state.customHeader || '').trim() || nm.length > 30 || fm.length > 20) return null;
     if ((state.covHeader || '').trim() || state.covName === false || state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false || state.tci === true || (state.covTcm && state.covTcm !== 'auto') || state.covTci || state.cheadCol || state.cwishCol || state.cfromCol || state.covHCol || state.covNCol || state.covYCol) return null;
-    if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18 || state.fontH || state.fontW || state.fontF || state.cfontH || state.cfontN) return null;
+    if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18 || state.fontH || state.fontW || state.fontF || state.cfontH || state.cfontN || state.dtOn || state.dtD) return null;
     const b36 = function (n) { return n < 0 ? 'z' : n.toString(36); };
     const FONTS = ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'];
     const F = [
@@ -3706,6 +3789,7 @@ function mergeSharedState(d) {
   if (pv) pv.textContent = state.pt + ' pt';
   const phv = document.getElementById('pth-val'); if (phv) phv.textContent = state.ptH + ' pt';
   const pfv = document.getElementById('ptf-val'); if (pfv) pfv.textContent = state.ptF + ' pt';
+  try { syncDtUI(); } catch (e) {}
   const covHdrEl = document.getElementById('covHeader'); if (covHdrEl) { covHdrEl.value = state.covHeader || ''; covHdrEl.placeholder = defaultCovHead(); }
   const covChkEl = document.getElementById('covNameChk'); if (covChkEl) covChkEl.checked = state.covName !== false;
   const covYrChkEl = document.getElementById('covYearChk'); if (covYrChkEl) covYrChkEl.checked = state.covYear !== false;
