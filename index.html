@@ -1,4 +1,4 @@
-<!-- giftcard build v19 2027-01-01: быстрые кнопки «В стихах» и иконки скачать/поделиться под кнопкой «Составить» -->
+<!-- giftcard build v20 2027-01-01: быстрые кнопки «В стихах» и иконки скачать/поделиться под кнопкой «Составить» -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -206,9 +206,9 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 <div class="card"><div id="dimlayer"></div><canvas id="card" width="800" height="560"></canvas></div>
 <div class="strip-host" id="strip-host"></div><button type="button" class="b-main" id="gen">Составить поздравление</button>
 <div class="actions quickbar">
-  <button type="button" class="b-jpg" id="verse">В стихах</button>
-  <button type="button" class="b-jpg icob" id="dlBtn" aria-label="Скачать"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></button>
-  <button type="button" class="b-jpg icob" id="shareTg" aria-label="Поделиться"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M4 20h16"/></svg></button>
+  <button type="button" class="b-main" id="verse">В стихах</button>
+  <button type="button" class="b-main icob" id="dlBtn" aria-label="Скачать"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></button>
+  <button type="button" class="b-main icob" id="shareTg" aria-label="Поделиться"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M4 20h16"/></svg></button>
 </div>
 </div>
 <div class="panel">
@@ -231,7 +231,10 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   </div>
   <div class="opts">
     
-    <div class="optgrp"><div class="optname">Размер заголовка</div><div class="optbtns ptrow"><button type="button" id="pth-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pth-val" class="ptval">18 pt</span><button type="button" id="pth-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="optname">Размер текста</div><div class="optbtns ptrow"><button type="button" id="pt-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pt-val" class="ptval">18 pt</span><button type="button" id="pt-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="optname">Размер подписи</div><div class="optbtns ptrow"><button type="button" id="ptf-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="ptf-val" class="ptval">18 pt</span><button type="button" id="ptf-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="optgrp"><div class="optname">Шрифт</div><div class="optbtns">
+    <div class="optgrp"><div class="optname">Размер заголовка</div><div class="optbtns ptrow"><button type="button" id="pth-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pth-val" class="ptval">18 pt</span><button type="button" id="pth-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="optname">Шрифт заголовка</div><div class="optbtns" id="fontHR"></div><div class="optname">Размер текста</div><div class="optbtns ptrow"><button type="button" id="pt-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pt-val" class="ptval">18 pt</span><button type="button" id="pt-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="optname">Шрифт текста</div><div class="optbtns" id="fontWR"></div><div class="optname">Размер подписи</div><div class="optbtns ptrow"><button type="button" id="ptf-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="ptf-val" class="ptval">18 pt</span><button type="button" id="ptf-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="optname">Шрифт подписи</div><div class="optbtns" id="fontFR"></div></div><div class="optgrp"><div class="optname">Шрифт</div><div class="optbtns">
       <button type="button" id="fnt-classic" class="active" title="Классический" style="font-family:Georgia,'Times New Roman',serif">Аа</button><button type="button" id="fnt-script" title="Рукописный" style="font-family:'Marck Script','Segoe Script',cursive;font-size:17px">Аа</button><button type="button" id="fnt-caveat" title="Каллиграфия" style="font-family:'Caveat','Segoe Script',cursive;font-size:19px">Аа</button><button type="button" id="fnt-neucha" title="Небрежный" style="font-family:'Neucha','Comic Sans MS',cursive;font-size:16px">Аа</button><button type="button" id="fnt-bad" title="Изящный" style="font-family:'Bad Script','Marck Script',cursive;font-size:17px">Аа</button><button type="button" id="fnt-modern" title="Современный" style="font-family:'PT Sans',Arial,sans-serif">Аа</button>
     </div></div>
     <div class="optgrp"><div class="optname">Расположение</div><div class="optbtns">
@@ -295,7 +298,9 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   </div>
     <div class="garopts" id="coveropts">
     <div class="optgrp"><div class="optname">Обложка-раскладушка</div><div class="optbtns"><button type="button" id="coverToggle">Включить обложку</button></div></div>
-    <div class="optgrp" id="coverBgGrp" style="display:none"><div class="optname">Фон обложки</div><div class="optbtns covrow" id="coverBg"></div></div><div class="optgrp" id="covStyleGrp" style="display:none"><div class="optname">Стиль обложки</div><div class="optbtns covrow flat" id="coverStyle"></div><label style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px">Рамка обложки <input type="checkbox" id="cframeChk" checked></label></div><div class="optgrp" id="covFontGrp" style="display:none"><div class="optname">Шрифт обложки</div><div class="optbtns covrow flat" id="coverFont"></div></div><div class="optgrp" id="covTcolGrp" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="optname">Цвет текста обложки</div><div style="display:flex;align-items:center;gap:14px"><label id="covTcolInvWrap" style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covTcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covTcolAutoChk" checked> Авто</label></div></div><div class="optbtns" id="covTcolBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div><div class="optgrp" id="tcolGrp"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="optname">Цвет текста</div><div style="display:flex;align-items:center;gap:14px"><label id="tcolInvWrap" style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolAutoChk" checked> Авто</label></div></div><div class="optbtns" id="tcolBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div><div class="optgrp" id="covTextGrp" style="display:none"><button type="button" id="covToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст обложки. Разверните для редактирования</button><div id="covFields" style="display:none;margin-top:10px"><label>Заголовок обложки<input id="covHeader" placeholder="С Новым годом!" maxlength="80"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covHColChk"> Свой цвет</label><input type="color" id="covHColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="covHColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><div class="optname" style="margin-top:10px">Варианты заголовка</div><div class="optbtns covrow flat" id="covHeads" style="margin-top:6px"></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covNameChk" checked> Отображать имя получателя</label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covNColChk"> Свой цвет</label><input type="color" id="covNColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="covNColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covYearChk" checked> Отображать год на обложке</label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covYColChk"> Свой цвет</label><input type="color" id="covYColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="covYColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><div class="optname" style="margin-top:10px">Размер заголовка обложки</div><div class="optbtns ptrow"><button type="button" id="covHS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covHS-val" class="ptval">18 pt</span><button type="button" id="covHS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="optname" style="margin-top:8px">Размер имени обложки</div><div class="optbtns ptrow"><button type="button" id="covNS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covNS-val" class="ptval">14 pt</span><button type="button" id="covNS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div><div class="optgrp" id="oFxGrp" style="display:none"><div class="optname">Эффект открытия</div><div class="optbtns covrow flat" id="openFx"></div></div>
+    <div class="optgrp" id="coverBgGrp" style="display:none"><div class="optname">Фон обложки</div><div class="optbtns covrow" id="coverBg"></div></div><div class="optgrp" id="covStyleGrp" style="display:none"><div class="optname">Стиль обложки</div><div class="optbtns covrow flat" id="coverStyle"></div><label style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px">Рамка обложки <input type="checkbox" id="cframeChk" checked></label></div><div class="optgrp" id="covFontGrp" style="display:none"><div class="optname">Шрифт обложки</div><div class="optbtns covrow flat" id="coverFont"></div></div><div class="optgrp" id="covTcolGrp" style="display:none"><button type="button" id="covTcolGrpT" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Цвет текста обложки. Разверните для настройки</button><div id="covTcolGrpB" style="display:none;margin-top:10px"><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><label id="covTcolInvWrap" style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covTcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covTcolAutoChk" checked> Авто</label></div></div></div><div class="optgrp" id="tcolGrp"><button type="button" id="tcolGrpT" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Цвет текста. Разверните для настройки</button><div id="tcolGrpB" style="display:none;margin-top:10px"><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><label id="tcolInvWrap" style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolAutoChk" checked> Авто</label></div></div></div><div class="optgrp" id="covTextGrp" style="display:none"><button type="button" id="covToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст обложки. Разверните для редактирования</button><div id="covFields" style="display:none;margin-top:10px"><label>Заголовок обложки<input id="covHeader" placeholder="С Новым годом!" maxlength="80"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covHColChk"> Свой цвет</label><input type="color" id="covHColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="covHColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><div class="optname" style="margin-top:10px">Варианты заголовка</div><div class="optbtns covrow flat" id="covHeads" style="margin-top:6px"></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covNameChk" checked> Отображать имя получателя</label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covNColChk"> Свой цвет</label><input type="color" id="covNColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="covNColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covYearChk" checked> Отображать год на обложке</label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covYColChk"> Свой цвет</label><input type="color" id="covYColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="covYColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><div class="optname" style="margin-top:10px">Размер заголовка обложки</div><div class="optbtns ptrow"><button type="button" id="covHS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covHS-val" class="ptval">18 pt</span><button type="button" id="covHS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="optname" style="margin-top:8px">Шрифт заголовка обложки</div><div class="optbtns covrow flat" id="covFontHR"></div><div class="optname" style="margin-top:8px">Размер имени обложки</div><div class="optbtns ptrow"><button type="button" id="covNS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covNS-val" class="ptval">14 pt</span><button type="button" id="covNS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="optname" style="margin-top:8px">Шрифт имени обложки</div><div class="optbtns covrow flat" id="covFontNR"></div></div></div><div class="optgrp" id="oFxGrp" style="display:none"><div class="optname">Эффект открытия</div><div class="optbtns covrow flat" id="openFx"></div></div>
   </div>
 <div class="bgstrip" id="bgstrip"></div>
   <input type="file" id="bgfile" accept="image/*" style="display:none">
@@ -432,7 +437,7 @@ function buildCovHeads() {
     host.appendChild(b);
   });
 }
-const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, fwN: 14, spkN: 4, spkS: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garCount: 3, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic' };
+const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, fwN: 14, spkN: 4, spkS: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garCount: 3, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic', fontH: '', fontW: '', fontF: '', cfontH: '', cfontN: '' };
 const DEFAULTS = JSON.parse(JSON.stringify(state));
 const decks = {};
 function makeDeck(n) {
@@ -1088,7 +1093,7 @@ function buildLayout(keep) {
   if (state.custom.trim()) L.wish = state.custom.trim();
   return L;
 }
-function opts() { return { pt: state.pt, ptH: state.ptH, ptW: state.ptW, ptF: state.ptF, font: state.font, place: state.place, align: state.align, diag: state.diag, cover: state.cover, coverT: state.coverT, cz: 1, ccx: GIF_W * 1.5 }; }
+function opts() { return { pt: state.pt, ptH: state.ptH, ptW: state.ptW, ptF: state.ptF, font: state.font, fontH: state.fontH, fontW: state.fontW, fontF: state.fontF, place: state.place, align: state.align, diag: state.diag, cover: state.cover, coverT: state.coverT, cz: 1, ccx: GIF_W * 1.5 }; }
 function wrapLines(ctx, text, maxW, font) {
   ctx.font = font;
   const out = [];
@@ -1117,23 +1122,23 @@ const SCRIM_OK = (function () { try { return typeof document.createElement('canv
 const scrimA = document.createElement('canvas'), scrimB = document.createElement('canvas');
 const scrimMask = { key: '', c: null };
 function buildScrimMask(W, H, L, o) {
-  const key = [W, H, o.font, o.pt, o.place, o.align, o.diag || false, L.header, L.wish, L.fin, L.from].join('|');
+  const key = [W, H, o.font, o.fontH, o.fontW, o.fontF, o.pt, o.place, o.align, o.diag || false, L.header, L.wish, L.fin, L.from].join('|');
   if (scrimMask.key === key && scrimMask.c) return scrimMask.c;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const m = c.getContext('2d');
   const T = layoutTexts(m, L, o);
-  const S = T.S, ff = T.ff, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
+  const S = T.S, ff = T.ff, ffH = T.ffH || ff, ffW = T.ffW || ff, ffF = T.ffF || ff, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
   m.textAlign = 'left'; m.textBaseline = 'alphabetic';
   m.fillStyle = '#fff'; m.strokeStyle = '#fff'; m.lineJoin = 'round'; m.lineCap = 'round';
   m.shadowColor = '#fff'; m.shadowBlur = 16;
   const dtM = diagT(o, T.box);
   if (dtM) { m.translate(dtM[0], dtM[1]); m.rotate(dtM[2]); m.translate(-dtM[0], -dtM[1]); }
   function put(txt, font, lw, x, y) { if (!txt) return; m.font = font; m.lineWidth = lw; m.fillText(txt, x, y); m.strokeText(txt, x, y); }
-  const hFontM = 'bold ' + S.h + 'px ' + ff;
+  const hFontM = 'bold ' + S.h + 'px ' + ffH;
   for (let hi = 0; hi < T.hLines.length; hi++) put(T.hLines[hi], hFontM, 9, lineX(T.hLines[hi], hFontM), yTop + S.h + hi * T.hlh);
-  for (let i = 0; i < T.wLines.length; i++) put(T.wLines[i], S.w + 'px ' + ff, 7, lineX(T.wLines[i], S.w + 'px ' + ff), yTop + S.gh + 12 + T.hEx + S.w + i * T.lh);
-  put(L.fin, 'bold ' + S.f + 'px ' + ff, 9, lineX(L.fin, 'bold ' + S.f + 'px ' + ff), fy);
-  if (L.from) put('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ff, 6, lineX('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ff), fy + T.sigH - 2);
+  for (let i = 0; i < T.wLines.length; i++) put(T.wLines[i], S.w + 'px ' + ffW, 7, lineX(T.wLines[i], S.w + 'px ' + ffW), yTop + S.gh + 12 + T.hEx + S.w + i * T.lh);
+  put(L.fin, 'bold ' + S.f + 'px ' + ffF, 9, lineX(L.fin, 'bold ' + S.f + 'px ' + ffF), fy);
+  if (L.from) put('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF, 6, lineX('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF), fy + T.sigH - 2);
   scrimMask.key = key; scrimMask.c = c; return c;
 }
 function drawScrim(ctx, o, box, L) {
@@ -1186,7 +1191,7 @@ function coverEase(t) {
   return (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 }
 function coverBitmap(W, H) {
-  const key = W + 'x' + H + '|' + state.coverBg + '|' + (state.cfont || state.font) + '|' + (state.cst || 0) + (state.cframe === false ? 'nf' : '') + '|' + state.name.trim() + '|' + (state.covHeader || '') + '|' + (state.covName ? 1 : 0) + '|' + (state.covH || 18) + '|' + (state.covN || 14) + '|' + (state.covTcm || state.tcm) + ((state.covTcm ? state.covTci : state.tci) ? 'i' : '') + '|' + (state.covHCol || '') + (state.covNCol || '') + (state.covYCol || '') + '|' + ACC_HEX;
+  const key = W + 'x' + H + '|' + state.coverBg + '|' + (state.cfont || state.font) + '|' + (state.cfontH || '') + (state.cfontN || '') + '|' + (state.cst || 0) + (state.cframe === false ? 'nf' : '') + '|' + state.name.trim() + '|' + (state.covHeader || '') + '|' + (state.covName ? 1 : 0) + '|' + (state.covH || 18) + '|' + (state.covN || 14) + '|' + (state.covTcm || state.tcm) + ((state.covTcm ? state.covTci : state.tci) ? 'i' : '') + '|' + (state.covHCol || '') + (state.covNCol || '') + (state.covYCol || '') + '|' + ACC_HEX;
   let c = COVER_CACHE.get(key);
   if (c) return c;
   c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -1196,6 +1201,8 @@ function coverBitmap(W, H) {
   
   x.textAlign = 'center'; x.textBaseline = 'middle';
   const ff = FONTS[state.cfont] || FONTS[state.font] || FONTS.classic;
+  const ffH = FONTS[state.cfontH] || ff;
+  const ffN = FONTS[state.cfontN] || ff;
   x.shadowBlur = 0;
   const _cp = (CUR_PAIR && CUR_PAIR.length === 2) ? CUR_PAIR : [ACC_HEX, ACC_HEX];
   const _cm = state.covTcm || state.tcm || 'auto';
@@ -1211,16 +1218,16 @@ function coverBitmap(W, H) {
   const maxW = Math.max(60, W - 2 * (cst0.off + 16));
   const covTitle = (state.covHeader || '').trim() || defaultCovHead();
   let hs = Math.round((state.covH || 18) * 2.5);
-  x.font = 'italic ' + hs + 'px ' + ff;
-  while (x.measureText(covTitle).width > maxW && hs > 14) { hs -= 2; x.font = 'italic ' + hs + 'px ' + ff; }
+  x.font = 'italic ' + hs + 'px ' + ffH;
+  while (x.measureText(covTitle).width > maxW && hs > 14) { hs -= 2; x.font = 'italic ' + hs + 'px ' + ffH; }
   x.shadowColor = _shc;
   x.shadowBlur = Math.max(6, Math.round(hs * 0.22));
   x.fillText(covTitle, W / 2, H * 0.4);
   x.fillText(covTitle, W / 2, H * 0.4);
   if (state.covName !== false && state.name.trim()) {
     let ns = Math.round((state.covN || 14) * 2.5);
-    x.font = 'italic ' + ns + 'px ' + ff;
-    while (x.measureText(state.name.trim()).width > maxW && ns > 12) { ns -= 2; x.font = 'italic ' + ns + 'px ' + ff; }
+    x.font = 'italic ' + ns + 'px ' + ffN;
+    while (x.measureText(state.name.trim()).width > maxW && ns > 12) { ns -= 2; x.font = 'italic ' + ns + 'px ' + ffN; }
     x.fillStyle = state.covNCol || pushContrast(_ct, _cb, 3.0, _cd);
     x.shadowColor = state.covNCol ? (hexLum(state.covNCol) >= 128 ? 'rgba(8,10,20,0.8)' : 'rgba(245,244,235,0.8)') : _shc;
     x.shadowBlur = Math.max(5, Math.round(ns * 0.22));
@@ -1554,6 +1561,9 @@ function layoutTexts(ctx, L, o) {
   const W = GIF_W, H = GIF_H;
   const S = sizesFor(o.pt, o.ptH, o.ptW, o.ptF);
   const ff = FONTS[o.font];
+  const ffH = FONTS[o.fontH] || ff || FONTS.classic;
+  const ffW = FONTS[o.fontW] || ff || FONTS.classic;
+  const ffF = FONTS[o.fontF] || ff || FONTS.classic;
   ctx.save();
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   let x0, x1;
@@ -1561,24 +1571,24 @@ function layoutTexts(ctx, L, o) {
   else if (o.place === 'right') { x0 = W * 0.58 + 26; x1 = W - 34; }
   else { x0 = 44; x1 = W - 44; }
   const regionW = x1 - x0;
-  ctx.font = 'bold ' + S.h + 'px ' + ff;
+  ctx.font = 'bold ' + S.h + 'px ' + ffH;
   let hSize = S.h;
   const hMin = Math.max(18, Math.round(S.h * 0.62));
-  while (ctx.measureText(L.header).width > regionW && hSize > hMin) { hSize -= 2; ctx.font = 'bold ' + hSize + 'px ' + ff; }
+  while (ctx.measureText(L.header).width > regionW && hSize > hMin) { hSize -= 2; ctx.font = 'bold ' + hSize + 'px ' + ffH; }
   S.h = hSize;
   let hLines = [L.header];
-  if (ctx.measureText(L.header).width > regionW) hLines = wrapLines(ctx, L.header, regionW, 'bold ' + S.h + 'px ' + ff);
+  if (ctx.measureText(L.header).width > regionW) hLines = wrapLines(ctx, L.header, regionW, 'bold ' + S.h + 'px ' + ffH);
   const hlh = Math.round(S.h * 1.12);
   const hEx = (hLines.length - 1) * hlh;
   const lh = S.lh, sigH = L.from ? S.lh + 6 : 0;
   const fixedH = S.gh + 12 + hLines.length * hlh + 10 + S.f + sigH;
   let wSize = S.w;
   const wMin = Math.max(14, Math.round(S.w * 0.55));
-  let wLines = wrapLines(ctx, L.wish, regionW, wSize + 'px ' + ff);
-  while (wLines.length * lh > H - 40 - fixedH && wSize > wMin) { wSize -= 2; wLines = wrapLines(ctx, L.wish, regionW, wSize + 'px ' + ff); }
+  let wLines = wrapLines(ctx, L.wish, regionW, wSize + 'px ' + ffW);
+  while (wLines.length * lh > H - 40 - fixedH && wSize > wMin) { wSize -= 2; wLines = wrapLines(ctx, L.wish, regionW, wSize + 'px ' + ffW); }
   S.w = wSize;
   const total = fixedH + wLines.length * lh;
-  const wFont = wSize + 'px ' + ff;
+  const wFont = wSize + 'px ' + ffW;
   let yTop;
   if (o.place === 'bottom') yTop = Math.max(20, H - 26 - total);
   else yTop = Math.max(20, (H - total) / 2);
@@ -1595,15 +1605,15 @@ function layoutTexts(ctx, L, o) {
     const lx = lineX(text, font), w = ctx.measureText(text).width;
     if (lx < bx0) bx0 = lx; if (lx + w > bx1) bx1 = lx + w; if (y > by1) by1 = y;
   }
-  for (let hi = 0; hi < hLines.length; hi++) bx(hLines[hi], 'bold ' + S.h + 'px ' + ff, yTop + S.h + hi * hlh);
+  for (let hi = 0; hi < hLines.length; hi++) bx(hLines[hi], 'bold ' + S.h + 'px ' + ffH, yTop + S.h + hi * hlh);
   for (let i = 0; i < wLines.length; i++) bx(wLines[i], wFont, yTop + S.gh + 12 + hEx + S.w + i * lh);
   const fy = yTop + S.gh + 12 + hEx + wLines.length * lh + 10 + S.f;
-  bx(L.fin, 'bold ' + S.f + 'px ' + ff, fy);
-  if (L.from) bx('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ff, fy + sigH - 2);
+  bx(L.fin, 'bold ' + S.f + 'px ' + ffF, fy);
+  if (L.from) bx('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF, fy + sigH - 2);
   ctx.restore();
   const box = bx1 > bx0 ? [bx0 - 26, Math.max(0, yTop - 14), bx1 + 26, Math.min(H, by1 + 14)]
                         : [x0, Math.max(0, yTop), x1, Math.min(H, yTop + 40)];
-  return { S: S, ff: ff, wLines: wLines, hLines: hLines, hlh: hlh, hEx: hEx, lh: lh, sigH: sigH, yTop: yTop, fy: fy, lineX: lineX, box: box };
+  return { S: S, ff: ff, ffH: ffH, ffW: ffW, ffF: ffF, wLines: wLines, hLines: hLines, hlh: hlh, hEx: hEx, lh: lh, sigH: sigH, yTop: yTop, fy: fy, lineX: lineX, box: box };
 }
 function diagT(o, box) { if (!o || !o.diag || !box) return null; return [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2, -0.26]; }
 function drawTexts(ctx, L, o) {
@@ -1614,22 +1624,22 @@ function drawTexts(ctx, L, o) {
       else setTextColors(TXT_TONE, TXT_SHTONE || ACC_HEX, state.tcm === 'dark', null);
     }
   } catch (e) {}
-  const S = T.S, ff = T.ff, lh = T.lh, sigH = T.sigH, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
+  const S = T.S, ff = T.ff, ffH = T.ffH || ff, ffW = T.ffW || ff, ffF = T.ffF || ff, lh = T.lh, sigH = T.sigH, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
   ctx.save();
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const dtT = diagT(o, T.box);
   if (dtT) { ctx.translate(dtT[0], dtT[1]); ctx.rotate(dtT[2]); ctx.translate(-dtT[0], -dtT[1]); }
   ctx.shadowColor = TXT_SH; ctx.shadowBlur = 12; ctx.shadowOffsetY = 2;
-  const hFontD = 'bold ' + S.h + 'px ' + ff; ctx.fillStyle = state.cheadCol || TXT_H;
+  const hFontD = 'bold ' + S.h + 'px ' + ffH; ctx.fillStyle = state.cheadCol || TXT_H;
   for (let i = 0; i < T.hLines.length; i++) ctx.fillText(T.hLines[i], lineX(T.hLines[i], hFontD), yTop + S.h + i * T.hlh);
-  ctx.font = S.w + 'px ' + ff; ctx.fillStyle = state.cwishCol || TXT_W;
-  for (let i = 0; i < T.wLines.length; i++) ctx.fillText(T.wLines[i], lineX(T.wLines[i], S.w + 'px ' + ff), yTop + S.gh + 12 + T.hEx + S.w + i * lh);
-  ctx.font = 'bold ' + S.f + 'px ' + ff; ctx.fillStyle = TXT_H;
-  ctx.fillText(L.fin, lineX(L.fin, 'bold ' + S.f + 'px ' + ff), fy);
+  ctx.font = S.w + 'px ' + ffW; ctx.fillStyle = state.cwishCol || TXT_W;
+  for (let i = 0; i < T.wLines.length; i++) ctx.fillText(T.wLines[i], lineX(T.wLines[i], S.w + 'px ' + ffW), yTop + S.gh + 12 + T.hEx + S.w + i * lh);
+  ctx.font = 'bold ' + S.f + 'px ' + ffF; ctx.fillStyle = TXT_H;
+  ctx.fillText(L.fin, lineX(L.fin, 'bold ' + S.f + 'px ' + ffF), fy);
   if (L.from) {
     const sig = '\u2014 ' + L.from;
-    ctx.font = 'italic ' + S.f + 'px ' + ff; ctx.fillStyle = state.cfromCol || TXT_S;
-    ctx.fillText(sig, lineX(sig, 'italic ' + S.f + 'px ' + ff), fy + sigH - 2);
+    ctx.font = 'italic ' + S.f + 'px ' + ffF; ctx.fillStyle = state.cfromCol || TXT_S;
+    ctx.fillText(sig, lineX(sig, 'italic ' + S.f + 'px ' + ffF), fy + sigH - 2);
   }
   ctx.restore();
 }
@@ -2448,40 +2458,27 @@ function buildCoverStyle() {
   });
 }
 function buildTcol() {
-  const host = document.getElementById('tcolBtns'); if (!host) return;
-  host.innerHTML = '';
-  [['auto', 'Авто'], ['light', 'Белый'], ['dark', 'Тёмный']].forEach(function (p) {
-    const b = document.createElement('button'); b.type = 'button';
-    b.className = (state.tcm === p[0] ? 'active' : '');
-    b.textContent = p[1];
-    b.addEventListener('click', function () {
-      state.tcm = p[0];
-      const ac = document.getElementById('tcolAutoChk'); if (ac) ac.checked = (p[0] === 'auto');
-      buildTcol(); try { refreshUiAccent(); } catch (e9) {}
-      try { drawLive(lastT || 0); } catch (e) {}
-    });
-    host.appendChild(b);
-  });
   const inv = document.getElementById('tcolInvChk');
+  const ac = document.getElementById('tcolAutoChk');
   if (inv && !inv._bound) {
     inv._bound = true;
     inv.addEventListener('change', function () {
       state.tci = inv.checked;
+      if (state.tcm !== 'auto') state.tcm = state.tci ? 'dark' : 'light';
       try { refreshUiAccent(); } catch (e9) {}
       try { drawLive(lastT || 0); } catch (e) {}
     });
   }
-  if (inv) inv.parentElement.style.opacity = (state.tcm === 'auto') ? '1' : '0.45';
-  const ac = document.getElementById('tcolAutoChk');
+  if (inv) inv.checked = !!state.tci;
   if (ac && !ac._bound) {
     ac._bound = true;
     ac.addEventListener('change', function () {
-      if (ac.checked) { if (state.tcm !== 'auto') { state.tcm = 'auto'; buildTcol(); } }
-      else if (state.tcm === 'auto') { state.tcm = 'light'; buildTcol(); }
+      state.tcm = ac.checked ? 'auto' : (state.tci ? 'dark' : 'light');
       try { refreshUiAccent(); } catch (e9) {}
       try { drawLive(lastT || 0); } catch (e) {}
     });
   }
+  if (ac) ac.checked = (state.tcm === 'auto');
   const cf = document.getElementById('cframeChk');
   if (cf && !cf._bound) {
     cf._bound = true; cf.checked = state.cframe !== false;
@@ -2492,36 +2489,23 @@ function buildTcol() {
   }
 }
 function buildCovTcol() {
-  const host = document.getElementById('covTcolBtns'); if (!host) return;
-  host.innerHTML = '';
-  [['auto', 'Авто'], ['light', 'Белый'], ['dark', 'Тёмный']].forEach(function (p) {
-    const b = document.createElement('button'); b.type = 'button';
-    b.className = (state.covTcm === p[0] ? 'active' : '');
-    b.textContent = p[1];
-    b.addEventListener('click', function () {
-      state.covTcm = p[0];
-      const ac = document.getElementById('covTcolAutoChk'); if (ac) ac.checked = (p[0] === 'auto');
-      buildCovTcol(); COVER_CACHE.clear(); try { refreshUiAccent(); } catch (e9) {}
-      try { drawLive(lastT || 0); } catch (e) {}
-    });
-    host.appendChild(b);
-  });
   const inv = document.getElementById('covTcolInvChk');
+  const ac = document.getElementById('covTcolAutoChk');
   if (inv && !inv._bound) {
     inv._bound = true;
     inv.addEventListener('change', function () {
-      state.covTci = inv.checked; COVER_CACHE.clear();
+      state.covTci = inv.checked;
+      if (state.covTcm !== 'auto') state.covTcm = state.covTci ? 'dark' : 'light';
+      COVER_CACHE.clear();
       try { refreshUiAccent(); } catch (e9) {}
       try { drawLive(lastT || 0); } catch (e) {}
     });
   }
-  if (inv) { inv.checked = !!state.covTci; inv.parentElement.style.opacity = (state.covTcm === 'auto') ? '1' : '0.45'; }
-  const ac = document.getElementById('covTcolAutoChk');
+  if (inv) inv.checked = !!state.covTci;
   if (ac && !ac._bound) {
     ac._bound = true;
     ac.addEventListener('change', function () {
-      if (ac.checked) { if (state.covTcm !== 'auto') { state.covTcm = 'auto'; buildCovTcol(); } }
-      else if (state.covTcm === 'auto') { state.covTcm = 'light'; buildCovTcol(); }
+      state.covTcm = ac.checked ? 'auto' : (state.covTci ? 'dark' : 'light');
       COVER_CACHE.clear();
       try { refreshUiAccent(); } catch (e9) {}
       try { drawLive(lastT || 0); } catch (e) {}
@@ -2583,10 +2567,38 @@ function buildCoverFont() {
     b.textContent = 'Аа';
     b.style.fontFamily = p[2];
     if (p[3]) b.style.fontSize = p[3];
-    b.addEventListener('click', function () { state.cfont = p[0]; COVER_CACHE.clear(); buildCoverFont(); try { drawLive(lastT || 0); } catch (e) {} });
+    b.addEventListener('click', function () { state.cfont = p[0]; state.cfontH = ''; state.cfontN = ''; COVER_CACHE.clear(); buildCoverFont(); buildBlockFonts(); try { drawLive(lastT || 0); } catch (e) {} });
     host.appendChild(b);
   });
 }
+function buildBlockFonts() {
+  const LIST = [['classic','Классический',"Georgia,'Times New Roman',serif",''],
+    ['script','Рукописный',"'Marck Script','Segoe Script',cursive",'17px'],
+    ['caveat','Каллиграфия',"'Caveat','Segoe Script',cursive",'19px'],
+    ['neucha','Небрежный',"'Neucha','Comic Sans MS',cursive",'16px'],
+    ['bad','Изящный',"'Bad Script','Marck Script',cursive",'17px'],
+    ['modern','Современный',"'PT Sans',Arial,sans-serif",'']];
+  [['fontHR','fontH'],['fontWR','fontW'],['fontFR','fontF'],['covFontHR','cfontH'],['covFontNR','cfontN']].forEach(function (p) {
+    const host = document.getElementById(p[0]); if (!host) return;
+    host.innerHTML = '';
+    LIST.forEach(function (q) {
+      const b = document.createElement('button'); b.type = 'button';
+      b.title = q[1];
+      b.className = ((state[p[1]] || '') === q[0] ? 'active' : '');
+      b.textContent = 'Аа';
+      b.style.fontFamily = q[2];
+      if (q[3]) b.style.fontSize = q[3];
+      b.addEventListener('click', function () {
+        state[p[1]] = (state[p[1]] === q[0]) ? '' : q[0];
+        try { COVER_CACHE.clear(); } catch (e) {}
+        buildBlockFonts();
+        try { drawLive(lastT || 0); } catch (e) {}
+      });
+      host.appendChild(b);
+    });
+  });
+}
+try { buildBlockFonts(); } catch (e) {}
 coverToggle.addEventListener('click', function () {
   state.cover = !state.cover;
   state.coverT = state.cover ? 0 : 1; state.cs = state.cover ? 0 : 1;
@@ -2639,6 +2651,13 @@ function deckGenerate() {
   } else L = buildLayout();
 }
 document.getElementById('gen').addEventListener('click', function () {
+  try {
+    if (holidayBaseLen > 1 && state.bg < holidayBaseLen) {
+      let nb = state.bg;
+      while (nb === state.bg) nb = Math.floor(Math.random() * holidayBaseLen);
+      selectBg(nb);
+    }
+  } catch (e) {}
   if (state.genMode === 'deck') deckGenerate();
   else if (state.genMode === 'ai') aiGenerate();
   else statusEl.textContent = '';
@@ -2723,6 +2742,7 @@ updateSliders();
     OPT_BTNS[opt].forEach(function (id) {
       document.getElementById(id).addEventListener('click', function () {
         state[opt] = optVal(opt, id);
+        if (opt === 'font') { state.fontH = ''; state.fontW = ''; state.fontF = ''; try { buildBlockFonts(); } catch (e) {} }
         OPT_BTNS[opt].forEach(function (oid) {
           document.getElementById(oid).classList.toggle('active', oid === id);
         });
@@ -3223,7 +3243,7 @@ function b64d(str) {
   while (t.length % 4) t += '=';
   return decodeURIComponent(escape(atob(t)));
 }
-const SHARE_KEYS = ['holiday', 'name', 'from', 'custom', 'customHeader', 'ptH', 'ptW', 'ptF', 'bg', 'hi', 'wi', 'fi', 'vi', 'pt', 'font', 'place', 'align', 'diag', 'mode', 'genMode',
+const SHARE_KEYS = ['holiday', 'name', 'from', 'custom', 'customHeader', 'ptH', 'ptW', 'ptF', 'bg', 'hi', 'wi', 'fi', 'vi', 'pt', 'font', 'fontH', 'fontW', 'fontF', 'cfontH', 'cfontN', 'place', 'align', 'diag', 'mode', 'genMode',
   'snowN', 'snowV', 'snowA', 'fwN', 'spkN', 'spkS', 'flN', 'flS', 'flV', 'plN', 'plS', 'plV', 'garN', 'garV', 'garCount', 'garShape', 'garCol', 'garSide',
   'cover', 'coverT', 'coverBg', 'cs', 'cst', 'oFx', 'cfont', 'covHeader', 'covName', 'covYear', 'covHeadAuto', 'covH', 'covN', 'tcm', 'cframe', 'tci'];
 
@@ -3234,7 +3254,7 @@ function packCompactState() {
     const fm = (state.from || '').trim();
     if ((state.custom || '').trim() || (state.customHeader || '').trim() || nm.length > 30 || fm.length > 20) return null;
     if ((state.covHeader || '').trim() || state.covName === false || state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false || state.tci === true || (state.covTcm && state.covTcm !== 'auto') || state.covTci || state.cheadCol || state.cwishCol || state.cfromCol || state.covHCol || state.covNCol || state.covYCol) return null;
-    if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18) return null;
+    if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18 || state.fontH || state.fontW || state.fontF || state.cfontH || state.cfontN) return null;
     const b36 = function (n) { return n < 0 ? 'z' : n.toString(36); };
     const FONTS = ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'];
     const F = [
