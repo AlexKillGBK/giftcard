@@ -1,4 +1,4 @@
-<!-- giftcard build v31 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
+<!-- giftcard build v32 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -51,7 +51,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 #hsel{background:#1c2233;color:#eef2ff;border:1px solid var(--acc);border-radius:10px;padding:8px 12px;font-size:15px;font-family:inherit;cursor:pointer;min-width:220px}.hselbtn{background:#1c2233;color:#eef2ff;border:1.5px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;font-size:15px;font-family:inherit;cursor:pointer;min-width:240px;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .2s ease,border-color .2s ease}.hselbtn:hover,.hselsel.open .hselbtn{background:#242b42;border-color:var(--acc)}.hsellist{position:absolute;top:calc(100% + 8px);left:0;width:100%;min-width:240px;background:#1e2436;border:none;border-radius:16px;max-height:320px;overflow:auto;z-index:90;box-shadow:0 18px 48px rgba(0,0,0,.6);padding:6px;animation:hseldrop .18s ease}@keyframes hseldrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}.hsellist::-webkit-scrollbar{width:6px}.hsellist::-webkit-scrollbar-thumb{background:rgba(var(--accRGB),.35);border-radius:3px}.hsellist::-webkit-scrollbar-track{background:transparent}.hli{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:15px;color:#eef2ff;cursor:pointer;border-radius:10px;transition:background .15s ease,color .15s ease}.hli:hover{background:rgba(var(--accRGB),.1)}.hli.on{background:rgba(var(--accRGB),.92);color:var(--accOn);font-weight:700}.hli.on::after{content:'✓';font-size:14px}.hselcaret{display:inline-flex;color:var(--acc);opacity:1;transition:transform .22s ease}.hselsel.open .hselcaret{transform:rotate(180deg)}
 
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 700px at 50% -10%, #232a3f, #0d1120 70%); color: #f5f2ea; font-family: Georgia, "Times New Roman", serif; display: flex; flex-direction: column; align-items: center; padding: 16px 12px 40px; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 700px at 50% -10%, #232a3f, #0d1120 70%); color: #f5f2ea; font-family: Georgia, "Times New Roman", serif; display: flex; flex-direction: column; align-items: center; padding: calc(16px + max(env(safe-area-inset-top, 0px), var(--tg-top-inset, 0px))) 12px 40px; }
   h1 { font-size: clamp(20px, 4vw, 30px); margin: 4px 0 2px; color: var(--accTxt); font-weight: normal; letter-spacing: .5px; }
   .sub { color: #9aa3b8; font-size: 14px; margin-bottom: 14px; text-align: center; }
   .card { position: relative; z-index: 1; width: min(680px, 100%); border-radius: 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, .55); background: #000; }
@@ -444,7 +444,22 @@ let PALETTE=new Array(765).fill(150);
 
 
 'use strict';
-try { var tgApp = window.Telegram && window.Telegram.WebApp; if (tgApp) { tgApp.ready(); tgApp.expand(); } } catch (e) {}
+try {
+  var tgApp = window.Telegram && window.Telegram.WebApp;
+  if (tgApp) {
+    tgApp.ready(); tgApp.expand();
+    function tgApplyTopInset() {
+      var top = 0;
+      try { if (tgApp.contentSafeAreaInset && typeof tgApp.contentSafeAreaInset.top === 'number') top = tgApp.contentSafeAreaInset.top; } catch (e) {}
+      try { if (!top && tgApp.viewportStableHeight && tgApp.viewport && tgApp.viewport.height) top = Math.max(0, tgApp.viewport.height - tgApp.viewportStableHeight); } catch (e) {}
+      try { document.documentElement.style.setProperty('--tg-top-inset', top + 'px'); } catch (e) {}
+    }
+    tgApplyTopInset();
+    try { if (tgApp.requestContentSafeArea) tgApp.requestContentSafeArea(function () { tgApplyTopInset(); }); } catch (e) {}
+    try { tgApp.onEvent('contentSafeAreaChanged', tgApplyTopInset); tgApp.onEvent('viewportChanged', tgApplyTopInset); } catch (e) {}
+    setTimeout(tgApplyTopInset, 300); setTimeout(tgApplyTopInset, 1200);
+  }
+} catch (e) {}
 let GIF_W = 800, GIF_H = 560;
 const CYCLE = 72, TICK_MS = 40;
 const HEADERS = [
