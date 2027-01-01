@@ -1,4 +1,4 @@
-<!-- giftcard build v29 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
+<!-- giftcard build v30 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -3747,6 +3747,10 @@ function buildShareLinks() {
   const link = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
   return { url: url, text: text, tg: link };
 }
+function showDone(msg, warn) {
+  const el = (typeof statusEl !== 'undefined' && statusEl) ? statusEl : null;
+  if (el) { el.textContent = msg; if (warn) el.style.color = '#ffb84d'; }
+}
 function openExternal(u) {
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg && tg.openLink) tg.openLink(u); else window.open(u, '_blank');
@@ -3802,6 +3806,12 @@ if (sbTg) sbTg.addEventListener('click', function () {
       })
         .then(function (data) {
           if (data && data.action === 'pick_chat' && data.url) {
+            if (data.need_start) {
+              cls(); showDone('Бот пока не может написать вам. Один раз нажмите «Старт» в чате с ботом — после этого открытка будет приходить сама', true);
+              const botChat = 'https://t.me/interactive_giftcard_bot';
+              if (tg && tg.openTelegramLink) tg.openTelegramLink(botChat); else window.open(botChat, '_blank');
+              return;
+            }
             let botUrl = String(data.url).replace('n_y_giftcard', 'giftcard');
             if (!/[?&]v=/.test(botUrl) && ls && ls.url && /^https?:/i.test(ls.url)) botUrl = ls.url;
             const pickLink = 'https://t.me/share/url?url=' + encodeURIComponent(botUrl) + '&text=' + encodeURIComponent(ls.text);
