@@ -1,4 +1,4 @@
-<!-- giftcard build v24 2027-01-01: экран загрузки с полосой прогресса, блок «Установка» внизу панели -->
+<!-- giftcard build v26 2027-01-01: экран загрузки с полосой прогресса, блок «Установка» внизу панели -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -317,8 +317,6 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 <div class="sub">Впишите имя — открытка сама подберёт слова и картинку.<br>Клик по открытке запустит залп в этом месте (салют) или огонь (бенгальские огни).</div>
 <div class="greetwrap" id="greetwrap" style="display:none"><label>Кого поздравляем</label><div class="gbtns"><button type="button" id="gr-f" class="on">Женщину</button><button type="button" id="gr-m">Мужчину</button></div></div>
 
-<div class="sub" id="imgwarn" style="display:none;color:#f0b357;font-size:13px;max-width:640px;text-align:center;margin:0 0 12px"></div>
-
 <div class="layout">
 <div class="rightcol">
 <div class="card"><div id="dimlayer"></div><canvas id="card" width="800" height="560"></canvas></div>
@@ -418,6 +416,8 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 <div class="optname" style="margin-top:8px">Шрифт заголовка обложки</div><div class="optbtns covrow flat" id="covFontHR"></div><div class="optname" style="margin-top:8px">Размер имени обложки</div><div class="optbtns ptrow"><button type="button" id="covNS-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="covNS-val" class="ptval">14 pt</span><button type="button" id="covNS-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="optname" style="margin-top:8px">Шрифт имени обложки</div><div class="optbtns covrow flat" id="covFontNR"></div></div><div class="optgrp" id="covTextGrp" style="display:none"><button type="button" id="covToggle" aria-expanded="false" style="width:100%;text-align:left;background:rgba(var(--accRGB),.06);border:1px dashed rgba(var(--accRGB),.45);border-radius:10px;padding:10px 14px;color:var(--accTxt);font:600 14px/1.3 'PT Sans',Arial,sans-serif;cursor:pointer">Текст обложки. Разверните для редактирования</button><div id="covFields" style="display:none;margin-top:10px"><div class="optname" style="margin-top:2px">Цвет текста обложки</div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covTcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covTcolAutoChk" checked> Авто</label></div><label>Заголовок обложки<input id="covHeader" placeholder="С Новым годом!" maxlength="80"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covHColChk"> Свой цвет</label><input type="color" id="covHColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="covHColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><div class="optname" style="margin-top:10px">Варианты заголовка</div><div class="optbtns covrow flat" id="covHeads" style="margin-top:6px"></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covNameChk" checked> Отображать имя получателя</label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covNColChk"> Свой цвет</label><input type="color" id="covNColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="covNColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><label style="display:flex;align-items:center;gap:9px;flex-direction:row;font:14px/1.4 'PT Sans',Arial,sans-serif;color:#cfd4dd;margin-top:10px"><input type="checkbox" id="covYearChk" checked> Отображать год на обложке</label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="covYColChk"> Свой цвет</label><input type="color" id="covYColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="covYColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div></div></div><div class="optgrp" id="oFxGrp" style="display:none"><div class="optname">Эффект открытия</div><div class="optbtns covrow flat" id="openFx"></div></div>
   </div>
+<div class="bgstrip" id="bgstrip"></div>
+  <input type="file" id="bgfile" accept="image/*" style="display:none">
 <div class="optgrp" id="installGrp">
 <div class="optname">Установка</div>
 <div class="optbtns" style="flex-wrap:wrap;gap:8px">
@@ -426,8 +426,6 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 </div>
 <div id="pwaHintText" style="display:none;margin-top:8px;color:#9aa4bd;font-size:13px;line-height:1.45"></div>
 </div>
-<div class="bgstrip" id="bgstrip"></div>
-  <input type="file" id="bgfile" accept="image/*" style="display:none">
   <div class="actions" id="oldacts">
 <div class="modal" id="dlModal" hidden><div class="mbox"><div class="mtitle">Скачать открытку</div><div class="dlrow"><button type="button" class="b-jpg" id="jpg">JPEG</button><button type="button" class="b-gif" id="gif">GIF</button><button type="button" class="b-jpg" id="cardSite">HTML</button></div><button type="button" class="mclose" id="dlClose">Закрыть</button></div></div>
 <div class="modal" id="shModal" hidden><div class="mbox"><div class="mtitle">Поделиться открыткой</div><div class="shrow"><button type="button" class="shbtn" id="sTg"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4c.2-1-.7-1.8-1.6-1.4L2.7 9.9c-1 .4-1 1.8.1 2.1l4.4 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.5 3.3c.9.6 2.1.2 2.3-.9l1.7-14.5zM9.2 13.1l8.8-5.6c.2-.1.4.2.2.3l-7.3 6.6-.3 3-1.4-4.3z"/></svg>Telegram</button><button type="button" class="shbtn" id="sWa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.2.6.8 2 .9 2.1.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.9-.1 1.6z"/></svg>WhatsApp</button><button type="button" class="shbtn" id="sVk"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13 18.4c-6.2 0-9.7-4.2-9.9-11.2h3.1c.1 5.2 2.4 7.4 4.2 7.9V7.2h2.9v4.4c1.8-.2 3.6-2.2 4.2-4.4h2.9c-.5 2.7-2.5 4.8-3.8 5.6 1.3.7 3.6 2.5 4.4 5.6h-3.2c-.6-2-2.3-3.5-4.5-3.8v3.8h-.3z"/></svg>ВКонтакте</button><button type="button" class="shbtn" id="sMax"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M12 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4.1a3.9 3.9 0 1 1 0 7.8 3.9 3.9 0 0 1 0-7.8Z"/><path d="M4.39 13.47 3.2 19.8l6.33-1.19Z"/></svg>MAX</button></div><button type="button" class="mclose" id="shClose">Закрыть</button></div></div>
@@ -1147,22 +1145,7 @@ function rebuildBgs() {
     if (seen[u]) return; seen[u] = 1;
     BACKGROUNDS.push(u); PALETTES.push(flatPal(pal));
     const im = new Image(); im.src = u; BGIMAGES.push(im);
-    im.onload = function () {
-      const key = frameKey(u);
-      if (key && !CFG_PAIRS[key]) {
-        try { CFG_PAIRS[key] = pairFromImg(im); } catch (e) {}
-      }
-      try { if (BACKGROUNDS[state.bg] === u) applyAccentForIdx(state.bg); } catch (e) {}
-      const ix = BGIMAGES.indexOf(im);
-      if (ix >= 0 && (!PALETTES[ix] || PALETTES[ix].length < 9)) {
-        try { PALETTES[ix] = paletteFromCanvas(cvOf(im)); } catch (e) {}
-      }
-      if (ix === state.bg) { try { PALETTE = PALETTES[ix].concat(FIXED); } catch (e) {} }
-      try { buildStrip(); } catch (e) {}
-      try { buildCoverBg(); } catch (e) {}
-      try { drawLive(); } catch (e) {}
-      try { probeExtra(); } catch (e) {}
-    };
+    im.onload = function () { frameLoaded(im, u); };
     im.onerror = function () {
       IMG_FAIL[u] = true;
       const fi = new Image();
@@ -1170,7 +1153,7 @@ function rebuildBgs() {
       fi.src = makeFallbackGrad().toDataURL('image/jpeg', 0.9);
       const ix = BGIMAGES.indexOf(im); if (ix >= 0) BGIMAGES[ix] = fi;
       try { buildStrip(); } catch (e) {} try { drawLive(); } catch (e) {}
-      showImgWarn();
+      scheduleRetry(u);
     };
   };
   BACKGROUNDS.length = 0; BGIMAGES.length = 0; PALETTES.length = 0;
@@ -1190,15 +1173,56 @@ function rebuildBgs() {
   try { applyAccentForIdx(state.bg); } catch (e) {}
   try { probeExtra(); } catch (e) {}
 }
-const IMG_FAIL = {};
+const IMG_FAIL = {}, IMG_RETRY = {};
 function makeFallbackGrad() { return makeGrad('#3a3050', '#241c38', '#100c1c'); }
-function showImgWarn() {
-  const el = document.getElementById('imgwarn'); if (!el) return;
-  const list = Object.keys(IMG_FAIL).join(', ');
-  el.style.display = '';
-  el.textContent = 'Не загрузились фото (' + Object.keys(IMG_FAIL).length + '): ' + list +
-    ' — проверьте, что папка img загружена в репозиторий рядом с index.html и откройте страницу заново (Ctrl+F5).';
+function gradCss(i) {
+  const p = PALETTES[i] || flatPal(null);
+  const c = function (o) { return 'rgb(' + Math.round(p[o]) + ',' + Math.round(p[o + 1]) + ',' + Math.round(p[o + 2]) + ')'; };
+  return 'linear-gradient(180deg,' + c(0) + ' 0%,' + c(3) + ' 55%,' + c(6) + ' 100%)';
 }
+function scheduleRetry(u) {
+  if (/^data:/.test(u)) return;
+  const r = IMG_RETRY[u] || (IMG_RETRY[u] = { n: 0, timer: null });
+  if (r.timer) return;
+  r.n++;
+  if (r.n > 12) return;
+  const delay = Math.min(60000, 4000 * Math.pow(2, Math.min(r.n - 1, 5)));
+  const srcR = (location.protocol === 'file:') ? u : u + (u.indexOf('?') < 0 ? '?' : '&') + 'r' + r.n;
+  r.timer = setTimeout(function () {
+    r.timer = null;
+    if (BACKGROUNDS.indexOf(u) < 0) return;
+    const im2 = new Image();
+    im2.onload = function () { delete IMG_RETRY[u]; frameLoaded(im2, u); };
+    im2.onerror = function () { scheduleRetry(u); };
+    im2.src = srcR;
+  }, delay);
+}
+function frameLoaded(im, u) {
+  const key = frameKey(u);
+  if (key && !CFG_PAIRS[key]) {
+    try { CFG_PAIRS[key] = pairFromImg(im); } catch (e) {}
+  }
+  if (IMG_FAIL[u]) delete IMG_FAIL[u];
+  try { if (BACKGROUNDS[state.bg] === u) applyAccentForIdx(state.bg); } catch (e) {}
+  const ix = BACKGROUNDS.indexOf(u);
+  if (ix >= 0 && BGIMAGES[ix] !== im) BGIMAGES[ix] = im;
+  if (ix >= 0 && (!PALETTES[ix] || PALETTES[ix].length < 9)) {
+    try { PALETTES[ix] = paletteFromCanvas(cvOf(im)); } catch (e) {}
+  }
+  if (ix === state.bg) { try { PALETTE = PALETTES[ix].concat(FIXED); } catch (e) {} }
+  try { buildStrip(); } catch (e) {}
+  try { buildCoverBg(); } catch (e) {}
+  try { drawLive(); } catch (e) {}
+  try { probeExtra(); } catch (e) {}
+}
+window.addEventListener('online', function () {
+  Object.keys(IMG_FAIL).forEach(function (u) {
+    const r = IMG_RETRY[u];
+    if (r && r.timer) { clearTimeout(r.timer); r.timer = null; }
+    delete IMG_RETRY[u];
+    scheduleRetry(u);
+  });
+})
 function corpus() { const T = HTX() || { w: WISHES, v: VERSES }; return state.mode === 'verse' ? T.v : T.w; }
 function buildLayout(keep) {
   const TT = HTX() || { h: HEADERS, w: WISHES, v: VERSES, f: FINALS };
@@ -2466,7 +2490,7 @@ function makeLoop(host, count, srcAt, labelAt, onSelect) {
     for (let i = 0; i < count; i++) {
       const d = document.createElement('div'); d.className = 'lslot';
       d._idx = i; d._ri = c * count + i;
-      d.style.backgroundImage = 'url("' + srcAt(i) + '")';
+      d.style.backgroundImage = 'url("' + srcAt(i) + '"), ' + gradCss(i);
       d.title = labelAt(i);
       strip.appendChild(d); items.push(d);
     }
@@ -3019,6 +3043,8 @@ buildStrip();
 const stripHost = document.getElementById('strip-host');
 const stripSlot = document.createComment('strip-slot');
 const stripWrap = document.createElement('div'); stripWrap.className = 'stripwrap';
+const stripLabel = document.createElement('div'); stripLabel.className = 'optname'; stripLabel.style.margin = '0 0 4px'; stripLabel.textContent = 'Фон';
+stripWrap.appendChild(stripLabel);
 bgstrip.parentNode.insertBefore(stripSlot, bgstrip);
 bgstrip.parentNode.insertBefore(stripWrap, bgstrip);
 stripWrap.appendChild(bgstrip);
@@ -3915,19 +3941,21 @@ document.getElementById('cardSite').addEventListener('click', function () {
   }
 });
 (function () {
+  var grp = document.getElementById('installGrp');
   var bi = document.getElementById('pwaInstall'); if (!bi) return;
   var bh = document.getElementById('pwaHint'), ht = document.getElementById('pwaHintText');
   var dp = null, standalone = false;
   try { standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) {}
   function say(t) { if (ht) { ht.textContent = t; ht.style.display = 'block'; } }
-  if (standalone) { bh.style.display = 'none'; return; }
+  function hideAll() { if (grp) grp.style.display = 'none'; }
+  if (standalone) { hideAll(); return; }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; bi.style.display = ''; });
-  window.addEventListener('appinstalled', function () { bi.style.display = 'none'; if (bh) bh.style.display = 'none'; say('Приложение установлено — ищите иконку на главном экране'); });
+  window.addEventListener('appinstalled', function () { hideAll(); try { statusEl.textContent = 'Приложение установлено — ищите иконку на главном экране'; } catch (e) {} });
   if (bi) bi.addEventListener('click', function () {
     if (!dp) return;
     dp.prompt();
     dp.userChoice.then(function (r) {
-      if (r && r.outcome === 'accepted') { bi.style.display = 'none'; say('Приложение установлено — ищите иконку на главном экране'); }
+      if (r && r.outcome === 'accepted') { hideAll(); try { statusEl.textContent = 'Приложение установлено — ищите иконку на главном экране'; } catch (e) {} }
       dp = null;
     }).catch(function () { dp = null; });
   });
