@@ -1,4 +1,4 @@
-<!-- giftcard build v48 2027-01-02: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v49 2027-01-02: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -4241,6 +4241,27 @@ applyTokenState();
 (function initHoliday() {
   let hasLink = /[?&](s|v)=/.test(location.search) || /#(s|v)=/.test(location.hash) || /tgWebAppStartParam=/.test(location.search);
   try { if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.start_param) hasLink = true; } catch (e) {}
+  let themed = false;
+  (function pickTheme() {
+    let sp = '';
+    try { const w = window.Telegram && window.Telegram.WebApp; sp = (w && w.initDataUnsafe && w.initDataUnsafe.start_param) || ''; } catch (e) {}
+    const cand = [location.search || '', location.hash || '', sp];
+    const up = (location.search.match(/[?&]tgWebAppStartParam=([^&]+)/) || [])[1] || '';
+    if (up) cand.push(decodeURIComponent(up));
+    let th = '';
+    for (let i = 0; i < cand.length && !th; i++) { const m = String(cand[i]).match(/[?&]theme=([a-z0-9]+)/i); if (m) th = m[1].toLowerCase(); }
+    if (!th) return;
+    if (/[?&](s|v|t)=/.test(location.search) || /#(s|v|t)=/.test(location.hash) || /[?&](s|v|t)=/.test(sp)) return;
+    const tid = ({ vday: 'valentine', vdaym: 'valentine', feb23: 'defender' })[th] || th;
+    for (let i = 0; i < HOLIDAYS.length; i++) {
+      if (HOLIDAYS[i].id === tid) {
+        state.holiday = i; DEFAULTS.holiday = i; themed = true;
+        if (tid === 'valentine') state.greet = (th === 'vdaym') ? 'm' : 'f';
+        break;
+      }
+    }
+  })();
+  if (themed) hasLink = true;
   const sel = document.getElementById('hsel');
   if (sel) {
     sel.innerHTML = HOLIDAYS.map(function (H, i) { return '<option value="' + i + '">' + H.name + '</option>'; }).join('');
