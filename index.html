@@ -1,4 +1,4 @@
-<!-- giftcard build v32 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
+<!-- giftcard build v33 2027-01-01: ссылки с полными настройками (v=), редирект со старого пути, чтение токена бота -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -452,6 +452,7 @@ try {
       var top = 0;
       try { if (tgApp.contentSafeAreaInset && typeof tgApp.contentSafeAreaInset.top === 'number') top = tgApp.contentSafeAreaInset.top; } catch (e) {}
       try { if (!top && tgApp.viewportStableHeight && tgApp.viewport && tgApp.viewport.height) top = Math.max(0, tgApp.viewport.height - tgApp.viewportStableHeight); } catch (e) {}
+      try { top = Math.max(top + 56, 76); } catch (e) {}
       try { document.documentElement.style.setProperty('--tg-top-inset', top + 'px'); } catch (e) {}
     }
     tgApplyTopInset();
