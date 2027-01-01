@@ -859,14 +859,15 @@ function setHoliday(h) {
   try { COVER_CACHE.clear(); } catch (e) {}
   try { buildStrip(); } catch (e) {}
   try { buildCoverBg(); } catch (e) {}
-  try { selectBg(0); } catch (e) {}
-  try { selectCoverBg(0); } catch (e) {}
   state.hi = state.wi = state.fi = state.vi = -1;
   state.custom = ''; state.customHeader = '';
   Object.keys(decks).forEach(function (k) { delete decks[k]; });
   try { L = buildLayout(false); } catch (e) {}
   try { syncTextFields(); } catch (e) {}
+  try { selectBg(0); } catch (e) {}
+  try { selectCoverBg(0); } catch (e) {}
   try { updateSliders(); } catch (e) {}
+  try { drawLive(lastT || 0); } catch (e) {}
 }
 
 let fxF = null; function swapFx(toM) { if (toM) { fxF = JSON.parse(JSON.stringify(state.effects)); ['hearts', 'petals', 'flowers'].forEach(function (k) { state.effects[k] = false; }); } else if (fxF) { Object.keys(fxF).forEach(function (k) { state.effects[k] = fxF[k]; }); fxF = null; } }
@@ -2594,7 +2595,8 @@ const fromInput = document.getElementById('from');
 const customEl = document.getElementById('custom');
 function syncFields() {
   const name = state.name.trim() || 'Друг';
-  L.header = (state.customHeader || '').trim() ? state.customHeader.trim().split('{n}').join(name) : HEADERS[state.hi].split('{n}').join(name);
+  const _HT = HTX() || { h: HEADERS };
+  L.header = (state.customHeader || '').trim() ? state.customHeader.trim().split('{n}').join(name) : (_HT.h[state.hi] || _HT.h[0]).split('{n}').join(name);
   L.from = state.from.trim();
   if (state.custom.trim()) L.wish = state.custom.trim();
   else L.wish = corpus()[state.mode === 'verse' ? state.vi : state.wi].split('{n}').join(name);
@@ -2613,9 +2615,10 @@ customEl.addEventListener('input', function () { state.custom = customEl.value; 
 const cheaderEl = document.getElementById('cheader');
 cheaderEl.addEventListener('input', function () { state.customHeader = cheaderEl.value; syncFields(); });
 function deckGenerate() {
+  const T = HTX() || { h: HEADERS, w: WISHES, v: VERSES, f: FINALS };
   if (state.custom.trim()) {
-    state.hi = pickDeck('h', HEADERS); state.fi = pickDeck('f', FINALS);
-    if (state.mode === 'verse') state.vi = pickDeck('v', VERSES); else state.wi = pickDeck('w', WISHES);
+    state.hi = pickDeck('h', T.h); state.fi = pickDeck('f', T.f);
+    if (state.mode === 'verse') state.vi = pickDeck('v', T.v); else state.wi = pickDeck('w', T.w);
     syncFields();
   } else L = buildLayout();
 }
