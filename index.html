@@ -1,4 +1,4 @@
-<!-- giftcard build v62 2027-01-02: mergeSharedState больше не кликает кнопки (plc/aln/fnt/гирлянда) — только расставляет классы active по значению из state; раньше каждый клик перезаписывал state, группа plc заканчивалась на right, и вид получателя показывал текст справа. Обновление интерфейса в мерже под try — сбой UI больше не обрывает мерж. Кнопка «Поделиться» всегда открывает модалку (Тг/WhatsApp/ВК/Макс/копировать ссылку/закрыть); развилка внутри пункта Telegram: мини-апп — отправка боту (send:1), сайт — нативный список чатов. Добавлен пункт «Копировать ссылку». Прежнее: стражи exBar убраны — они блокировали применение настроек в виде получателя. Прежнее: развилка отправки — POST с send:1 и init_data; бот проверяет подпись initData и сам отправляет сообщение в чат отправителя. Ручное движение ползунка насыщенности перекрашивает дорожки (syncUI в обработчике input). -->
+<!-- giftcard build v63 2027-01-02: mergeSharedState больше не кликает кнопки (plc/aln/fnt/гирлянда) — только расставляет классы active по значению из state; раньше каждый клик перезаписывал state, группа plc заканчивалась на right, и вид получателя показывал текст справа. Обновление интерфейса в мерже под try — сбой UI больше не обрывает мерж. Кнопка «Поделиться» всегда открывает модалку (Тг/WhatsApp/ВК/Макс/копировать ссылку/закрыть); развилка внутри пункта Telegram: мини-апп — отправка боту (send:1), сайт — нативный список чатов. Добавлен пункт «Копировать ссылку». Прежнее: стражи exBar убраны — они блокировали применение настроек в виде получателя. Прежнее: развилка отправки — POST с send:1 и init_data; бот проверяет подпись initData и сам отправляет сообщение в чат отправителя. Ручное движение ползунка насыщенности перекрашивает дорожки (syncUI в обработчике input). -->
 <!-- v59 replaced v57 единый формат ссылки ?id=НОМЕР-СЕКРЕТ — номер и секрет выдаёт бот из SQL, настройки каждой открытки он же и хранит; чтение открытым GET ?get=state&n=, запись POST state; старые форматы ?v=/ссылок-токенов убраны. Прежнее: нижняя строка в спойлере «Текст открытки»; свои цвета доезжают по ссылке (7 цветовых настроек + цветы и пульс в перечне эффектов), компактный формат честно уходит в полный при нестандартных эффектах, новый цвет нижней строки cfinCol, цветные динамические дорожки у слайдеров палитры. Прежнее: отступ сверху без двойной компенсации шапки Telegram (было top+20, минимум 40). Прежнее:  случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
@@ -4047,6 +4047,54 @@ function gcSendToBot(ctx) {
     showDone('Открытка сохранена — отправьте ссылку из списка чатов', false);
   }, { send: true });
 }
+
+/* v63: прелоадер открытки получателя */
+window.showCardLoader = function () {
+  if (document.getElementById('cardLoader')) return;
+  if (!document.body) { setTimeout(window.showCardLoader, 60); return; }
+  var ovl = document.createElement('div'); ovl.id = 'cardLoader';
+  ovl.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:99999;background:rgba(10,10,16,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;transition:opacity .35s';
+  ovl.innerHTML = '<div style="width:54px;height:54px;border:4px solid rgba(255,255,255,.12);border-top-color:#c9a96a;border-radius:50%;animation:clSpin 1s linear infinite"></div>'
+    + '<div id="clTxt" style="color:#e8dcc4;font:italic 600 17px Georgia,serif;text-align:center;padding:0 26px;max-width:360px;line-height:1.45"></div>';
+  var st = document.createElement('style'); st.id = 'clStyle';
+  st.textContent = '@keyframes clSpin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(st); document.body.appendChild(ovl);
+  requestAnimationFrame(function(){ ovl.style.opacity = '1'; });
+  var G = ['Разогреваем конфетти…','Гладим золотую рыбку…','Подбираем самый честный шрифт…','Склеиваем конверт…','Разминаем лепестки…','Открываем окошко почты…','Полируем мишуру…','Переворачиваем открытку…'];
+  var THEMES = {
+    0:['Зажигаем гирлянды…','Подкладываем подарки под ёлку…','Ищем Деда Мороза…'],
+    1:['Зажигаем свечу на ёлке…','Поём колядки шёпотом…','Ищем рождественскую звезду…'],
+    2:['Ищем валентинку в почте…','Подмешиваем стрелы Купидона…','Розовеем от смущения…'],
+    3:['Чистим погоны до блеска…','Учим маршевый шаг…','Крепим звёздочку…'],
+    4:['Наряжаемся в мимозу…','Гладим тюльпаны…','Печём весенние пироги…'],
+    5:['Развешиваем майские ленточки…','Гладим меч до блеска…','Готовим шашлык мысленно…'],
+    6:['Надраиваем георгиевскую ленточку…','Репетируем «Ура!»…','Готовим салют…'],
+    7:['Разворачиваем триколор…','Ищем белого лебедя…','Заводим гимн…'],
+    8:['Красим всё в жёлтый…','Репетируем первоапрельскую рожицу…','Прячем рыбу от смеха…'],
+    9:['Затачиваем карандаши…','Учим таблицу умножения…','Ставим букет на парту…'],
+    10:['Качаем нефть медленно и плавно…','Заполняем фонтан…','Сверкаем трубопроводом…'],
+    11:['Надуваем шарики…','Прячем торт в коробку…','Загадываем желание…']
+  };
+  window._clPhrases = G; window._clIdx = Math.floor(Math.random()*G.length);
+  var e0 = document.getElementById('clTxt'); if (e0) e0.textContent = window._clPhrases[window._clIdx];
+  window._clTick = function () {
+    var e = document.getElementById('clTxt'); if (!e) return;
+    window._clIdx = (window._clIdx + 1) % window._clPhrases.length;
+    e.textContent = window._clPhrases[window._clIdx];
+  };
+  window._clTimer = setInterval(window._clTick, 900);
+  window._clTheme = function (h) { if (THEMES[h]) window._clPhrases = G.concat(THEMES[h]); };
+  window._clKill = function () {
+    if (window._clDead) return; window._clDead = true;
+    clearInterval(window._clTimer); ovl.style.opacity = '0';
+    setTimeout(function () {
+      if (ovl.parentNode) ovl.parentNode.removeChild(ovl);
+      var st2 = document.getElementById('clStyle'); if (st2 && st2.parentNode) st2.parentNode.removeChild(st2);
+    }, 450);
+  };
+  setTimeout(window._clKill, 8000); /* страховка от зависшего экрана */
+};
+
 function applyIdState() {
   let id = '';
   try {
@@ -4058,6 +4106,7 @@ function applyIdState() {
     if (m) id = m[1];
   } catch (e) {}
   if (!id || typeof SHARE_API !== 'string' || !SHARE_API || SHARE_API.indexOf('vash-proekt') !== -1) return;
+  if (window.showCardLoader) window.showCardLoader();
   const ask = function (param, cb) {
     fetch(SHARE_API + '?get=state&' + param + '=' + encodeURIComponent(id))
       .then(function (r) { return r.text(); })
@@ -4071,7 +4120,7 @@ function applyIdState() {
   ask('n', function (d) {
     if (!d || d.ok !== true) {
       // запас: на случай другого имени параметра пробуем id=
-      ask('id', function (d2) { if (d2 && d2.ok === true) applyFetched(d2); });
+      ask('id', function (d2) { if (d2 && d2.ok === true) applyFetched(d2); else if (window._clKill) window._clKill(); });
       return;
     }
     applyFetched(d);
@@ -4080,10 +4129,12 @@ function applyIdState() {
     let s = d.state;
     if (typeof s === 'string') { try { s = JSON.parse(s); } catch (e) { s = null; } }
     if (!s || typeof s !== 'object') return;
+    if (window._clTheme) window._clTheme(s.holiday);
     const known = (SHARE_KEYS || []).some(function (k) { return k in s; });
     if (!known) return;
     try { if (typeof s.holiday !== 'undefined') setHoliday(s.holiday); } catch (e) {}
     mergeSharedState(s);
+    if (window._clKill) setTimeout(window._clKill, 700);
   }
 }
 const sbTg = document.getElementById('shareTg');
