@@ -4188,11 +4188,40 @@ function mergeSharedState(d) {
   } catch (uiErr) {}
   try {
     if (d.pt) { state.pt = Math.min(24, Math.max(12, d.pt)); state.ptW = state.pt; }
-    if (d.font) state.font = d.font;
     if (d.place) state.place = d.place;
     if (d.align) state.align = d.align;
   } catch (e) {}
+  try { buildBlockFonts(); } catch (fbE) {}
   try { statusEl.textContent = 'Открытка из ссылки загружена — можно поправить и скачать'; } catch (e) {}
+}
+function fillEditorFromState() {
+  try {
+    let L = null; try { L = buildLayout(true); } catch (eB) {}
+    if (L) {
+      const chEl = document.getElementById('cheader');
+      if (chEl && !(chEl.value || '').trim()) chEl.value = L.header || '';
+      if (customEl && !(customEl.value || '').trim()) customEl.value = L.wish || '';
+      const fnEl = document.getElementById('fin');
+      if (fnEl && !(fnEl.value || '').trim()) fnEl.value = L.fin || '';
+    }
+  } catch (eF1) {}
+  const applyCols = function () {
+    try {
+      const cmap = { cheadCol: TXT_H, cwishCol: TXT_W, cfinCol: TXT_H, cfromCol: TXT_S, covHCol: TXT_H, covNCol: TXT_S, covYCol: TXT_S };
+      Object.keys(cmap).forEach(function (k) {
+        if (state[k]) return;
+        const chk = document.getElementById(k + 'Chk'), val = document.getElementById(k + 'Val');
+        if (chk) chk.checked = true;
+        if (val) { val.value = cmap[k]; val.style.opacity = '1'; const sw = document.querySelector('.cswatch[data-for="' + k + 'Val"]'); if (sw) sw.style.background = cmap[k]; }
+        state[k] = cmap[k];
+      });
+    } catch (eF2) {}
+  };
+  applyCols();
+  setTimeout(applyCols, 150);
+  const syncFonts = function () { try { buildBlockFonts(); } catch (eF3) {} ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'].forEach(function (f) { const el = document.getElementById('fnt-' + f); if (el) el.classList.toggle('active', state.font === f); }); };
+  syncFonts();
+  try { const pr = fontsReady(); if (pr && pr.then) pr.then(syncFonts).catch(syncFonts); } catch (eF4) {}
 }
 function gcTgCtx() {
   const tg = window.Telegram && window.Telegram.WebApp;
@@ -4318,7 +4347,7 @@ function applyIdState() {
     try { if (typeof s.holiday !== 'undefined') setHoliday(s.holiday); } catch (e) {}
     mergeSharedState(s);
     try { applyViewBg(); } catch (e) {}
-    if (editMode) { return; } // редактор уже заполнен
+    if (editMode) { try { fillEditorFromState(); } catch (eF) {} return; }
     if (window._clKill) setTimeout(window._clKill, 700);
   }
 }
