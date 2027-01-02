@@ -32,6 +32,21 @@
 
 #splash canvas#splFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #splash .spl-in{z-index:1}
+#splash.sp-winter .spl-ic{background:linear-gradient(160deg,rgba(127,212,255,.18),rgba(127,212,255,.05));border-color:rgba(127,212,255,.55);box-shadow:0 0 34px rgba(127,212,255,.16);animation-name:splGlowW}
+#splash.sp-winter .spl-halo{border-color:rgba(127,212,255,.45)}
+#splash.sp-winter .spl-spark{background:#7fd4ff;box-shadow:0 0 8px rgba(127,212,255,.8)}
+#splash.sp-winter .spl-fill{background:linear-gradient(90deg,#7fd4ff,#b8e7ff,#7fd4ff);background-size:200% 100%}
+#splash.sp-spring .spl-ic{background:linear-gradient(160deg,rgba(242,184,212,.2),rgba(203,182,242,.06));border-color:rgba(242,184,212,.6);box-shadow:0 0 34px rgba(242,184,212,.16);animation-name:splGlowS}
+#splash.sp-spring .spl-halo{border-color:rgba(242,184,212,.5)}
+#splash.sp-spring .spl-spark{background:#f2b8d4;box-shadow:0 0 8px rgba(242,184,212,.8)}
+#splash.sp-spring .spl-fill{background:linear-gradient(90deg,#f2b8d4,#d9c8f6,#f2b8d4);background-size:200% 100%}
+#splash.sp-autumn .spl-ic{background:linear-gradient(160deg,rgba(255,155,74,.18),rgba(255,155,74,.05));border-color:rgba(255,155,74,.55);box-shadow:0 0 34px rgba(255,155,74,.16);animation-name:splGlowA}
+#splash.sp-autumn .spl-halo{border-color:rgba(255,155,74,.45)}
+#splash.sp-autumn .spl-spark{background:#ff9b4a;box-shadow:0 0 8px rgba(255,155,74,.8)}
+#splash.sp-autumn .spl-fill{background:linear-gradient(90deg,#ff9b4a,#ffc48a,#ff9b4a);background-size:200% 100%}
+@keyframes splGlowW{0%,100%{box-shadow:0 0 20px rgba(127,212,255,.12)}50%{box-shadow:0 0 46px rgba(127,212,255,.32)}}
+@keyframes splGlowS{0%,100%{box-shadow:0 0 20px rgba(242,184,212,.12)}50%{box-shadow:0 0 46px rgba(242,184,212,.32)}}
+@keyframes splGlowA{0%,100%{box-shadow:0 0 20px rgba(255,155,74,.12)}50%{box-shadow:0 0 46px rgba(255,155,74,.32)}}
 </style>
 
 <meta name="theme-color" content="#0d1120">
@@ -409,7 +424,6 @@ window.GC_SEASON_FX = (function () {
   var sp = document.getElementById('splash');
   if (!sp) return;
   var fill = document.getElementById('splFill'), cap = document.getElementById('splCap');
-  sp.style.visibility = 'hidden';
   var CFGC = { ny:12, xmas:12, feb23:12, womens:12, vday:12, vdaym:20, russia:12, oil:12, victory:12, bday:12, april1:12, teacher:12, may1:12 };
   var ALL_PATHS = [];
   (function () { var ks = Object.keys(CFGC); for (var i = 0; i < ks.length; i++) { var cat = ks[i]; for (var n = 1; n <= CFGC[cat]; n++) ALL_PATHS.push('img/' + cat + '_' + n + '.jpg'); } })();
@@ -463,8 +477,10 @@ window.GC_SEASON_FX = (function () {
   };
   var mon = new Date().getMonth();
   var season = (mon === 11 || mon <= 1) ? 'winter' : (mon <= 4) ? 'spring' : (mon <= 7) ? 'summer' : 'autumn';
+  var SPAL = { winter:'#7fd4ff', spring:'#f2b8d4', summer:'#f7c948', autumn:'#ff9b4a' };
+  if (sp) sp.classList.add('sp-' + season);
   var icEl = document.getElementById('splIc');
-  if (icEl) icEl.innerHTML = ICONS[season];
+  if (icEl) { icEl.setAttribute('stroke', SPAL[season]); icEl.innerHTML = ICONS[season]; }
   var NEUTRAL = ['Разогреваем конфетти…', 'Просыпаем краски…', 'Заряжаем фейерверки добром…', 'Подбираем шрифты наощупь…', 'Гладим ленты гирлянд…', 'Настраиваем снежинки на ветер…', 'Считаем дни до праздника…'];
   var HDAYS = [
     { n: 'Новый год', m: 1, d: 1, caps: ['Договариваемся с Дедом Морозом…', 'Развешиваем гирлянды…', 'Полируем золотые шарики…', 'Расчёсываем ёлочные иголки…', 'Калибруем снег по микронам…', 'Прогреваем салют до комнатной температуры…', 'Сверяем часы с курантами…'] },
@@ -533,10 +549,6 @@ window.GC_SEASON_FX = (function () {
   setTimeout(function () { finish(); clearInterval(poll); }, 20000);
   }
   gcAllCached(function (all) {
-    if (all) {
-      if (sp.parentNode) sp.parentNode.removeChild(sp);
-      return;
-    }
     startSplash();
     warmAll();
   });
@@ -4214,15 +4226,19 @@ window.showCardLoader = function () {
   ovl.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:99999;background:rgba(10,10,16,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;transition:opacity .35s';
   ovl.innerHTML = '<canvas id="clFx" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>'
     + '<div style="position:relative;z-index:1;width:54px;height:54px">'
-    + '<div style="width:54px;height:54px;border:4px solid rgba(255,255,255,.12);border-top-color:#c9a96a;border-radius:50%;animation:clSpin 1s linear infinite"></div>'
+    + '<div id="clRing" style="width:54px;height:54px;border:4px solid rgba(255,255,255,.12);border-top-color:#c9a96a;border-radius:50%;animation:clSpin 1s linear infinite"></div>'
     + '<div id="clIcon" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"></div>'
     + '</div>'
     + '<div id="clTxt" style="position:relative;z-index:1;color:#e8dcc4;font:italic 600 17px Georgia,serif;text-align:center;padding:0 26px;max-width:360px;line-height:1.45"></div>';
   var st = document.createElement('style'); st.id = 'clStyle';
   st.textContent = '@keyframes clSpin{to{transform:rotate(360deg)}}';
+var _sn0 = 'summer';
+  try { if (window.GC_SEASON_FX) _sn0 = window.GC_SEASON_FX.seasonOf(undefined); } catch (e) {}
+  window._clCol = { winter:'#7fd4ff', spring:'#f2b8d4', summer:'#f7c948', autumn:'#ff9b4a' }[_sn0] || '#c9a96a';
+  var _rg = document.getElementById('clRing'); if (_rg) _rg.style.borderTopColor = window._clCol;
   document.head.appendChild(st); document.body.appendChild(ovl);
   requestAnimationFrame(function(){ ovl.style.opacity = '1'; });
-  try { if (window.GC_SEASON_FX) { window.GC_SEASON_FX.startOn(document.getElementById('clFx'), undefined); var _ci = document.getElementById('clIcon'); if (_ci) _ci.innerHTML = window.GC_SEASON_FX.iconSvg(window.GC_SEASON_FX.seasonOf(undefined), 22, '#c9a96a'); } } catch (e) {}
+  try { if (window.GC_SEASON_FX) { window.GC_SEASON_FX.startOn(document.getElementById('clFx'), undefined); var _ci = document.getElementById('clIcon'); if (_ci) _ci.innerHTML = window.GC_SEASON_FX.iconSvg(window.GC_SEASON_FX.seasonOf(undefined), 22, window._clCol || '#c9a96a'); } } catch (e) {}
   var G = ['Разогреваем конфетти…','Гладим золотую рыбку…','Подбираем самый честный шрифт…','Склеиваем конверт…','Разминаем лепестки…','Открываем окошко почты…','Полируем мишуру…','Переворачиваем открытку…'];
   var THEMES = {
     0:['Зажигаем гирлянды…','Подкладываем подарки под ёлку…','Ищем Деда Мороза…'],
@@ -4253,7 +4269,10 @@ window.showCardLoader = function () {
         var _cf = document.getElementById('clFx');
         if (_cf) window.GC_SEASON_FX.startOn(_cf, h);
         var _ci2 = document.getElementById('clIcon');
-        if (_ci2) _ci2.innerHTML = window.GC_SEASON_FX.iconSvg(window.GC_SEASON_FX.seasonOf(h), 22, '#c9a96a');
+        var _sn2 = window.GC_SEASON_FX.seasonOf(h);
+        window._clCol = ({ winter:'#7fd4ff', spring:'#f2b8d4', summer:'#f7c948', autumn:'#ff9b4a' })[_sn2] || window._clCol;
+        if (_ci2) _ci2.innerHTML = window.GC_SEASON_FX.iconSvg(_sn2, 22, window._clCol || '#c9a96a');
+        var _rg2 = document.getElementById('clRing'); if (_rg2) _rg2.style.borderTopColor = window._clCol;
       }
     } catch (e) {}
   };
