@@ -1,4 +1,4 @@
-<!-- giftcard build v61 2027-01-02: стражи exBar в applyIdState и mergeSharedState убраны — они блокировали применение настроек в виде получателя (exBar создаётся initViewMode раньше асинхронного ответа сервера, merge не доходил). Прежнее: развилка отправки — в мини-аппе (без start_param) кнопка «Поделиться» шлёт POST с send:1 и init_data; бот проверяет подпись initData, сам сохраняет открытку и отправляет красивое сообщение в чат отправителя (sendData из мини-аппа не работает из всех точек входа — заменён прямой отправкой). На обычном сайте и в просмотре (start_param) кнопка открывает нативный список чатов t.me/share/url с короткой ссылкой ?id=НОМЕР-СЕКРЕТ. Ручное движение ползунка насыщенности перекрашивает дорожки (syncUI в обработчике input). -->
+<!-- giftcard build v62 2027-01-02: mergeSharedState больше не кликает кнопки (plc/aln/fnt/гирлянда) — только расставляет классы active по значению из state; раньше каждый клик перезаписывал state, группа plc заканчивалась на right, и вид получателя показывал текст справа. Обновление интерфейса в мерже под try — сбой UI больше не обрывает мерж. Кнопка «Поделиться» всегда открывает модалку (Тг/WhatsApp/ВК/Макс/копировать ссылку/закрыть); развилка внутри пункта Telegram: мини-апп — отправка боту (send:1), сайт — нативный список чатов. Добавлен пункт «Копировать ссылку». Прежнее: стражи exBar убраны — они блокировали применение настроек в виде получателя. Прежнее: развилка отправки — POST с send:1 и init_data; бот проверяет подпись initData и сам отправляет сообщение в чат отправителя. Ручное движение ползунка насыщенности перекрашивает дорожки (syncUI в обработчике input). -->
 <!-- v59 replaced v57 единый формат ссылки ?id=НОМЕР-СЕКРЕТ — номер и секрет выдаёт бот из SQL, настройки каждой открытки он же и хранит; чтение открытым GET ?get=state&n=, запись POST state; старые форматы ?v=/ссылок-токенов убраны. Прежнее: нижняя строка в спойлере «Текст открытки»; свои цвета доезжают по ссылке (7 цветовых настроек + цветы и пульс в перечне эффектов), компактный формат честно уходит в полный при нестандартных эффектах, новый цвет нижней строки cfinCol, цветные динамические дорожки у слайдеров палитры. Прежнее: отступ сверху без двойной компенсации шапки Telegram (было top+20, минимум 40). Прежнее:  случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
@@ -540,7 +540,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 </div>
   <div class="actions" id="oldacts">
 <div class="modal" id="dlModal" hidden><div class="mbox"><div class="mtitle">Скачать открытку</div><div class="dlrow"><button type="button" class="b-jpg" id="jpg">JPEG</button><button type="button" class="b-gif" id="gif">GIF</button><button type="button" class="b-jpg" id="cardSite">HTML</button></div><button type="button" class="mclose" id="dlClose">Закрыть</button></div></div>
-<div class="modal" id="shModal" hidden><div class="mbox"><div class="mtitle">Поделиться открыткой</div><div class="shrow"><button type="button" class="shbtn" id="sTg"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4c.2-1-.7-1.8-1.6-1.4L2.7 9.9c-1 .4-1 1.8.1 2.1l4.4 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.5 3.3c.9.6 2.1.2 2.3-.9l1.7-14.5zM9.2 13.1l8.8-5.6c.2-.1.4.2.2.3l-7.3 6.6-.3 3-1.4-4.3z"/></svg>Telegram</button><button type="button" class="shbtn" id="sWa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.2.6.8 2 .9 2.1.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.9-.1 1.6z"/></svg>WhatsApp</button><button type="button" class="shbtn" id="sVk"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13 18.4c-6.2 0-9.7-4.2-9.9-11.2h3.1c.1 5.2 2.4 7.4 4.2 7.9V7.2h2.9v4.4c1.8-.2 3.6-2.2 4.2-4.4h2.9c-.5 2.7-2.5 4.8-3.8 5.6 1.3.7 3.6 2.5 4.4 5.6h-3.2c-.6-2-2.3-3.5-4.5-3.8v3.8h-.3z"/></svg>ВКонтакте</button><button type="button" class="shbtn" id="sMax"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M12 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4.1a3.9 3.9 0 1 1 0 7.8 3.9 3.9 0 0 1 0-7.8Z"/><path d="M4.39 13.47 3.2 19.8l6.33-1.19Z"/></svg>MAX</button></div><button type="button" class="mclose" id="shClose">Закрыть</button></div></div>
+<div class="modal" id="shModal" hidden><div class="mbox"><div class="mtitle">Поделиться открыткой</div><div class="shrow"><button type="button" class="shbtn" id="sTg"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4c.2-1-.7-1.8-1.6-1.4L2.7 9.9c-1 .4-1 1.8.1 2.1l4.4 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.5 3.3c.9.6 2.1.2 2.3-.9l1.7-14.5zM9.2 13.1l8.8-5.6c.2-.1.4.2.2.3l-7.3 6.6-.3 3-1.4-4.3z"/></svg>Telegram</button><button type="button" class="shbtn" id="sWa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.2.6.8 2 .9 2.1.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.9-.1 1.6z"/></svg>WhatsApp</button><button type="button" class="shbtn" id="sVk"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13 18.4c-6.2 0-9.7-4.2-9.9-11.2h3.1c.1 5.2 2.4 7.4 4.2 7.9V7.2h2.9v4.4c1.8-.2 3.6-2.2 4.2-4.4h2.9c-.5 2.7-2.5 4.8-3.8 5.6 1.3.7 3.6 2.5 4.4 5.6h-3.2c-.6-2-2.3-3.5-4.5-3.8v3.8h-.3z"/></svg>ВКонтакте</button><button type="button" class="shbtn" id="sMax"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M12 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4.1a3.9 3.9 0 1 1 0 7.8 3.9 3.9 0 0 1 0-7.8Z"/><path d="M4.39 13.47 3.2 19.8l6.33-1.19Z"/></svg>MAX</button><button type="button" class="shbtn" id="sCp"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16h-9V7h9v14z"/></svg>Копировать ссылку</button></div><button type="button" class="mclose" id="shClose">Закрыть</button></div></div>
   </div>
   </div>
 </div>
@@ -3940,6 +3940,7 @@ function mergeSharedState(d) {
   }
   if (state.bg < 0 || state.bg >= BACKGROUNDS.length) state.bg = 0;
   if (state.coverBg < 0 || state.coverBg >= BACKGROUNDS.length) state.coverBg = 0;
+  try {
   nameInput.value = state.name;
   fromInput.value = state.from;
   customEl.value = state.custom;
@@ -3960,13 +3961,9 @@ function mergeSharedState(d) {
   const covHSEl = document.getElementById('covHS-val'); if (covHSEl) covHSEl.textContent = (state.covH || 18) + ' pt';
   const covNSEl = document.getElementById('covNS-val'); if (covNSEl) covNSEl.textContent = (state.covN || 14) + ' pt';
   COVER_CACHE.clear();
-  const syncRow = function (id, val) {
-    const el = document.getElementById(id);
-    if (el && (el.id.slice(el.id.indexOf('-') + 1) === val) !== el.classList.contains('active')) el.click();
-  };
-  ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'].forEach(function (f) { syncRow('fnt-' + f, f); });
-  ['bottom', 'left', 'center', 'right'].forEach(function (p) { syncRow('plc-' + p, p); });
-  ['left', 'center', 'right'].forEach(function (al) { syncRow('aln-' + al, al); });
+  ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'].forEach(function (f) { const el = document.getElementById('fnt-' + f); if (el) el.classList.toggle('active', state.font === f); });
+  ['bottom', 'left', 'center', 'right'].forEach(function (p) { const el = document.getElementById('plc-' + p); if (el) el.classList.toggle('active', state.place === p); });
+  ['left', 'center', 'right'].forEach(function (al) { const el = document.getElementById('aln-' + al); if (el) el.classList.toggle('active', state.align === al); });
   Array.prototype.forEach.call(document.querySelectorAll('#effects button'), function (b) {
     const e = b.dataset.e;
     if (e in state.effects) b.classList.toggle('active', state.effects[e]);
@@ -3976,7 +3973,7 @@ function mergeSharedState(d) {
     if (!host) return;
     const key = g === 'shape' ? state.garShape : (g === 'col' ? state.garCol : state.garSide);
     Array.prototype.forEach.call(host.querySelectorAll('button[data-v]'), function (b) {
-      if ((b.dataset.v === key) !== b.classList.contains('active')) b.click();
+      b.classList.toggle('active', b.dataset.v === key);
     });
   });
   if (state.genMode && state.genMode !== 'deck') {
@@ -4021,13 +4018,14 @@ function mergeSharedState(d) {
   try { selectBg(state.bg); } catch (e) {}
   syncFields();
   try { fontsReady(); } catch (e) {}
+  } catch (uiErr) {}
   try {
     if (d.pt) { state.pt = Math.min(24, Math.max(12, d.pt)); state.ptW = state.pt; }
     if (d.font) state.font = d.font;
     if (d.place) state.place = d.place;
     if (d.align) state.align = d.align;
   } catch (e) {}
-  statusEl.textContent = 'Открытка из ссылки загружена — можно поправить и скачать';
+  try { statusEl.textContent = 'Открытка из ссылки загружена — можно поправить и скачать'; } catch (e) {}
 }
 function gcTgCtx() {
   const tg = window.Telegram && window.Telegram.WebApp;
@@ -4149,8 +4147,6 @@ function openExternal(u) {
 }
 if (sbTg) sbTg.addEventListener('click', function () {
   if (typeof SHARE_API !== 'string' || !SHARE_API || SHARE_API.indexOf('vash-proekt') !== -1) { if (typeof statusEl !== 'undefined' && statusEl) statusEl.textContent = 'Короткие ссылки работают, когда бот с сервером запущен: адрес сервера в SHARE_API'; return; }
-  const ctx = gcTgCtx();
-  if (ctx && !ctx.sp) { gcSendToBot(ctx); return; }  /* мини-апп: сразу боту, без модалки */
   const m = document.getElementById('shModal');
   if (m) m.hidden = false;
 });
@@ -4197,6 +4193,29 @@ if (sbTg) sbTg.addEventListener('click', function () {
     requestCardLink(function (ls) {
       if (!ls) { if (typeof statusEl !== 'undefined' && statusEl) statusEl.textContent = 'Сервер бота не ответил — попробуйте ещё раз'; return; }
       openExternal('https://max.ru/:share?text=' + encodeURIComponent(ls.text + ' ' + ls.url)); cls();
+    });
+  });
+  const scp = document.getElementById('sCp');
+  if (scp) scp.addEventListener('click', function () {
+    if (typeof statusEl !== 'undefined' && statusEl) statusEl.textContent = 'Получаю номер открытки...';
+    requestCardLink(function (ls) {
+      if (!ls) { if (typeof statusEl !== 'undefined' && statusEl) statusEl.textContent = 'Сервер бота не ответил — попробуйте ещё раз'; return; }
+      const fallbackCopy = function (t) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = t; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showDone('Ссылка скопирована: ' + t, true);
+        } catch (e) { showDone('Скопируйте вручную: ' + t, true); }
+      };
+      const copyLink = function (t) {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(function () { showDone('Ссылка скопирована: ' + t, true); }, function () { fallbackCopy(t); }); }
+        else fallbackCopy(t);
+      };
+      copyLink(ls.url); cls();
     });
   });
 
