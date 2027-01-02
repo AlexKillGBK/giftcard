@@ -29,6 +29,9 @@
 @keyframes splFlow{0%{background-position:0 0}100%{background-position:200% 0}}
 @keyframes splFloat{0%{opacity:0;transform:translateY(8px) scale(.7)}35%{opacity:.9}100%{opacity:0;transform:translateY(-28px) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.spl-ic,.spl-ic svg,.spl-halo,.spl-fill,.spl-title,.spl-spark{animation:none}}
+
+#splash canvas#splFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#splash .spl-in{z-index:1}
 </style>
 
 <meta name="theme-color" content="#0d1120">
@@ -237,6 +240,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
 <body>
 
 <div id="splash" role="status" aria-label="Загрузка">
+  <canvas id="splFx"></canvas>
   <div class="spl-in">
     <div class="spl-spark"></div><div class="spl-spark"></div><div class="spl-spark"></div><div class="spl-spark"></div>
     <div class="spl-ic"><div class="spl-halo"></div><svg id="splIc" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#f7c948" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg></div>
@@ -246,6 +250,159 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
     <div class="spl-cap" id="splCap">Разогреваем конфетти…</div>
   </div>
 </div>
+<script id="seasonFxScript">
+/* v64: сезонные эффекты на загрузчиках — сплэш генератора и экран сбора открытки */
+window.GC_SEASON_FX = (function () {
+  'use strict';
+  var ICONS = {
+    winter: '<path d="M12 2v20M4 7l16 10M20 7L4 17M12 4.6l-1.7-1.7M12 4.6l1.7-1.7M12 19.4l-1.7 1.7M12 19.4l1.7 1.7M4.9 8.1L2.6 7.4M4.9 8.1L4.2 5.8M19.1 15.9l2.3.7M19.1 15.9l.7 2.3M19.1 8.1l2.3-.7M19.1 8.1l-.7-2.3M4.9 15.9l-2.3.7M4.9 15.9l-.7 2.3"/>',
+    spring: '<path d="M12 21v-9M12 12C8.4 12 7 9.4 7 6.8 9.6 6.8 11.2 7.9 12 10c.8-2.1 2.4-3.2 5-3.2 0 2.6-1.4 5.2-5 5.2zM12 16.5c-2.2-.4-3.8-1.9-4.3-4.2M12 16.5c2.2-.4 3.8-1.9 4.3-4.2"/>',
+    summer: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/>',
+    autumn: '<path d="M12 2.6C7.6 6.4 4.9 11 6.7 16.6c1.4 2 3.4 3 5.3 3s3.9-1 5.3-3c1.8-5.6-.9-10.2-5.3-14zM12 6v13.2M12 9.4l-2.6 2.4M12 12.6l2.6 2.4"/>'
+  };
+  function seasonOf(h) {
+    if (h === 0 || h === 1 || h === 2 || h === 3) return 'winter';
+    if (h === 4 || h === 5 || h === 6 || h === 8) return 'spring';
+    if (h === 7) return 'summer';
+    if (h === 9 || h === 10) return 'autumn';
+    var m = new Date().getMonth();
+    if (m === 11 || m <= 1) return 'winter';
+    if (m <= 4) return 'spring';
+    if (m <= 7) return 'summer';
+    return 'autumn';
+  }
+  function iconInner(season) { return ICONS[season] || ICONS.winter; }
+  function iconSvg(season, size, color) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || '#c9a96a') + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconInner(season) + '</svg>';
+  }
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  function leafPath(c, s) {
+    c.beginPath();
+    c.moveTo(0, -s);
+    c.quadraticCurveTo(s * .5, -s * .55, s * .72, -s * .95);
+    c.quadraticCurveTo(s * .5, -s * .38, s, -s * .32);
+    c.quadraticCurveTo(s * .45, .02 * s, s * .8, s * .5);
+    c.quadraticCurveTo(s * .2, s * .32, 0, s);
+    c.quadraticCurveTo(-s * .2, s * .32, -s * .8, s * .5);
+    c.quadraticCurveTo(-s * .45, .02 * s, -s, -s * .32);
+    c.quadraticCurveTo(-s * .5, -s * .38, -s * .72, -s * .95);
+    c.quadraticCurveTo(-s * .5, -s * .55, 0, -s);
+    c.closePath();
+  }
+  function startOn(canvas, holiday) {
+    if (!canvas || !canvas.getContext) return null;
+    var season = seasonOf(holiday);
+    if (canvas._sfx) canvas._sfx();
+    var W = 0, H = 0, DPR = 1;
+    var ctx = canvas.getContext('2d');
+    function size() {
+      var host = canvas.parentNode;
+      if (!host) return;
+      var w = host.clientWidth || window.innerWidth, h = host.clientHeight || window.innerHeight;
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      if (w !== W || h !== H) { W = w; H = h; canvas.width = Math.max(1, Math.round(W * DPR)); canvas.height = Math.max(1, Math.round(H * DPR)); }
+    }
+    size();
+    var parts = [], blades = [], t0 = performance.now(), last = t0;
+    function init() {
+      var area = W * H, i, N;
+      if (season === 'winter') {
+        N = Math.max(24, Math.min(46, Math.round(area / 26000)));
+        parts = [];
+        for (i = 0; i < N; i++) parts.push({ x: rnd(0, W), y: rnd(-H, H), r: rnd(1.1, 3.2), vy: rnd(11, 26), amp: rnd(6, 22), fr: rnd(.25, .7), ph: rnd(0, 6.28), a: rnd(.3, .8) });
+      } else if (season === 'spring') {
+        N = Math.max(18, Math.min(34, Math.round(area / 34000)));
+        parts = [];
+        for (i = 0; i < N; i++) parts.push({ x: rnd(0, W), y: rnd(-H, H), s: rnd(4.5, 8.5), vy: rnd(9, 19), amp: rnd(10, 30), fr: rnd(.2, .55), ph: rnd(0, 6.28), a: rnd(.35, .7), rot: rnd(0, 6.28), vr: rnd(-.6, .6), gold: Math.random() < .16 });
+      } else if (season === 'autumn') {
+        N = Math.max(14, Math.min(28, Math.round(area / 40000)));
+        parts = [];
+        var cols = ['217,119,47', '192,86,33', '169,68,42', '206,150,58'];
+        for (i = 0; i < N; i++) parts.push({ x: rnd(0, W), y: rnd(-H, H), s: rnd(6, 11), vy: rnd(11, 23), amp: rnd(14, 38), fr: rnd(.2, .5), ph: rnd(0, 6.28), a: rnd(.35, .7), rot: rnd(0, 6.28), vr: rnd(-.8, .8), col: cols[Math.floor(Math.random() * cols.length)] });
+      } else {
+        var K = Math.max(18, Math.min(42, Math.round(W / 24)));
+        blades = [];
+        for (var j = 0; j < K; j++) blades.push({ x: (j + rnd(-.3, .3)) * W / K, h: rnd(24, 62), ph: rnd(0, 6.28), amp: rnd(2.5, 7), th: rnd(1.6, 3.4), lean: rnd(-.12, .12), a: rnd(.18, .38) });
+      }
+    }
+    init();
+    function frame(now) {
+      if (canvas._sfx !== stop) return;
+      if (!canvas.isConnected) return;
+      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      var t = (now - t0) / 1000;
+      size();
+      var c = ctx;
+      c.setTransform(DPR, 0, 0, DPR, 0, 0);
+      c.clearRect(0, 0, W, H);
+      if (season === 'summer') {
+        var sx = W * .86, sy = H * .16, R = Math.max(60, Math.min(W, H) * .17);
+        var pulse = .11 + .05 * Math.sin(t * .5);
+        var g = c.createRadialGradient(sx, sy, 0, sx, sy, R);
+        g.addColorStop(0, 'rgba(247,201,72,' + pulse.toFixed(3) + ')');
+        g.addColorStop(.55, 'rgba(247,201,72,' + (pulse * .45).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(247,201,72,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(sx, sy, R, 0, 6.2832); c.fill();
+        c.save(); c.translate(sx, sy); c.rotate(t * .05);
+        c.strokeStyle = 'rgba(247,201,72,' + (pulse * .5).toFixed(3) + ')'; c.lineWidth = 1.2;
+        for (var rr = 0; rr < 10; rr++) { c.rotate(6.2832 / 10); c.beginPath(); c.moveTo(R * .32, 0); c.lineTo(R * .68, 0); c.stroke(); }
+        c.restore();
+        c.lineCap = 'round';
+        for (var b = 0; b < blades.length; b++) {
+          var bl = blades[b], sway = Math.sin(t * .8 + bl.ph) * bl.amp;
+          c.strokeStyle = 'rgba(96,150,84,' + bl.a.toFixed(2) + ')';
+          c.lineWidth = bl.th;
+          c.beginPath();
+          c.moveTo(bl.x, H + 4);
+          c.quadraticCurveTo(bl.x + bl.lean * bl.h + sway * .4, H - bl.h * .55, bl.x + bl.lean * bl.h * 2 + sway, H - bl.h);
+          c.stroke();
+        }
+      } else {
+        for (var i2 = 0; i2 < parts.length; i2++) {
+          var p = parts[i2];
+          p.y += p.vy * dt;
+          var x = p.x + Math.sin(t * p.fr * 2 + p.ph) * p.amp;
+          if (p.y - p.s > H + 12) { p.y = -12; p.x = rnd(0, W); }
+          if (x < -20) x += W + 40; else if (x > W + 20) x -= W + 40;
+          c.save(); c.translate(x, p.y); c.rotate(p.rot || 0);
+          if (season === 'winter') {
+            c.globalAlpha = p.a;
+            c.fillStyle = 'rgba(255,255,255,.35)';
+            c.beginPath(); c.arc(0, 0, p.r * 2.1, 0, 6.2832); c.fill();
+            c.fillStyle = 'rgba(255,255,255,.9)';
+            c.beginPath(); c.arc(0, 0, p.r, 0, 6.2832); c.fill();
+          } else if (p.gold) {
+            c.globalAlpha = p.a; c.fillStyle = 'rgba(247,201,72,.95)';
+            c.beginPath(); c.arc(0, 0, p.s * .32, 0, 6.2832); c.fill();
+          } else if (season === 'spring') {
+            c.globalAlpha = p.a; c.fillStyle = 'rgba(246,158,190,.9)';
+            c.beginPath(); c.ellipse(0, 0, p.s, p.s * .52, 0, 0, 6.2832); c.fill();
+          } else {
+            c.globalAlpha = p.a; c.fillStyle = 'rgba(' + p.col + ',.9)';
+            leafPath(c, p.s); c.fill();
+          }
+          c.restore();
+          if (p.rot !== undefined) p.rot += (p.vr || 0) * dt;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    function stop() { canvas._sfx = null; }
+    canvas._sfx = stop;
+    requestAnimationFrame(frame);
+    return stop;
+  }
+  function startOnSplash() {
+    var cv = document.getElementById('splFx');
+    if (!cv) return;
+    startOn(cv, undefined);
+    var ic = document.getElementById('splIc');
+    if (ic) { try { ic.innerHTML = iconInner(seasonOf(undefined)); } catch (e) {} }
+  }
+  return { startOn: startOn, startOnSplash: startOnSplash, seasonOf: seasonOf, iconInner: iconInner, iconSvg: iconSvg };
+})();
+</script>
+
 <script>
 (function () { try { if (/^https?:/i.test(location.protocol) && location.pathname.indexOf('n_y_giftcard') !== -1) location.replace(location.href.replace('n_y_giftcard', 'giftcard')); } catch (e) {} })();
 (function () {
@@ -336,6 +493,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   var caps = (best && bestDist <= 31) ? best.caps : NEUTRAL;
   function startSplash() {
     sp.style.visibility = '';
+    try { if (window.GC_SEASON_FX) window.GC_SEASON_FX.startOnSplash(); } catch (e) {}
     var t0 = Date.now(), ci = 0, p = 0, done = false, loaded = false;
   cap.textContent = caps[0];
   var capT = setInterval(function () { if (!done) cap.textContent = caps[ci = (ci + 1) % caps.length]; }, 900);
@@ -4054,12 +4212,17 @@ window.showCardLoader = function () {
   if (!document.body) { setTimeout(window.showCardLoader, 60); return; }
   var ovl = document.createElement('div'); ovl.id = 'cardLoader';
   ovl.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:99999;background:rgba(10,10,16,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;transition:opacity .35s';
-  ovl.innerHTML = '<div style="width:54px;height:54px;border:4px solid rgba(255,255,255,.12);border-top-color:#c9a96a;border-radius:50%;animation:clSpin 1s linear infinite"></div>'
-    + '<div id="clTxt" style="color:#e8dcc4;font:italic 600 17px Georgia,serif;text-align:center;padding:0 26px;max-width:360px;line-height:1.45"></div>';
+  ovl.innerHTML = '<canvas id="clFx" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>'
+    + '<div style="position:relative;z-index:1;width:54px;height:54px">'
+    + '<div style="width:54px;height:54px;border:4px solid rgba(255,255,255,.12);border-top-color:#c9a96a;border-radius:50%;animation:clSpin 1s linear infinite"></div>'
+    + '<div id="clIcon" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"></div>'
+    + '</div>'
+    + '<div id="clTxt" style="position:relative;z-index:1;color:#e8dcc4;font:italic 600 17px Georgia,serif;text-align:center;padding:0 26px;max-width:360px;line-height:1.45"></div>';
   var st = document.createElement('style'); st.id = 'clStyle';
   st.textContent = '@keyframes clSpin{to{transform:rotate(360deg)}}';
   document.head.appendChild(st); document.body.appendChild(ovl);
   requestAnimationFrame(function(){ ovl.style.opacity = '1'; });
+  try { if (window.GC_SEASON_FX) { window.GC_SEASON_FX.startOn(document.getElementById('clFx'), undefined); var _ci = document.getElementById('clIcon'); if (_ci) _ci.innerHTML = window.GC_SEASON_FX.iconSvg(window.GC_SEASON_FX.seasonOf(undefined), 22, '#c9a96a'); } } catch (e) {}
   var G = ['Разогреваем конфетти…','Гладим золотую рыбку…','Подбираем самый честный шрифт…','Склеиваем конверт…','Разминаем лепестки…','Открываем окошко почты…','Полируем мишуру…','Переворачиваем открытку…'];
   var THEMES = {
     0:['Зажигаем гирлянды…','Подкладываем подарки под ёлку…','Ищем Деда Мороза…'],
@@ -4083,7 +4246,17 @@ window.showCardLoader = function () {
     e.textContent = window._clPhrases[window._clIdx];
   };
   window._clTimer = setInterval(window._clTick, 900);
-  window._clTheme = function (h) { if (THEMES[h]) window._clPhrases = G.concat(THEMES[h]); };
+  window._clTheme = function (h) {
+    if (THEMES[h]) window._clPhrases = G.concat(THEMES[h]);
+    try {
+      if (window.GC_SEASON_FX) {
+        var _cf = document.getElementById('clFx');
+        if (_cf) window.GC_SEASON_FX.startOn(_cf, h);
+        var _ci2 = document.getElementById('clIcon');
+        if (_ci2) _ci2.innerHTML = window.GC_SEASON_FX.iconSvg(window.GC_SEASON_FX.seasonOf(h), 22, '#c9a96a');
+      }
+    } catch (e) {}
+  };
   window._clKill = function () {
     if (window._clDead) return; window._clDead = true;
     clearInterval(window._clTimer); ovl.style.opacity = '0';
