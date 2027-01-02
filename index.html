@@ -1,4 +1,4 @@
-<!-- giftcard build v49 2027-01-02: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v50 2027-01-02: случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -4238,6 +4238,104 @@ if (sbTg) sbTg.addEventListener('click', function () {
 })();
 applySharedState();
 applyTokenState();
+
+  /* ===== giftcard v50: случайная сборка (удиви меня) ===== */
+  function applyRandomBuild() {
+    let sp = '';
+    try { const w = window.Telegram && window.Telegram.WebApp; sp = (w && w.initDataUnsafe && w.initDataUnsafe.start_param) || ''; } catch (e) {}
+    const up = (location.search.match(/[?&]tgWebAppStartParam=([^&]+)/) || [])[1];
+    if (up) sp += decodeURIComponent(up);
+    const all = (location.search || '') + (location.hash || '') + sp;
+    if (!/[?&]rnd=1/.test(all)) return;
+    if (/[?&](s|v|t)=/.test(location.search) || /#(s|v|t)=/.test(location.hash) || /[?&](s|v|t)=/.test(sp)) return;
+    function ri(n) { return Math.floor(Math.random() * n); }
+    function pick(arr) { return arr[ri(arr.length)]; }
+    const H = HT() || {};
+    const isMasc = (H.id === 'valentine' && state.greet === 'm');
+    const avail = ((isMasc ? (H.fxM || H.fx) : (H.fx || [])) || []).filter(function (k) { return FXKEYS.indexOf(k) >= 0; });
+    try { rebuildBgs(); } catch (e) {}
+    try { if (holidayBaseLen > 0) selectBg(ri(holidayBaseLen)); } catch (e) {}
+    /* эффекты: 1-3 из доступных празднику */
+    FXKEYS.forEach(function (k) { state.effects[k] = false; });
+    const pool = avail.slice();
+    const ne = Math.min(pool.length, 1 + ri(3));
+    for (let k = 0; k < ne; k++) { const i = ri(pool.length); state.effects[pool[i]] = true; pool.splice(i, 1); }
+    document.querySelectorAll('#effects button').forEach(function (b) {
+      b.classList.toggle('active', !!state.effects[b.getAttribute('data-e')]);
+    });
+    /* слайдеры активных эффектов: случайные значения в рабочих диапазонах */
+    const KEYS = { snow: ['snowN','snowV','snowA','snZ'], fireworks: ['fwN','fwZ','fwV'],
+      sparklers: ['spkN','spkS','spkV'], garland: ['garCount','garN','garV','garZ'],
+      hearts: ['htN','htS','htV'], petals: ['plN','plS','plV'], confetti: ['cfN','cfS','cfV'],
+      starsfx: ['stN','stS','stV'], leaves: ['lvN','lvS','lvV'], flowers: ['flN','flS','flV'], pulse: [] };
+    const k2f = {}; Object.keys(KEYS).forEach(function (fx) { (KEYS[fx] || []).forEach(function (k) { k2f[k] = fx; }); });
+    SLDS.forEach(function (sl) {
+      const el = document.getElementById(sl.id), lab = document.getElementById(sl.val);
+      if (!el) return;
+      const fx = k2f[sl.key];
+      if (!fx || !state.effects[fx]) return;
+      const mn = parseFloat(el.min), mx = parseFloat(el.max), st = Math.abs(parseFloat(el.step)) || 1;
+      const steps = Math.max(1, Math.round((mx - mn) / st));
+      const w = +(mn + st * ri(steps + 1) <= mx ? mn + st * ri(steps + 1) : mn).toFixed(2);
+      const wv = Math.min(mx, Math.max(mn, w));
+      state[sl.key] = wv; el.value = wv;
+      if (lab) lab.textContent = wv;
+    });
+    /* параметры гирлянды */
+    if (state.effects.garland) ['shape', 'col', 'side'].forEach(function (g) {
+      const wrap = document.getElementById('gar-' + g);
+      if (!wrap) return;
+      const bs = wrap.querySelectorAll('button');
+      if (bs.length) bs[ri(bs.length)].click();
+    });
+    /* расположение и выравнивание текста */
+    ['plc-bottom', 'plc-left', 'plc-right', 'plc-center'].forEach(function (id) { if (ri(4) === 0) { const b = document.getElementById(id); if (b) b.click(); } });
+    if (!document.querySelector('.optbtns .active#plc-bottom') && !document.querySelector('#plc-bottom.active') && !document.querySelector('#plc-left.active') && !document.querySelector('#plc-right.active') && !document.querySelector('#plc-center.active')) { const b = document.getElementById('plc-bottom'); if (b) b.click(); }
+    ['aln-left', 'aln-center', 'aln-right'].forEach(function (id) { if (ri(3) === 0) { const b = document.getElementById(id); if (b) b.click(); } });
+    const da = document.getElementById('txt-diag');
+    if (da && ((ri(100) < 35) !== state.diag)) da.click();
+    /* шрифты и кегли */
+    const fkeys = Object.keys(FONTS);
+    ['fontH', 'fontW', 'fontF'].forEach(function (k) { state[k] = pick(fkeys); });
+    try { buildBlockFonts(); } catch (e) {}
+    try { setPt(12 + 2 * ri(7)); setPtH(12 + 2 * ri(7)); setPtF(12 + 2 * ri(7)); } catch (e) {}
+    /* поздравление: случайная связка из колод, случайный стих/проза */
+    state.hi = -1; state.wi = -1; state.fi = -1; state.vi = -1;
+    state.custom = ''; state.customHeader = '';
+    state.mode = ri(2) ? 'verse' : 'prose';
+    const vb = document.getElementById('verse');
+    if (vb) { vb.textContent = state.mode === 'verse' ? 'В прозе' : 'В стихах'; vb.classList.toggle('active', state.mode === 'verse'); }
+    try { buildLayout(false); } catch (e) {}
+    /* обложка: вкл/выкл случайно; при вкл. случайные фон, стиль, эффект открытия, шрифты и кегли */
+    const ct = document.getElementById('coverToggle');
+    if (ri(100) < 50) {
+      if (!state.cover && ct) ct.click();
+      state.cover = true; state.coverT = 0; state.cs = 0;
+      if (ct) { ct.textContent = 'Выключить обложку'; ct.classList.add('active'); }
+      const cbg = document.getElementById('coverBgGrp'); if (cbg) cbg.style.display = '';
+      const jbtn = document.getElementById('jpg'); if (jbtn) jbtn.style.display = 'none';
+      try { selectCoverBg(ri(holidayBaseLen > 0 ? holidayBaseLen : BACKGROUNDS.length)); } catch (e) {}
+      state.cs = ri(COVSTYLES.length);
+      try { buildCoverStyle(); } catch (e) {}
+      state.oFx = pick(OFX)[0];
+      try { buildOpenFx(); } catch (e) {}
+      state.cfont = pick(fkeys);
+      state.cfontH = pick(fkeys);
+      state.cfontN = pick(fkeys);
+      try { buildCoverFont(); } catch (e) {}
+      state.covH = 8 + ri(29); state.covN = 8 + ri(21);
+      const l1 = document.getElementById('covHS-val'); if (l1) l1.textContent = state.covH + ' pt';
+      const l2 = document.getElementById('covNS-val'); if (l2) l2.textContent = state.covN + ' pt';
+      try { COVER_CACHE.clear(); } catch (e) {}
+    } else if (state.cover && ct) {
+      ct.click();
+    }
+    try { updateSliders(); } catch (e) {}
+    try { syncTextFields(); } catch (e) {}
+    try { drawLive(lastT || 0); } catch (e) {}
+  }
+  /* ===== конец v50 ===== */
+
 (function initHoliday() {
   let hasLink = /[?&](s|v)=/.test(location.search) || /#(s|v)=/.test(location.hash) || /tgWebAppStartParam=/.test(location.search);
   try { if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.start_param) hasLink = true; } catch (e) {}
@@ -4275,7 +4373,7 @@ applyTokenState();
       setInterval(function () { const nm = (HOLIDAYS[state.holiday] || {}).name || 'Праздник'; const lb = document.getElementById('hselLabel'); if (lb && lb.textContent !== nm) lb.textContent = nm; const items = hl.querySelectorAll('.hli'); for (let k = 0; k < items.length; k++) items[k].classList.toggle('on', +items[k].getAttribute('data-i') === state.holiday); }, 300);
     }
   }
-  if (hasLink) { setHoliday(state.holiday || 0); return; }
+  if (hasLink) { setHoliday(state.holiday || 0); applyRandomBuild(); return; }
   state.holiday = nextHoliday();
   DEFAULTS.holiday = state.holiday;
   setHoliday(state.holiday);
