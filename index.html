@@ -1,4 +1,4 @@
-<!-- giftcard build v51 2027-01-02: отступ сверху без двойной компенсации шапки Telegram (было top+20, минимум 40). Прежнее:  случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v52 2027-01-02: отступ сверху без двойной компенсации шапки Telegram (было top+20, минимум 40). Прежнее:  случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -4036,6 +4036,7 @@ function applyTokenState() {
     let sm = String(sp).match(/[?&]t=([A-Za-z0-9]+)/);
     if (!sm) sm = location.search.match(/[?&]t=([A-Za-z0-9]+)/) || location.hash.match(/#t=([A-Za-z0-9]+)/);
     if (sm) tok = sm[1];
+    else { const bare = String(sp).trim(); if (/^[0-9a-fA-F]{8,32}$/.test(bare)) tok = bare; }
   } catch (e) {}
   if (!tok || typeof SHARE_API !== 'string' || !SHARE_API || SHARE_API.indexOf('vash-proekt') !== -1) return;
   fetch(SHARE_API + (SHARE_API.indexOf('?') === -1 ? '?' : '&') + 't=' + encodeURIComponent(tok) + '&get=card')
@@ -4384,7 +4385,7 @@ applyTokenState();
     const wapp = window.Telegram && window.Telegram.WebApp;
     const sp0 = (wapp && wapp.initDataUnsafe && wapp.initDataUnsafe.start_param) ||
       decodeURIComponent((location.search.match(/[?&]tgWebAppStartParam=([^&]+)/) || [])[1] || '');
-    spView = /[?&](?:v|t)=/.test(sp0 || '');
+    spView = /[?&](?:v|t)=/.test(sp0 || '') || /^[0-9a-fA-F]{8,32}$/.test(String(sp0 || '').trim());
   } catch (e) {}
   const isView = spView || /[?&](?:v|t)=/.test(location.search) || /#v=/.test(location.hash);
   if (!isView) return;
