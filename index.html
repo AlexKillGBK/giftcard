@@ -1,4 +1,4 @@
-<!-- giftcard build v50 2027-01-02: случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v51 2027-01-02: отступ сверху без двойной компенсации шапки Telegram (было top+20, минимум 40). Прежнее:  случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -562,7 +562,7 @@ try {
       var top = 0;
       try { if (tgApp.contentSafeAreaInset && typeof tgApp.contentSafeAreaInset.top === 'number') top = tgApp.contentSafeAreaInset.top; } catch (e) {}
       try { if (!top && tgApp.viewportStableHeight && tgApp.viewport && tgApp.viewport.height) top = Math.max(0, tgApp.viewport.height - tgApp.viewportStableHeight); } catch (e) {}
-      try { top = Math.max(top + 20, 40); } catch (e) {}
+      try { top = Math.min(Math.max(top, 0), 160); } catch (e) {}
       try { document.documentElement.style.setProperty('--tg-top-inset', top + 'px'); } catch (e) {}
     }
     tgApplyTopInset();
@@ -4373,7 +4373,7 @@ applyTokenState();
       setInterval(function () { const nm = (HOLIDAYS[state.holiday] || {}).name || 'Праздник'; const lb = document.getElementById('hselLabel'); if (lb && lb.textContent !== nm) lb.textContent = nm; const items = hl.querySelectorAll('.hli'); for (let k = 0; k < items.length; k++) items[k].classList.toggle('on', +items[k].getAttribute('data-i') === state.holiday); }, 300);
     }
   }
-  if (hasLink) { setHoliday(state.holiday || 0); applyRandomBuild(); return; }
+  if (hasLink) { setHoliday(state.holiday || 0); try { applyRandomBuild(); } catch (e) {} return; }
   state.holiday = nextHoliday();
   DEFAULTS.holiday = state.holiday;
   setHoliday(state.holiday);
