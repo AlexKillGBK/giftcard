@@ -209,6 +209,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   .shbtn { display: flex; align-items: center; gap: 8px; justify-content: center; padding: 12px 8px; border-radius: 10px; font-size: 14px; font-family: inherit; cursor: pointer; border: none; color: #fff; }
   .shbtn svg { flex: 0 0 auto; }
   .shbtn:active { transform: scale(.97); }
+  #sCp { grid-column: 1 / -1; }
   #sTg { background: #2aabee; } #sWa { background: #25d366; color: #083318; } #sVk { background: #0077ff; } #sMax { background: linear-gradient(135deg,#2f7bf7 0%,#9b3ff2 100%); }
     .shbot:active { transform: scale(.98); }
 
@@ -463,6 +464,26 @@ window.GC_SEASON_FX = (function () {
   };
   var mon = new Date().getMonth();
   var season = (mon === 11 || mon <= 1) ? 'winter' : (mon <= 4) ? 'spring' : (mon <= 7) ? 'summer' : 'autumn';
+  var SPL_PAL = {
+    winter: { m: 'rgba(110,193,255,', c: '#6ec1ff', l1: '#cfeaff', l2: '#9fd4ff' },
+    spring: { m: 'rgba(242,167,195,', c: '#f2a7c3', l1: '#ffe3ef', l2: '#ffc3dd' },
+    summer: { m: 'rgba(247,201,72,',  c: '#f7c948', l1: '#ffe9a8', l2: '#ffe08a' },
+    autumn: { m: 'rgba(240,160,90,',  c: '#f0a05a', l1: '#ffd9b0', l2: '#ffc089' }
+  };
+  (function () {
+    var P = SPL_PAL[season] || SPL_PAL.summer;
+    var st = document.getElementById('splashCSS');
+    if (st) {
+      var t = st.textContent;
+      t = t.replace(/rgba\(247,201,72,/g, P.m);
+      t = t.replace(/#f7c948/gi, P.c);
+      t = t.replace(/#ffe08a/gi, P.l2);
+      t = t.replace(/#ffe9a8/gi, P.l1);
+      st.textContent = t;
+    }
+    var icSvg = document.getElementById('splIc');
+    if (icSvg) icSvg.setAttribute('stroke', P.c);
+  })();
   var icEl = document.getElementById('splIc');
   if (icEl) icEl.innerHTML = ICONS[season];
   var NEUTRAL = ['Разогреваем конфетти…', 'Просыпаем краски…', 'Заряжаем фейерверки добром…', 'Подбираем шрифты наощупь…', 'Гладим ленты гирлянд…', 'Настраиваем снежинки на ветер…', 'Считаем дни до праздника…'];
@@ -510,7 +531,7 @@ window.GC_SEASON_FX = (function () {
     if (done) return;
     var el = (Date.now() - t0) / 1000;
     var target = loaded && allImgs() ? 100 : Math.min(88, Math.max(3, 88 * (splTotal ? splDone / splTotal : 1)));
-    p = Math.min(target, 100 * (1 - Math.exp(-el / 1.1)));
+    p = Math.min(target, 100 * (1 - Math.exp(-el / 0.9)));
     if (fill) fill.style.width = p.toFixed(1) + '%';
     requestAnimationFrame(frame);
   }
@@ -526,17 +547,13 @@ window.GC_SEASON_FX = (function () {
       setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 600);
     }, 350);
   }
-  function tryFinish() { if (loaded && allImgs() && Date.now() - t0 > 900) finish(); }
+  function tryFinish() { if (loaded && allImgs() && Date.now() - t0 > 1300) finish(); }
   if (document.readyState === 'complete') loaded = true;
   else window.addEventListener('load', function () { loaded = true; }, { once: true });
   var poll = setInterval(function () { tryFinish(); if (done) clearInterval(poll); }, 120);
   setTimeout(function () { finish(); clearInterval(poll); }, 20000);
   }
-  gcAllCached(function (all) {
-    if (all) {
-      if (sp.parentNode) sp.parentNode.removeChild(sp);
-      return;
-    }
+  gcAllCached(function () {
     startSplash();
     warmAll();
   });
@@ -691,8 +708,8 @@ window.GC_SEASON_FX = (function () {
 <div class="optgrp" id="installGrp">
 <div class="optname">Установка</div>
 <div class="optbtns" style="flex-wrap:wrap;gap:8px">
-<button type="button" class="b-main" id="pwaInstall" style="display:none">Установить приложение</button>
-<button type="button" class="b-main" id="pwaHint">Добавить на главный экран</button>
+<button type="button" class="b-main" id="pwaInstall" style="display:none">Установить</button>
+<button type="button" class="b-main" id="pwaHint">На главный экран</button>
 </div>
 <div id="pwaHintText" style="display:none;margin-top:8px;color:#9aa4bd;font-size:13px;line-height:1.45"></div>
 </div>
@@ -4398,7 +4415,7 @@ function requestCardLink(done, opts) {
     const nm = (state.name || '').trim();
     const text = nm ? 'Открытка для ' + nm + '!' : 'Вам отправили открытку!';
     const link = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
-    done({ id: res.id, url: url, text: text, tg: link });
+    done({ id: res.id, url: url, text: text, tg: link, sent: res.sent });
   }).catch(function () { done(null); });
 }
 
