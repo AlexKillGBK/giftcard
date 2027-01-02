@@ -1,5 +1,5 @@
-<!-- giftcard build v59 2027-01-02: развилка отправки — в мини-аппе (открыт кнопкой бота, без start_param) открытка уходит sendData-ом и бот отвечает красивым сообщением в чате; на обычном сайте и в просмотре (start_param) кнопка открывает нативный список чатов t.me/share/url с короткой ссылкой ?id=НОМЕР-СЕКРЕТ. -->
-<!-- единый формат ссылки ?id=НОМЕР-СЕКРЕТ — номер и секрет выдаёт бот из SQL, настройки каждой открытки он же и хранит; чтение открытым GET ?get=state&n=, запись POST state; старые форматы ?v=/ссылок-токенов убраны. Прежнее: нижняя строка в спойлере «Текст открытки»; свои цвета доезжают по ссылке (7 цветовых настроек + цветы и пульс в перечне эффектов), компактный формат честно уходит в полный при нестандартных эффектах, новый цвет нижней строки cfinCol, цветные динамические дорожки у слайдеров палитры. Прежнее: отступ сверху без двойной компенсации шапки Telegram (было top+20, минимум 40). Прежнее:  случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v60 2027-01-02: развилка отправки — в мини-аппе (без start_param) кнопка «Поделиться» шлёт POST с send:1 и init_data; бот проверяет подпись initData, сам сохраняет открытку и отправляет красивое сообщение в чат отправителя (sendData из мини-аппа не работает из всех точек входа — заменён прямой отправкой). На обычном сайте и в просмотре (start_param) кнопка открывает нативный список чатов t.me/share/url с короткой ссылкой ?id=НОМЕР-СЕКРЕТ. Ручное движение ползунка насыщенности перекрашивает дорожки (syncUI в обработчике input). -->
+<!-- v59 replaced v57 --> единый формат ссылки ?id=НОМЕР-СЕКРЕТ — номер и секрет выдаёт бот из SQL, настройки каждой открытки он же и хранит; чтение открытым GET ?get=state&n=, запись POST state; старые форматы ?v=/ссылок-токенов убраны. Прежнее: нижняя строка в спойлере «Текст открытки»; свои цвета доезжают по ссылке (7 цветовых настроек + цветы и пульс в перечне эффектов), компактный формат честно уходит в полный при нестандартных эффектах, новый цвет нижней строки cfinCol, цветные динамические дорожки у слайдеров палитры. Прежнее: отступ сверху без двойной компенсации шапки Telegram (было top+20, минимум 40). Прежнее:  случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -4044,15 +4044,11 @@ function gcSendToBot(ctx) {
   if (typeof statusEl !== 'undefined' && statusEl) statusEl.textContent = 'Получаю номер открытки...';
   requestCardLink(function (ls) {
     if (!ls) { if (typeof statusEl !== 'undefined' && statusEl) statusEl.textContent = 'Сервер бота не ответил — проверьте, что бот запущен, и попробуйте ещё раз'; return; }
-    if (typeof statusEl !== 'undefined' && statusEl) statusEl.textContent = 'Передаю открытку боту...';
-    try {
-      ctx.tg.sendData(JSON.stringify({ type: 'share', id: ls.id, to: (typeof state !== 'undefined' && state.name || '').trim() }));
-    } catch (e) {
-      if (ctx.tg.openTelegramLink) ctx.tg.openTelegramLink(ls.tg); else window.open(ls.tg, '_blank');
-      return;
-    }
-    showDone('Готово — бот отправил открытку в чат красивым сообщением', false);
-  });
+    if (ls.sent) { showDone('Готово — открытка в вашем чате, перешлите её адресату', false); return; }
+    if (typeof statusEl !== 'undefined' && statusEl) statusEl.textContent = 'Открываю список чатов — выберите, кому отправить';
+    if (ctx.tg.openTelegramLink) ctx.tg.openTelegramLink(ls.tg); else window.open(ls.tg, '_blank');
+    showDone('Открытка сохранена — отправьте ссылку из списка чатов', false);
+  }, { send: true });
 }
 function applyIdState() {
   if (document.getElementById('exBar')) return;
@@ -4110,7 +4106,7 @@ function sharePick() {
   if (pick.cover !== undefined) { pick.coverT = pick.cover ? 0 : 1; pick.cs = pick.cover ? 0 : 1; }
   return pick;
 }
-function requestCardLink(done) {
+function requestCardLink(done, opts) {
   const pick = sharePick();
   window.__sharePick = pick;
   if (!/^https?:/i.test(location.href)) { done(null); return; }
@@ -4119,7 +4115,8 @@ function requestCardLink(done) {
   const body = {
     state: JSON.stringify(pick),
     to: (state.name || '').trim(), name: (state.name || '').trim(),
-    initData: (tg && tg.initData) || '',
+    init_data: (tg && tg.initData) || '',
+    send: (opts && opts.send) ? 1 : 0,
     chat_id: (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || ''
   };
   const post = function (api) {
@@ -4133,7 +4130,7 @@ function requestCardLink(done) {
       let d = null;
       try { d = JSON.parse(txt); } catch (e) {}
       if (!r.ok || !d || d.ok !== true || !(d.id || (d.num !== undefined && d.sec))) throw new Error('HTTP ' + r.status);
-      return { id: d.id || (d.num + '-' + d.sec) };
+      return { id: d.id || (d.num + '-' + d.sec), sent: !!d.sent };
     });
   }).then(function (res) {
     const url = (location.href.split('#')[0].split('?')[0]) + '?id=' + res.id;
@@ -4527,7 +4524,7 @@ document.getElementById('cardSite').addEventListener('click', function () {
   panel.addEventListener('click', function (e) { e.stopPropagation(); });
   document.addEventListener('click', function (e) { if (panel.style.display !== 'none' && !panel.contains(e.target) && !(e.target.closest && e.target.closest('.cswatch'))) { panel.style.display = 'none'; cur = null; } });
   done.addEventListener('click', function () { panel.style.display = 'none'; });
-  [hIn, sIn, vIn].forEach(function (r) { r.addEventListener('input', function () { hsv = { h: +hIn.value, s: +sIn.value, v: +vIn.value }; const c = hsvToHex(hsv.h, hsv.s, hsv.v); big.style.background = c; hexIn.value = c.toUpperCase(); push(c); }); });
+  [hIn, sIn, vIn].forEach(function (r) { r.addEventListener('input', function () { hsv = { h: +hIn.value, s: +sIn.value, v: +vIn.value }; const c = hsvToHex(hsv.h, hsv.s, hsv.v); big.style.background = c; hexIn.value = c.toUpperCase(); push(c); syncUI(); }); });
   hexIn.addEventListener('change', function () { const hv = hexToHsv(hexIn.value.trim()); if (hv) { hsv = hv; syncUI(); push(hsvToHex(hv.h, hv.s, hv.v)); } });
   const PRESETS = ['#ffffff','#141821','#f7c948','#e5735f','#e05c7e','#c86dd7','#8f7ae5','#5b8def','#4fb6d9','#6cc24a','#f0a35e','#d94f4f'];
   pres.innerHTML = PRESETS.map(function (c) { return '<div data-c="' + c + '" style="height:30px;border-radius:8px;cursor:pointer;border:1px solid rgba(255,255,255,.25);background:' + c + '"></div>'; }).join('');
