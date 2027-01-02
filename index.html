@@ -1,4 +1,4 @@
-<!-- giftcard build v52 2027-01-02: отступ сверху без двойной компенсации шапки Telegram (было top+20, минимум 40). Прежнее:  случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
+<!-- giftcard build v56 2027-01-02: нижняя строка в спойлере «Текст открытки»; свои цвета доезжают по ссылке (7 цветовых настроек + цветы и пульс в перечне эффектов), компактный формат честно уходит в полный при нестандартных эффектах, новый цвет нижней строки cfinCol, цветные динамические дорожки у слайдеров палитры. Прежнее: отступ сверху без двойной компенсации шапки Telegram (было top+20, минимум 40). Прежнее:  случайная сборка по ?rnd=1 (фон, поздравление, шрифты, эффекты, обложка; не трогаем цвет текста и дату). Прежнее: дата привязана к краям картинки (левый/центр/правый низ), не к подписи 2027-01-01: живой режим эффектов без зацикливания (цветки перелетают на новые позиции), настройки размера и скорости для всех эффектов -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -125,6 +125,9 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
   .sld { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; color: #cfd4dd; font-size: 13px; }
   .sld span { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sld input[type=range] { flex: 1 1 auto; min-width: 0; accent-color: var(--acc); height: 18px; }
+  #palH,#palS,#palV { -webkit-appearance: none; appearance: none; height: 14px; border-radius: 7px; outline: none; }
+  #palH::-webkit-slider-thumb,#palS::-webkit-slider-thumb,#palV::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid rgba(0,0,0,.45); box-shadow: 0 1px 3px rgba(0,0,0,.4); cursor: pointer; }
+  #palH::-moz-range-thumb,#palS::-moz-range-thumb,#palV::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid rgba(0,0,0,.45); cursor: pointer; }
   input[type=checkbox]{accent-color:var(--acc)}
   .sld b { display: none; }
 .bgstrip { display: flex; gap: 8px; overflow-x: auto; padding: 2px; scroll-snap-type: x proximity; }
@@ -406,7 +409,7 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
     <div id="textFields" style="display:none;margin-top:10px">
       <label>Заголовок<input id="cheader" placeholder="Например: Волшебства в Новом году, {n}!" maxlength="120"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="cheadColChk"> Свой цвет</label><input type="color" id="cheadColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="cheadColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div>
       <label>Основной текст<textarea id="custom" placeholder="Напишите своё поздравление — оно перекроет автогенерацию"></textarea></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="cwishColChk"> Свой цвет</label><input type="color" id="cwishColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="cwishColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div>
-      <label>Подпись<input id="from" placeholder="Ваше имя" maxlength="40"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="cfromColChk"> Свой цвет</label><input type="color" id="cfromColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="cfromColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><div class="optname" style="margin-top:10px">Цвет текста</div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolAutoChk" checked> Авто</label></div>
+      <label>Подпись<input id="from" placeholder="Ваше имя" maxlength="40"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="cfromColChk"> Свой цвет</label><input type="color" id="cfromColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="cfromColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><label>Нижняя строка<input id="fin" placeholder="Вариант из набора" maxlength="60"></label><div class="colrow" style="display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="cfinColChk"> Свой цвет</label><input type="color" id="cfinColVal" value="#ffffff" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px"><button type="button" class="cswatch" data-for="cfinColVal" aria-label="Выбрать цвет" style="width:38px;height:30px;border-radius:6px;background:#ffffff;border:1.5px solid rgba(var(--accRGB),.55);cursor:pointer"></button></div><div class="optname" style="margin-top:10px">Цвет текста</div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolInvChk"> Инверсия</label><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="tcolAutoChk" checked> Авто</label></div>
     </div>
   </div>
   <div class="row modes">
@@ -418,8 +421,9 @@ body.masc .gbtns button{border-radius:8px}body.masc h1{letter-spacing:1.5px}body
     
     <div class="optgrp"><div class="optname">Размер заголовка</div><div class="optbtns ptrow"><button type="button" id="pth-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pth-val" class="ptval">18 pt</span><button type="button" id="pth-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="optname">Шрифт заголовка</div><div class="optbtns" id="fontHR"></div><div class="optname">Размер текста</div><div class="optbtns ptrow"><button type="button" id="pt-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pt-val" class="ptval">18 pt</span><button type="button" id="pt-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<div class="optname">Шрифт текста</div><div class="optbtns" id="fontWR"></div><div class="optname">Размер подписи</div><div class="optbtns ptrow"><button type="button" id="ptf-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="ptf-val" class="ptval">18 pt</span><button type="button" id="ptf-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="optname">Шрифт текста</div><div class="optbtns" id="fontWR"></div><div class="optname">Размер нижней строки</div><div class="optbtns ptrow"><button type="button" id="ptfin-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="ptfin-val" class="ptval">18 pt</span><button type="button" id="ptfin-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="optname">Шрифт нижней строки</div><div class="optbtns" id="fontFinR"></div><div class="optname">Размер подписи</div><div class="optbtns ptrow"><button type="button" id="ptf-dn" class="icn" aria-label="Уменьшить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="ptf-val" class="ptval">18 pt</span><button type="button" id="ptf-up" class="icn" aria-label="Увеличить размер"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="optname">Шрифт подписи</div><div class="optbtns" id="fontFR"></div>
+
 <div class="optname" style="margin-top:10px"><label style="display:flex;align-items:center;gap:7px;flex-direction:row;font:13px/1.2 'PT Sans',Arial,sans-serif;color:#cfd4dd;cursor:pointer"><input type="checkbox" id="dtOnChk"> Указать дату</label></div>
 <div id="dtFields" style="display:none">
 <div class="optname" style="margin-top:6px">Дата</div><div class="dtrow dtwheel-row"><div class="dtwheel" id="dtwD"><div class="dtlbl">День</div><div class="dtw-body" id="dtbD"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="dtwheel" id="dtwM"><div class="dtlbl">Месяц</div><div class="dtw-body" id="dtbM"><div class="dtw-cursor" aria-hidden="true"></div></div></div><div class="dtwheel" id="dtwY"><div class="dtlbl">Год</div><div class="dtw-body" id="dtbY"><div class="dtw-cursor" aria-hidden="true"></div></div></div></div><div class="optname">Формат</div><div class="optbtns" id="dtFmt"></div>
@@ -619,10 +623,10 @@ const FONTS = {
   bad: '"Bad Script", "Marck Script", "Segoe Script", cursive',
   modern: '"PT Sans", Arial, sans-serif'
 };
-function sizesFor(pt, ptH, ptW, ptF) {
+function sizesFor(pt, ptH, ptW, ptF, ptFin) {
   const c = function (v, d) { return Math.min(24, Math.max(12, (v || d) | 0)); };
-  const h = c(ptH, pt), w = c(ptW, pt), f = c(ptF, pt);
-  return { h: Math.round(h * 2.5), w: Math.round(w * 1.5), f: Math.round(f * 1.125), lh: Math.round(w * 2.15), gh: Math.round(h * 2.75) };
+  const h = c(ptH, pt), w = c(ptW, pt), f = c(ptF, pt), fin = c(ptFin, f);
+  return { h: Math.round(h * 2.5), w: Math.round(w * 1.5), f: Math.round(f * 1.125), fin: Math.round(fin * 1.125), lh: Math.round(w * 2.15), gh: Math.round(h * 2.75) };
 }
 function h32(n) {
   n = (n ^ 61) ^ (n >>> 16); n = (n + (n << 3)) | 0; n = n ^ (n >>> 4);
@@ -688,7 +692,7 @@ function buildCovHeads() {
     host.appendChild(b);
   });
 }
-const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, snZ: 1, fwN: 14, fwZ: 1, fwV: 1, spkN: 4, spkS: 1, spkV: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garZ: 1, garCount: 3, htN: 34, htS: 1, htV: 1, peN: 30, peS: 1, peV: 1, cfN: 44, cfS: 1, cfV: 1, stN: 26, stS: 1, stV: 1, lvN: 24, lvS: 1, lvV: 1, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic', fontH: '', fontW: '', fontF: '', cfontH: '', cfontN: '', dtOn: false, dtF: 'dot', dtP: 'right', dtD: '', dtS: 14, dtCol: '', fontDt: '' };
+const state = { name: '', from: '', custom: '', customHeader: '', ptH: 18, ptW: 18, ptF: 18, covHeader: '', covName: true, covYear: true, covHeadAuto: true, covH: 18, covN: 14, tcm: 'auto', tci: false, covTcm: 'auto', covTci: false, cheadCol: '', cwishCol: '', cfromCol: '', cfinCol: '', fin: '', ptFin: '', fontFin: '', covHCol: '', covNCol: '', covYCol: '', cframe: true, greet: 'f', holiday: 0, effects: { snow: true, fireworks: false, sparklers: false, garland: false, hearts: false, petals: false, confetti: false, starsfx: false, leaves: false, flowers: false, pulse: false }, bg: 0, hi: -1, wi: -1, fi: -1, vi: -1, pt: 18, font: 'classic', place: 'bottom', align: 'left', diag: false, mode: 'prose', snowN: 130, snowV: 1, snowA: 0, snZ: 1, fwN: 14, fwZ: 1, fwV: 1, spkN: 4, spkS: 1, spkV: 1, flN: 5, flS: 10, flV: 1, plN: 7, plS: 14, plV: 1, garN: 10, garV: 1, garZ: 1, garCount: 3, htN: 34, htS: 1, htV: 1, peN: 30, peS: 1, peV: 1, cfN: 44, cfS: 1, cfV: 1, stN: 26, stS: 1, stV: 1, lvN: 24, lvS: 1, lvV: 1, garShape: 'round', garCol: 'multi', garSide: 'both', port: false, cover: false, coverT: 1, coverBg: 0, cs: 1, cst: 0, oFx: 'sparks', cfont: 'classic', fontH: '', fontW: '', fontF: '', cfontH: '', cfontN: '', dtOn: false, dtF: 'dot', dtP: 'right', dtD: '', dtS: 14, dtCol: '', fontDt: '' };
 const DEFAULTS = JSON.parse(JSON.stringify(state));
 const decks = {};
 function makeDeck(n) {
@@ -1135,7 +1139,7 @@ function setHoliday(h) {
   try { buildStrip(); } catch (e) {}
   try { buildCoverBg(); } catch (e) {}
   state.hi = state.wi = state.fi = state.vi = -1;
-  state.custom = ''; state.customHeader = '';
+  state.custom = ''; state.customHeader = ''; state.fin = ''; state.ptFin = ''; state.fontFin = '';
   Object.keys(decks).forEach(function (k) { delete decks[k]; });
   try { L = buildLayout(false); } catch (e) {}
   try { syncTextFields(); } catch (e) {}
@@ -1146,7 +1150,7 @@ function setHoliday(h) {
 }
 
 let fxF = null; function swapFx(toM) { if (toM) { fxF = JSON.parse(JSON.stringify(state.effects)); ['hearts', 'petals', 'flowers'].forEach(function (k) { state.effects[k] = false; }); } else if (fxF) { Object.keys(fxF).forEach(function (k) { state.effects[k] = fxF[k]; }); fxF = null; } }
-(function(){ const f=document.getElementById('gr-f'), m=document.getElementById('gr-m'); if(!f||!m) return; function ap(g){ if(state.greet===g) return; state.greet=g; f.classList.toggle('on',g==='f'); m.classList.toggle('on',g==='m'); swapFx(g==='m'); const kc=state.custom, kch=state.customHeader; setHoliday(state.holiday); state.custom=kc; state.customHeader=kch; try { syncTextFields(); } catch(e){} try { L = buildLayout(false); } catch(e){} } f.addEventListener('click', function(){ ap('f'); }); m.addEventListener('click', function(){ ap('m'); }); })();
+(function(){ const f=document.getElementById('gr-f'), m=document.getElementById('gr-m'); if(!f||!m) return; function ap(g){ if(state.greet===g) return; state.greet=g; f.classList.toggle('on',g==='f'); m.classList.toggle('on',g==='m'); swapFx(g==='m'); const kc=state.custom, kch=state.customHeader, kf=state.fin, kpf=state.ptFin, kff=state.fontFin; setHoliday(state.holiday); state.custom=kc; state.customHeader=kch; state.fin=kf; state.ptFin=kpf; state.fontFin=kff; try { syncTextFields(); } catch(e){} try { L = buildLayout(false); } catch(e){} } f.addEventListener('click', function(){ ap('f'); }); m.addEventListener('click', function(){ ap('m'); }); })();
 function hexA(h, a) { const n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
 function scBlur(x, b) { try { x.filter = 'blur(' + b + 'px)'; } catch (e) {} }
 function scNoBlur(x) { try { x.filter = 'none'; } catch (e) {} }
@@ -1365,13 +1369,13 @@ function buildLayout(keep) {
   const L = {
     header: (state.customHeader || '').trim() ? state.customHeader.trim().split('{n}').join(name) : TT.h[state.hi].split('{n}').join(name),
     wish: corpus()[state.mode === 'verse' ? state.vi : state.wi].split('{n}').join(name),
-    fin: TT.f[state.fi],
+    fin: (state.fin || '').trim() || TT.f[state.fi],
     from: state.from.trim()
   };
   if (state.custom.trim()) L.wish = state.custom.trim();
   return L;
 }
-function opts() { return { pt: state.pt, ptH: state.ptH, ptW: state.ptW, ptF: state.ptF, font: state.font, fontH: state.fontH, fontW: state.fontW, fontF: state.fontF, place: state.place, align: state.align, diag: state.diag, cover: state.cover, coverT: state.coverT, dtOn: state.dtOn, dtF: state.dtF, dtP: state.dtP, dtD: state.dtD, dtS: state.dtS, dtCol: state.dtCol, fontDt: state.fontDt, cz: 1, ccx: GIF_W * 1.5 }; }
+function opts() { return { pt: state.pt, ptH: state.ptH, ptW: state.ptW, ptF: state.ptF, font: state.font, fontH: state.fontH, fontW: state.fontW, fontF: state.fontF, fin: state.fin, ptFin: state.ptFin, fontFin: state.fontFin, place: state.place, align: state.align, diag: state.diag, cover: state.cover, coverT: state.coverT, dtOn: state.dtOn, dtF: state.dtF, dtP: state.dtP, dtD: state.dtD, dtS: state.dtS, dtCol: state.dtCol, fontDt: state.fontDt, cz: 1, ccx: GIF_W * 1.5 }; }
 function wrapLines(ctx, text, maxW, font) {
   ctx.font = font;
   const out = [];
@@ -1400,12 +1404,12 @@ const SCRIM_OK = (function () { try { return typeof document.createElement('canv
 const scrimA = document.createElement('canvas'), scrimB = document.createElement('canvas');
 const scrimMask = { key: '', c: null };
 function buildScrimMask(W, H, L, o) {
-  const key = [W, H, o.font, o.fontH, o.fontW, o.fontF, o.pt, o.place, o.align, o.diag || false, o.dtOn || false, o.dtF || '', o.dtP || '', o.dtD || '', o.dtS || 14, o.fontDt || '', L.header, L.wish, L.fin, L.from].join('|');
+  const key = [W, H, o.font, o.fontH, o.fontW, o.fontF, o.pt, o.place, o.align, o.diag || false, o.dtOn || false, o.dtF || '', o.dtP || '', o.dtD || '', o.dtS || 14, o.fontDt || '', o.ptFin || '', o.fontFin || '', L.header, L.wish, L.fin, L.from].join('|');
   if (scrimMask.key === key && scrimMask.c) return scrimMask.c;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const m = c.getContext('2d');
   const T = layoutTexts(m, L, o);
-  const S = T.S, ff = T.ff, ffH = T.ffH || ff, ffW = T.ffW || ff, ffF = T.ffF || ff, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
+  const S = T.S, ff = T.ff, ffH = T.ffH || ff, ffW = T.ffW || ff, ffF = T.ffF || ff, ffFin = FONTS[o.fontFin] || ffF, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
   m.textAlign = 'left'; m.textBaseline = 'alphabetic';
   m.fillStyle = '#fff'; m.strokeStyle = '#fff'; m.lineJoin = 'round'; m.lineCap = 'round';
   m.shadowColor = '#fff'; m.shadowBlur = 16;
@@ -1415,7 +1419,7 @@ function buildScrimMask(W, H, L, o) {
   const hFontM = 'bold ' + S.h + 'px ' + ffH;
   for (let hi = 0; hi < T.hLines.length; hi++) put(T.hLines[hi], hFontM, 9, lineX(T.hLines[hi], hFontM), yTop + S.h + hi * T.hlh);
   for (let i = 0; i < T.wLines.length; i++) put(T.wLines[i], S.w + 'px ' + ffW, 7, lineX(T.wLines[i], S.w + 'px ' + ffW), yTop + S.gh + 12 + T.hEx + S.w + i * T.lh);
-  put(L.fin, 'bold ' + S.f + 'px ' + ffF, 9, lineX(L.fin, 'bold ' + S.f + 'px ' + ffF), fy);
+  put(L.fin, 'bold ' + S.fin + 'px ' + ffFin, 9, lineX(L.fin, 'bold ' + S.fin + 'px ' + ffFin), fy);
   if (L.from) put('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF, 6, lineX('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF), fy + T.sigH - 2);
   if (T.date) put(T.date.txt, T.date.font, 5, T.date.x, T.date.y);
   scrimMask.key = key; scrimMask.c = c; return c;
@@ -1848,11 +1852,12 @@ function fmtDate(v, f) {
 }
 function layoutTexts(ctx, L, o) {
   const W = GIF_W, H = GIF_H;
-  const S = sizesFor(o.pt, o.ptH, o.ptW, o.ptF);
+  const S = sizesFor(o.pt, o.ptH, o.ptW, o.ptF, o.ptFin);
   const ff = FONTS[o.font];
   const ffH = FONTS[o.fontH] || ff || FONTS.classic;
   const ffW = FONTS[o.fontW] || ff || FONTS.classic;
   const ffF = FONTS[o.fontF] || ff || FONTS.classic;
+  const ffFin = FONTS[o.fontFin] || ffF;
   ctx.save();
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   let x0, x1;
@@ -1875,7 +1880,7 @@ function layoutTexts(ctx, L, o) {
   const ffDt = FONTS[o.fontDt] || ffF;
   const dtPos = (o.dtP === 'left' || o.dtP === 'right') ? o.dtP : 'center';
   const dtExtra = dTxt ? dSz + 8 : 0;
-  const fixedH = S.gh + 12 + hLines.length * hlh + 10 + S.f + sigH + dtExtra;
+  const fixedH = S.gh + 12 + hLines.length * hlh + 10 + S.fin + sigH + dtExtra;
   let wSize = S.w;
   const wMin = Math.max(14, Math.round(S.w * 0.55));
   let wLines = wrapLines(ctx, L.wish, regionW, wSize + 'px ' + ffW);
@@ -1901,8 +1906,8 @@ function layoutTexts(ctx, L, o) {
   }
   for (let hi = 0; hi < hLines.length; hi++) bx(hLines[hi], 'bold ' + S.h + 'px ' + ffH, yTop + S.h + hi * hlh);
   for (let i = 0; i < wLines.length; i++) bx(wLines[i], wFont, yTop + S.gh + 12 + hEx + S.w + i * lh);
-  let fy = yTop + S.gh + 12 + hEx + wLines.length * lh + 10 + S.f;
-  bx(L.fin, 'bold ' + S.f + 'px ' + ffF, fy);
+  let fy = yTop + S.gh + 12 + hEx + wLines.length * lh + 10 + S.fin;
+  bx(L.fin, 'bold ' + S.fin + 'px ' + ffFin, fy);
   if (L.from) bx('\u2014 ' + L.from, 'italic ' + S.f + 'px ' + ffF, fy + sigH - 2);
   let dPos = null;
   if (dTxt) {
@@ -1928,7 +1933,7 @@ function drawTexts(ctx, L, o) {
       else setTextColors(TXT_TONE, TXT_SHTONE || ACC_HEX, state.tcm === 'dark', null);
     }
   } catch (e) {}
-  const S = T.S, ff = T.ff, ffH = T.ffH || ff, ffW = T.ffW || ff, ffF = T.ffF || ff, lh = T.lh, sigH = T.sigH, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
+  const S = T.S, ff = T.ff, ffH = T.ffH || ff, ffW = T.ffW || ff, ffF = T.ffF || ff, ffFin = FONTS[o.fontFin] || ffF, lh = T.lh, sigH = T.sigH, yTop = T.yTop, fy = T.fy, lineX = T.lineX;
   ctx.save();
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const dtT = diagT(o, T.box);
@@ -1938,8 +1943,8 @@ function drawTexts(ctx, L, o) {
   for (let i = 0; i < T.hLines.length; i++) ctx.fillText(T.hLines[i], lineX(T.hLines[i], hFontD), yTop + S.h + i * T.hlh);
   ctx.font = S.w + 'px ' + ffW; ctx.fillStyle = state.cwishCol || TXT_W;
   for (let i = 0; i < T.wLines.length; i++) ctx.fillText(T.wLines[i], lineX(T.wLines[i], S.w + 'px ' + ffW), yTop + S.gh + 12 + T.hEx + S.w + i * lh);
-  ctx.font = 'bold ' + S.f + 'px ' + ffF; ctx.fillStyle = TXT_H;
-  ctx.fillText(L.fin, lineX(L.fin, 'bold ' + S.f + 'px ' + ffF), fy);
+  ctx.font = 'bold ' + S.fin + 'px ' + ffFin; ctx.fillStyle = state.cfinCol || TXT_H;
+  ctx.fillText(L.fin, lineX(L.fin, 'bold ' + S.fin + 'px ' + ffFin), fy);
   if (L.from) {
     const sig = '\u2014 ' + L.from;
     ctx.font = 'italic ' + S.f + 'px ' + ffF; ctx.fillStyle = state.cfromCol || TXT_S;
@@ -2869,6 +2874,7 @@ function bindAllCcols() {
   bindCcol('cheadColChk', 'cheadColVal', 'cheadCol');
   bindCcol('cwishColChk', 'cwishColVal', 'cwishCol');
   bindCcol('cfromColChk', 'cfromColVal', 'cfromCol');
+  bindCcol('cfinColChk', 'cfinColVal', 'cfinCol');
   bindCcol('covHColChk', 'covHColVal', 'covHCol');
   bindCcol('covNColChk', 'covNColVal', 'covNCol');
   bindCcol('covYColChk', 'covYColVal', 'covYCol');
@@ -2914,7 +2920,7 @@ function buildBlockFonts() {
     ['neucha','Небрежный',"'Neucha','Comic Sans MS',cursive",'16px'],
     ['bad','Изящный',"'Bad Script','Marck Script',cursive",'17px'],
     ['modern','Современный',"'PT Sans',Arial,sans-serif",'']];
-  [['fontHR','fontH'],['fontWR','fontW'],['fontFR','fontF'],['fontDT','fontDt'],['covFontHR','cfontH'],['covFontNR','cfontN']].forEach(function (p) {
+  [['fontHR','fontH'],['fontWR','fontW'],['fontFR','fontF'],['fontFinR','fontFin'],['fontDT','fontDt'],['covFontHR','cfontH'],['covFontNR','cfontN']].forEach(function (p) {
     const host = document.getElementById(p[0]); if (!host) return;
     host.innerHTML = '';
     LIST.forEach(function (q) {
@@ -2963,18 +2969,22 @@ function syncFields() {
   L.from = state.from.trim();
   if (state.custom.trim()) L.wish = state.custom.trim();
   else L.wish = corpus()[state.mode === 'verse' ? state.vi : state.wi].split('{n}').join(name);
+  L.fin = (state.fin || '').trim() || TT.f[state.fi];
   syncTextFields();
 }
 function syncTextFields() {
-  const ch = document.getElementById('cheader'), cu = document.getElementById('custom'), fr = document.getElementById('from');
+  const ch = document.getElementById('cheader'), cu = document.getElementById('custom'), fr = document.getElementById('from'), fn = document.getElementById('fin');
   if (!L || !L.header) return;
   if (ch && document.activeElement !== ch) ch.value = (state.customHeader || '').trim() || L.header;
   if (cu && document.activeElement !== cu) cu.value = (state.custom || '').trim() || L.wish;
   if (fr && document.activeElement !== fr) fr.value = state.from || '';
+  if (fn && document.activeElement !== fn) fn.value = (state.fin || '').trim() || L.fin;
 }
 nameInput.addEventListener('input', function () { state.name = nameInput.value; syncFields(); });
 fromInput.addEventListener('input', function () { state.from = fromInput.value; syncFields(); });
 customEl.addEventListener('input', function () { state.custom = customEl.value; syncFields(); });
+const finInput = document.getElementById('fin');
+if (finInput) finInput.addEventListener('input', function () { state.fin = finInput.value; syncFields(); });
 const cheaderEl = document.getElementById('cheader');
 cheaderEl.addEventListener('input', function () { state.customHeader = cheaderEl.value; syncFields(); });
 function deckGenerate() {
@@ -3113,6 +3123,11 @@ const ptfVal = document.getElementById('ptf-val');
 const setPtF = function (p) { state.ptF = Math.min(24, Math.max(12, p)); if (ptfVal) ptfVal.textContent = state.ptF + ' pt'; };
 document.getElementById('ptf-dn').addEventListener('click', function () { setPtF(state.ptF - 2); });
 document.getElementById('ptf-up').addEventListener('click', function () { setPtF(state.ptF + 2); });
+const ptfinVal = document.getElementById('ptfin-val');
+function ptFinShow() { if (ptfinVal) ptfinVal.textContent = (state.ptFin || state.ptF) + ' pt'; }
+const setPtFin = function (p) { state.ptFin = Math.min(24, Math.max(12, p)); ptFinShow(); };
+document.getElementById('ptfin-dn').addEventListener('click', function () { setPtFin((state.ptFin || state.ptF) - 2); });
+document.getElementById('ptfin-up').addEventListener('click', function () { setPtFin((state.ptFin || state.ptF) + 2); });
 function buildBtnGroupDt(hostId, list, key) {
   const host = document.getElementById(hostId); if (!host) return;
   host.innerHTML = '';
@@ -3721,7 +3736,7 @@ function b64d(str) {
 const SHARE_KEYS = ['holiday', 'name', 'from', 'custom', 'customHeader', 'ptH', 'ptW', 'ptF', 'bg', 'hi', 'wi', 'fi', 'vi', 'pt', 'font', 'fontH', 'fontW', 'fontF', 'cfontH', 'cfontN', 'place', 'align', 'diag', 'mode', 'genMode',
   'snowN', 'snowV', 'snowA', 'snZ', 'fwN', 'fwZ', 'fwV', 'spkN', 'spkS', 'spkV', 'flN', 'flS', 'flV', 'plN', 'plS', 'plV', 'garN', 'garV', 'garZ', 'garCount', 'garShape', 'garCol', 'garSide',
   'htN', 'htS', 'htV', 'peN', 'peS', 'peV', 'cfN', 'cfS', 'cfV', 'stN', 'stS', 'stV', 'lvN', 'lvS', 'lvV', 'dtOn', 'dtF', 'dtP', 'dtD', 'dtS', 'dtCol', 'fontDt',
-  'cover', 'coverT', 'coverBg', 'cs', 'cst', 'oFx', 'cfont', 'covHeader', 'covName', 'covYear', 'covHeadAuto', 'covH', 'covN', 'tcm', 'cframe', 'tci'];
+  'cover', 'coverT', 'coverBg', 'cs', 'cst', 'oFx', 'cfont', 'covHeader', 'covName', 'covYear', 'covHeadAuto', 'covH', 'covN', 'tcm', 'cframe', 'tci', 'cheadCol', 'cwishCol', 'cfromCol', 'cfinCol', 'covHCol', 'covNCol', 'covYCol', 'fin', 'ptFin', 'fontFin'];
 
 function packCompactState() {
   try {
@@ -3729,7 +3744,7 @@ function packCompactState() {
     const nm = (state.name || '').trim();
     const fm = (state.from || '').trim();
     if ((state.custom || '').trim() || (state.customHeader || '').trim() || nm.length > 30 || fm.length > 20) return null;
-    if ((state.covHeader || '').trim() || state.covName === false || state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false || state.tci === true || (state.covTcm && state.covTcm !== 'auto') || state.covTci || state.cheadCol || state.cwishCol || state.cfromCol || state.covHCol || state.covNCol || state.covYCol) return null;
+    if ((state.covHeader || '').trim() || state.covName === false || state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false || state.tci === true || (state.covTcm && state.covTcm !== 'auto') || state.covTci || state.cheadCol || state.cwishCol || state.cfromCol || state.covHCol || state.covNCol || state.covYCol || state.cfinCol || (state.fin || '').trim() || state.ptFin || state.fontFin || state.effects.hearts || state.effects.petals || state.effects.confetti || state.effects.starsfx || state.effects.leaves || state.effects.flowers || state.effects.pulse) return null;
     if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18 || state.fontH || state.fontW || state.fontF || state.cfontH || state.cfontN || state.dtOn || state.dtD) return null;
     const b36 = function (n) { return n < 0 ? 'z' : n.toString(36); };
     const FONTS = ['classic', 'script', 'caveat', 'neucha', 'bad', 'modern'];
@@ -3751,7 +3766,7 @@ function packCompactState() {
     ];
     if (F.some(function (v, i) { return (i >= 1 && i <= 4) ? (v < -1 || v > 35) : (v < 0 || v > 35); })) return null
     let out = 'k' + F.map(b36).join('');
-    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garCount', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
     const sv = SL.map(function (p) { return Math.round((state[p[0]] - p[2]) / p[3]); });
     if (SL.some(function (p, i) { return sv[i] !== Math.round((p[1] - p[2]) / p[3]); })) out += '.s' + sv.map(b36).join('');
     if (state.garShape !== 'round' || state.garCol !== 'multi' || state.garSide !== 'both') out += '.g' + b36(['round', 'drop', 'diamond'].indexOf(state.garShape)) + b36(['multi', 'gold', 'warm', 'cold'].indexOf(state.garCol)) + b36(['left', 'right', 'both'].indexOf(state.garSide));
@@ -3794,7 +3809,7 @@ function packCompactState() {
     if (state.ptH !== 18 || state.ptW !== 18 || state.ptF !== 18) return null;
     if (state.covH !== 18 || state.covN !== 14 || state.tcm !== 'auto' || state.cframe === false || state.tci === true || (state.covTcm && state.covTcm !== 'auto') || state.covTci || state.cheadCol || state.cwishCol || state.cfromCol || state.covHCol || state.covNCol || state.covYCol) return null;
     let out = 'k' + F.map(b36).join('');
-    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garCount', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
     const sv = SL.map(function (p) { return Math.round((state[p[0]] - p[2]) / p[3]); });
     if (SL.some(function (p, i) { return sv[i] !== Math.round((p[1] - p[2]) / p[3]); })) out += '.s' + sv.map(b36).join('');
     if (state.garShape !== 'round' || state.garCol !== 'multi' || state.garSide !== 'both') out += '.g' + b36(['round', 'drop', 'diamond'].indexOf(state.garShape)) + b36(['multi', 'gold', 'warm', 'cold'].indexOf(state.garCol)) + b36(['left', 'right', 'both'].indexOf(state.garSide));
@@ -3836,7 +3851,7 @@ function unpackCompact(s) {
     d.cs = (cc & 2) > 0; d.cst = (cc & 1);
     d.oFx = ['sparks', 'stars', 'confetti', 'glow'][b(F[15])];
     d.cfont = FONTS[b(F[16])];
-    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garCount', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
     s.slice(18).split('.').forEach(function (seg) {
       if (!seg) return;
       const p = seg[0], r = seg.slice(1);
@@ -3888,7 +3903,7 @@ function unpackCompact(s) {
     d.oFx = ['sparks', 'stars', 'confetti', 'glow'][b(F[15 + O])];
     d.cfont = FONTS[b(F[16 + O])];
     if (NEW) { d.fontH = fo(F[18]); d.fontW = fo(F[19]); d.fontF = fo(F[20]); d.cfontH = fo(F[21]); d.cfontN = fo(F[22]); }
-    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garC', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
+    const SL = [['snowN', 130, 20, 10], ['snowV', 1, 0.2, 0.1], ['fwN', 14, 2, 1], ['spkN', 4, 1, 1], ['spkS', 1, 0.5, 0.1], ['snowA', 0, -100, 10], ['garCount', 3, 1, 1], ['garN', 10, 4, 1], ['garV', 1, 0.2, 0.1], ['snZ', 1, 0.4, 0.1], ['fwZ', 1, 0.5, 0.1], ['fwV', 1, 0.4, 0.1], ['spkV', 1, 0.2, 0.1], ['garZ', 1, 0.5, 0.1], ['htN', 34, 5, 1], ['htS', 1, 0.4, 0.1], ['htV', 1, 0.2, 0.1], ['peN', 30, 5, 1], ['peS', 1, 0.4, 0.1], ['peV', 1, 0.2, 0.1], ['cfN', 44, 10, 1], ['cfS', 1, 0.4, 0.1], ['cfV', 1, 0.2, 0.1], ['stN', 26, 5, 1], ['stS', 1, 0.4, 0.1], ['stV', 1, 0.2, 0.1], ['lvN', 24, 5, 1], ['lvS', 1, 0.4, 0.1], ['lvV', 1, 0.2, 0.1]];
     const b64d = function (t) { return decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/')))); };
     s.slice(1 + body.length).split('.').forEach(function (seg) {
       if (!seg) return;
@@ -3934,11 +3949,14 @@ function mergeSharedState(d) {
   if (pv) pv.textContent = state.pt + ' pt';
   const phv = document.getElementById('pth-val'); if (phv) phv.textContent = state.ptH + ' pt';
   const pfv = document.getElementById('ptf-val'); if (pfv) pfv.textContent = state.ptF + ' pt';
+  const fnEl = document.getElementById('fin'); if (fnEl) fnEl.value = state.fin || '';
+  const pfiv = document.getElementById('ptfin-val'); if (pfiv) pfiv.textContent = (state.ptFin || state.ptF) + ' pt';
+  try { buildBlockFonts(); } catch (e) {}
   try { syncDtUI(); } catch (e) {}
   const covHdrEl = document.getElementById('covHeader'); if (covHdrEl) { covHdrEl.value = state.covHeader || ''; covHdrEl.placeholder = defaultCovHead(); }
   const covChkEl = document.getElementById('covNameChk'); if (covChkEl) covChkEl.checked = state.covName !== false;
   const covYrChkEl = document.getElementById('covYearChk'); if (covYrChkEl) covYrChkEl.checked = state.covYear !== false;
-  ['cheadCol','cwishCol','cfromCol','covHCol','covNCol','covYCol'].forEach(function (k) { const chk = document.getElementById(k + 'Chk'), val = document.getElementById(k + 'Val'); if (chk) chk.checked = !!state[k]; if (val) { val.value = state[k] || '#ffffff'; val.style.opacity = state[k] ? '1' : '0.45'; } });
+  ['cheadCol','cwishCol','cfromCol','cfinCol','covHCol','covNCol','covYCol'].forEach(function (k) { const chk = document.getElementById(k + 'Chk'), val = document.getElementById(k + 'Val'); if (chk) chk.checked = !!state[k]; if (val) { val.value = state[k] || '#ffffff'; val.style.opacity = state[k] ? '1' : '0.45'; } });
   const covHSEl = document.getElementById('covHS-val'); if (covHSEl) covHSEl.textContent = (state.covH || 18) + ' pt';
   const covNSEl = document.getElementById('covNS-val'); if (covNSEl) covNSEl.textContent = (state.covN || 14) + ' pt';
   COVER_CACHE.clear();
@@ -4050,8 +4068,8 @@ function applyTokenState() {
       if (!d || typeof d !== 'object') return;
       const known = (SHARE_KEYS || []).some(function (k) { return k in d; });
       if (!known) return;
+      try { if (d && typeof d.holiday !== 'undefined') setHoliday(d.holiday); } catch (e) {}
       mergeSharedState(d);
-      try { setHoliday(state.holiday); } catch (e) {}
     })
     .catch(function () {});
 }
@@ -4064,7 +4082,7 @@ function buildShareLinks() {
     if (!ALWAYS[k] && JSON.stringify(state[k]) === JSON.stringify(DEFAULTS[k])) return;
     pick[k] = state[k];
   });
-  const eff = { snow: !!state.effects.snow, fireworks: !!state.effects.fireworks, sparklers: !!state.effects.sparklers, garland: !!state.effects.garland, hearts: !!state.effects.hearts, petals: !!state.effects.petals, confetti: !!state.effects.confetti, starsfx: !!state.effects.starsfx, leaves: !!state.effects.leaves };
+  const eff = { snow: !!state.effects.snow, fireworks: !!state.effects.fireworks, sparklers: !!state.effects.sparklers, garland: !!state.effects.garland, hearts: !!state.effects.hearts, petals: !!state.effects.petals, confetti: !!state.effects.confetti, starsfx: !!state.effects.starsfx, leaves: !!state.effects.leaves, flowers: !!state.effects.flowers, pulse: !!state.effects.pulse };
   if (JSON.stringify(eff) !== JSON.stringify(DEFAULTS.effects)) pick.effects = eff;
   if (pick.bg !== undefined && (pick.bg >= BACKGROUNDS.length || pick.bg < 0)) pick.bg = 0;
   if (pick.coverBg !== undefined && (pick.coverBg >= BACKGROUNDS.length || pick.coverBg < 0)) pick.coverBg = 0;
@@ -4302,7 +4320,7 @@ applyTokenState();
     try { setPt(12 + 2 * ri(7)); setPtH(12 + 2 * ri(7)); setPtF(12 + 2 * ri(7)); } catch (e) {}
     /* поздравление: случайная связка из колод, случайный стих/проза */
     state.hi = -1; state.wi = -1; state.fi = -1; state.vi = -1;
-    state.custom = ''; state.customHeader = '';
+    state.custom = ''; state.customHeader = ''; state.fin = ''; state.ptFin = ''; state.fontFin = '';
     state.mode = ri(2) ? 'verse' : 'prose';
     const vb = document.getElementById('verse');
     if (vb) { vb.textContent = state.mode === 'verse' ? 'В прозе' : 'В стихах'; vb.classList.toggle('active', state.mode === 'verse'); }
